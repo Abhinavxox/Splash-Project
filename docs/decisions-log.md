@@ -48,3 +48,9 @@ Would change if. The re-test shows more made-up answers after the change.
 Decision. Reopen the Oct 25 decision "Do not build braille output". Build a minimal braille file with liblouis as prototype 2, as a test of R3, not a feature promise.
 Evidence. R3 was added in ER03. We still have no braille display user to confirm it, so P2 tests feasibility only.
 Would change if. Braille users tell us their screen reader's braille (for example NVDA with MathCAT) is already enough.
+
+## December 16. Keep the fixed follow-up prompt
+
+Decision. Keep the new ask prompt (no styling colours, allowed inferences). Same 14 of 15 score, and no answer mentioned colour.
+Evidence. Re-test in `prototypes/P1-explain-and-ask/TEST-REPORT.md` section 7. The colour problem also comes from the slide description, so the describe prompt needs the same fix and a new accuracy run.
+Would change if. The re-run of `evaluate.py` after a describe-prompt fix scores lower than 90% / 88%.
