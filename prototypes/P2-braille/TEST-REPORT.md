@@ -30,3 +30,7 @@
 ## Decision
 
 See `DESIGN.md` section 7 and `docs/decisions-log.md` (Dec 16).
+
+## Later the same day: browser check
+
+Opening `braille/<name>-preview.txt` through `ask.py serve` showed garbled characters: the server sent `text/plain` with no charset, so the browser did not read the file as UTF-8. Fixed in `ask.py` (`.txt` served as UTF-8, `.brf` as ASCII) with a test (`test_braille_preview_is_utf8`). Suite now 33 / 33. After the fix the preview shows real braille cells, 32 per line.

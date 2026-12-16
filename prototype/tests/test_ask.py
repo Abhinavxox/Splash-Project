@@ -155,6 +155,11 @@ class Server(unittest.TestCase):
         with urllib.request.urlopen(self.url + "/lecture-accessible.html") as r:
             self.assertEqual(r.read(), b"<html>ok</html>")
 
+    def test_braille_preview_is_utf8(self):
+        (self.d / "p.txt").write_text("\u2801", encoding="utf-8")
+        with urllib.request.urlopen(self.url + "/p.txt") as r:
+            self.assertIn("charset=utf-8", r.headers["Content-Type"])
+
     def test_listens_on_localhost_only(self):
         self.assertEqual(self.srv.server_address[0], "127.0.0.1")
 
