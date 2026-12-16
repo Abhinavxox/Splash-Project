@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lectern overview</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  body { font: 11pt/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1a1a1a; max-width: 52rem; margin: 2rem auto; padding: 0 1.5rem; }
+  h1 { font-size: 26pt; margin: 0; letter-spacing: -.01em; }
+  .sub { color: #5c5c5c; margin: .2rem 0 1.6rem; }
+  h2 { font-size: 14pt; margin: 1.8rem 0 .7rem; padding-top: .8rem; border-top: 1px solid #e2dfd8; }
+  .num { color: #0b5cad; margin-right: .4rem; }
+  section { break-inside: avoid; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-family: system-ui, -apple-system, sans-serif; }
+  .grid { display: grid; gap: .8rem; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .tile { border: 1px solid #e2dfd8; border-radius: 8px; padding: .8rem 1rem; }
+  .tile h3 { margin: 0 0 .3rem; font-size: 12pt; }
+  .tile p, .tile ul { margin: 0; font-size: 10pt; color: #333; }
+  .tile ul { padding-left: 1.1rem; }
+  .tag { display: inline-block; font-size: 8.5pt; font-weight: 600; color: #0b5cad; border: 1px solid #0b5cad; border-radius: 99px; padding: 0 .5rem; margin-bottom: .4rem; }
+  .stat { font-size: 20pt; font-weight: 700; line-height: 1.1; }
+  .stat small { font-size: 9.5pt; font-weight: 400; color: #5c5c5c; display: block; }
+  table { border-collapse: collapse; width: 100%; font-size: 10pt; }
+  td, th { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid #e2dfd8; vertical-align: top; }
+  th { color: #5c5c5c; font-weight: 600; }
+  .warn { border-left: 3px solid #a31b00; padding: .4rem .9rem; color: #333; font-size: 10pt; margin-top: .8rem; }
+  .foot { color: #5c5c5c; font-size: 9pt; margin-top: 2rem; }
+</style>
+</head>
+<body>
+
+<h1>Lectern</h1>
+<p class="sub">Lecture slides explained for blind and low vision students. SPLASH team prototype, COMP 8117, University of Windsor, December 2026.</p>
+
+<section>
+<h2><span class="num">1</span>Method: spiral model with prototypes</h2>
+<svg viewBox="0 0 760 150" role="img" aria-label="Each loop has four steps: set a goal, name the biggest risk, build and test, write down the decision. Then the next loop starts.">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5c5c5c"/></marker></defs>
+  <g font-size="13">
+    <rect x="10" y="30" width="160" height="64" rx="8" fill="#eef4fb" stroke="#0b5cad"/>
+    <text x="90" y="56" text-anchor="middle" font-weight="700">1. Goal</text><text x="90" y="76" text-anchor="middle" fill="#333">which requirement?</text>
+    <rect x="203" y="30" width="160" height="64" rx="8" fill="#eef4fb" stroke="#0b5cad"/>
+    <text x="283" y="56" text-anchor="middle" font-weight="700">2. Risk</text><text x="283" y="76" text-anchor="middle" fill="#333">what could fail?</text>
+    <rect x="396" y="30" width="160" height="64" rx="8" fill="#eef4fb" stroke="#0b5cad"/>
+    <text x="476" y="56" text-anchor="middle" font-weight="700">3. Build + test</text><text x="476" y="76" text-anchor="middle" fill="#333">measure it</text>
+    <rect x="589" y="30" width="160" height="64" rx="8" fill="#0b5cad"/>
+    <text x="669" y="56" text-anchor="middle" font-weight="700" fill="#fff">4. Decide</text><text x="669" y="76" text-anchor="middle" fill="#fff">write it in the log</text>
+  </g>
+  <g stroke="#5c5c5c" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M170,62H201"/><path d="M363,62H394"/><path d="M556,62H587"/>
+    <path d="M669,94V125H90V96"/>
+  </g>
+  <text x="380" y="142" text-anchor="middle" font-size="12" fill="#5c5c5c">next loop</text>
+</svg>
+<div class="grid g2" style="margin-top:.8rem">
+  <div class="tile"><span class="tag">P1 · R1 + R2</span><h3>Explain and Ask</h3><p>Describe each slide; answer follow-up questions about it.</p></div>
+  <div class="tile"><span class="tag">P2 · R3</span><h3>Braille</h3><p>Turn the descriptions into a braille file for displays and the APH Monarch.</p></div>
+</div>
+</section>
+
+<section>
+<h2><span class="num">2</span>Input and output</h2>
+<svg viewBox="0 0 760 210" role="img" aria-label="Input: a lecture PDF and a student's question. Lectern produces an accessible page per slide, an answer, and a braille file.">
+  <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5c5c5c"/></marker></defs>
+  <g font-size="13">
+    <text x="90" y="18" text-anchor="middle" fill="#5c5c5c" font-size="11" letter-spacing="1">IN</text>
+    <rect x="10" y="40" width="160" height="56" rx="8" fill="#fff" stroke="#999"/><text x="90" y="64" text-anchor="middle" font-weight="700">Lecture PDF</text><text x="90" y="82" text-anchor="middle" fill="#333" font-size="12">slides with visuals</text>
+    <rect x="10" y="120" width="160" height="56" rx="8" fill="#fff" stroke="#999"/><text x="90" y="144" text-anchor="middle" font-weight="700">Student question</text><text x="90" y="162" text-anchor="middle" fill="#333" font-size="12">about one slide</text>
+    <rect x="290" y="60" width="180" height="96" rx="10" fill="#0b5cad"/><text x="380" y="104" text-anchor="middle" font-weight="700" fill="#fff" font-size="17">Lectern</text><text x="380" y="126" text-anchor="middle" fill="#fff" font-size="12">AI + braille tools</text>
+    <text x="670" y="18" text-anchor="middle" fill="#5c5c5c" font-size="11" letter-spacing="1">OUT</text>
+    <rect x="580" y="28" width="175" height="50" rx="8" fill="#eef4fb" stroke="#0b5cad"/><text x="667" y="50" text-anchor="middle" font-weight="700">Accessible page</text><text x="667" y="67" text-anchor="middle" fill="#333" font-size="11.5">overview · parts · math · tables</text>
+    <rect x="580" y="88" width="175" height="50" rx="8" fill="#eef4fb" stroke="#0b5cad"/><text x="667" y="110" text-anchor="middle" font-weight="700">Answer</text><text x="667" y="127" text-anchor="middle" fill="#333" font-size="11.5">only from that slide</text>
+    <rect x="580" y="148" width="175" height="50" rx="8" fill="#eef4fb" stroke="#0b5cad"/><text x="667" y="170" text-anchor="middle" font-weight="700">Braille file (BRF)</text><text x="667" y="187" text-anchor="middle" fill="#333" font-size="11.5">UEB · 32 cells · Monarch</text>
+  </g>
+  <g stroke="#5c5c5c" stroke-width="1.5" fill="none" marker-end="url(#b)">
+    <path d="M170,68H288"/><path d="M170,148H288"/>
+    <path d="M470,90L578,55"/><path d="M470,108H578"/><path d="M470,126L578,170"/>
+  </g>
+</svg>
+<p style="font-size:10pt;color:#5c5c5c;margin:.3rem 0 0">Not yet: PowerPoint files (export them to PDF first), videos, web links.</p>
+</section>
+
+<section>
+<h2><span class="num">3</span>Features</h2>
+<div class="grid g3">
+  <div class="tile"><span class="tag">Explain</span><h3>Slide in words</h3><p>Short overview first, then the parts, how they relate, formulas and tables. Choose Brief or Full.</p></div>
+  <div class="tile"><span class="tag">Ask</span><h3>Conversation</h3><p>Ask about one slide. Follow-up questions use the earlier answers. Says so when the slide doesn't show something.</p></div>
+  <div class="tile"><span class="tag">Braille</span><h3>Download</h3><p>BRF for braille displays, the Monarch and embossers. Checked by translating it back to print.</p></div>
+  <div class="tile"><span class="tag">Settings</span><h3>Reading</h3><p>Text up to 200%, high contrast, slide text and image on or off.</p></div>
+  <div class="tile"><span class="tag">Access</span><h3>Screen readers</h3><p>Headings, landmarks, a skip link, announced answers. Works with VoiceOver, NVDA and JAWS.</p></div>
+  <div class="tile"><span class="tag">Web</span><h3>Two versions</h3><p>Laptop: everything. Website: ready-made lectures plus live Ask.</p></div>
+</div>
+</section>
+
+<section>
+<h2><span class="num">4</span>Engineering practice and results</h2>
+<div class="grid g3">
+  <div class="tile"><div class="stat">44 / 44<small>back-end tests pass (Python)</small></div></div>
+  <div class="tile"><div class="stat">9 / 9<small>front-end tests pass (Vitest)</small></div></div>
+  <div class="tile"><div class="stat">0<small>accessibility problems found by axe-core, on all screens</small></div></div>
+  <div class="tile"><div class="stat">14 / 15<small>Ask test questions answered correctly</small></div></div>
+  <div class="tile"><div class="stat">136 / 136<small>numbers survive the braille round trip</small></div></div>
+  <div class="tile"><div class="stat">90% · 88%<small>description accuracy on the AI2D and ChartQA benchmarks</small></div></div>
+</div>
+<table style="margin-top:.8rem">
+  <tr><th>Practice</th><th>How</th></tr>
+  <tr><td>Version control</td><td>Git and GitHub, small commits with clear messages</td></tr>
+  <tr><td>Traceability</td><td>Every feature maps to R1, R2 or R3; every decision is written in the decisions log</td></tr>
+  <tr><td>Documentation</td><td>Design file and test report for each prototype; bugs written down with their fixes</td></tr>
+</table>
+<p class="warn"><strong>Not done yet:</strong> no blind or low vision users have tested Lectern, and no braille reader has checked the braille.</p>
+</section>
+
+<section>
+<h2><span class="num">5</span>Languages and tools</h2>
+<table>
+  <tr><th>Part</th><th>Language / tool</th></tr>
+  <tr><td>Processing pipeline</td><td>Python 3</td></tr>
+  <tr><td>Slide images and text</td><td>poppler (pdftoppm, pdftotext)</td></tr>
+  <tr><td>Descriptions and answers</td><td>Google Gemini vision model (google-genai)</td></tr>
+  <tr><td>Formulas</td><td>LaTeX to MathML with pandoc</td></tr>
+  <tr><td>Braille</td><td>liblouis (UEB grade 2); Pillow for tactile images</td></tr>
+  <tr><td>Web app</td><td>React 19 + TypeScript, built with Vite</td></tr>
+  <tr><td>Back end</td><td>Python HTTP server on the laptop; Vercel function on the website</td></tr>
+</table>
+</section>
+
+<section>
+<h2><span class="num">6</span>System design</h2>
+<svg viewBox="0 0 760 300" role="img" aria-label="A PDF goes to run.py, which makes images and text. describe.py uses Gemini to make one description file per slide. The server, ask.py and braille.py all read those files and feed the React app with Explain, Ask and Braille screens.">
+  <defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5c5c5c"/></marker></defs>
+  <g font-size="12.5">
+    <rect x="10" y="20" width="110" height="50" rx="8" fill="#fff" stroke="#999"/><text x="65" y="50" text-anchor="middle" font-weight="700">PDF</text>
+    <rect x="160" y="20" width="140" height="50" rx="8" fill="#fff" stroke="#999"/><text x="230" y="42" text-anchor="middle" font-weight="700">run.py</text><text x="230" y="59" text-anchor="middle" fill="#333" font-size="11">images + text</text>
+    <rect x="340" y="20" width="160" height="50" rx="8" fill="#fff" stroke="#999"/><text x="420" y="42" text-anchor="middle" font-weight="700">describe.py</text><text x="420" y="59" text-anchor="middle" fill="#333" font-size="11">Gemini, once per slide</text>
+    <rect x="540" y="20" width="210" height="50" rx="8" fill="#0b5cad"/><text x="645" y="42" text-anchor="middle" font-weight="700" fill="#fff">Descriptions (JSON)</text><text x="645" y="59" text-anchor="middle" fill="#fff" font-size="11">saved, reused everywhere</text>
+    <rect x="70" y="135" width="170" height="54" rx="8" fill="#eef4fb" stroke="#0b5cad"/><text x="155" y="158" text-anchor="middle" font-weight="700">server.py / API</text><text x="155" y="176" text-anchor="middle" fill="#333" font-size="11">slides, MathML, tables</text>
+    <rect x="295" y="135" width="170" height="54" rx="8" fill="#eef4fb" stroke="#0b5cad"/><text x="380" y="158" text-anchor="middle" font-weight="700">ask.py</text><text x="380" y="176" text-anchor="middle" fill="#333" font-size="11">Gemini, one slide only</text>
+    <rect x="520" y="135" width="170" height="54" rx="8" fill="#eef4fb" stroke="#0b5cad"/><text x="605" y="158" text-anchor="middle" font-weight="700">braille.py</text><text x="605" y="176" text-anchor="middle" fill="#333" font-size="11">liblouis → BRF</text>
+    <rect x="200" y="235" width="360" height="54" rx="10" fill="#1a1a1a"/><text x="380" y="259" text-anchor="middle" font-weight="700" fill="#fff" font-size="14">Lectern (React app)</text><text x="380" y="278" text-anchor="middle" fill="#ddd" font-size="11.5">Explain · Ask · Braille · Settings</text>
+  </g>
+  <g stroke="#5c5c5c" stroke-width="1.5" fill="none" marker-end="url(#c)">
+    <path d="M120,45H158"/><path d="M300,45H338"/><path d="M500,45H538"/>
+    <path d="M645,70V100H155V133"/><path d="M380,100V133"/><path d="M605,100V133"/>
+    <path d="M155,189L300,233"/><path d="M380,189V233"/><path d="M605,189L460,233"/>
+  </g>
+</svg>
+<div class="grid g3" style="margin-top:.6rem">
+  <div class="tile"><h3>Describe once</h3><p>Each slide is described one time; all three features reuse the saved file.</p></div>
+  <div class="tile"><h3>Stay on the slide</h3><p>Ask gets only that slide's image and description, so it can't add outside facts.</p></div>
+  <div class="tile"><h3>Laptop vs website</h3><p>Uploading and remaking braille need the laptop tools; the website serves ready-made lectures and live Ask.</p></div>
+</div>
+</section>
+
+<p class="foot">Details: prototypes/P1-explain-and-ask, prototypes/P2-braille, prototypes/WEB-APP.md, docs/decisions-log.md.</p>
+</body>
+</html>
