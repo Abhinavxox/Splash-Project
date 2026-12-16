@@ -150,6 +150,10 @@ def make_handler(out_dir, client, backend, call=None):
     out_dir = pathlib.Path(out_dir).resolve()
 
     class Handler(http.server.SimpleHTTPRequestHandler):
+        # Unicode braille previews need an explicit charset; BRF is plain ASCII braille.
+        extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
+                          ".txt": "text/plain; charset=utf-8", ".brf": "text/plain; charset=us-ascii"}
+
         def __init__(self, *a, **k):
             super().__init__(*a, directory=str(out_dir), **k)
 
