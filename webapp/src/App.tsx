@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { LectureView } from './components/LectureView'
+import { Help } from './components/Help'
 import { Library } from './components/Library'
 import { SettingsPanel } from './components/SettingsPanel'
-import { parseHash, type Route } from './routes'
+import { lectureHash, parseHash, type Route } from './routes'
 import { useSettings } from './settings'
 
 export default function App() {
@@ -16,7 +17,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (route.view === 'library') document.title = 'SPLASH Lecture Access'
+    if (route.view !== 'lecture') document.title = route.view === 'help' ? 'Help · SPLASH Lecture Access' : 'SPLASH Lecture Access'
   }, [route])
 
   const nav = (h: string) => { location.hash = h }
@@ -28,14 +29,22 @@ export default function App() {
         <a className="brand" href="#/" aria-label="SPLASH Lecture Access, home">
           <span className="logo" aria-hidden="true">⠎</span> SPLASH <span className="brand-sub">Lecture Access</span>
         </a>
-        <SettingsPanel settings={settings} onChange={setSettings} />
+        <nav className="topnav" aria-label="Main">
+          <ul>
+            <li><a href="#/" aria-current={route.view === 'library' ? 'page' : undefined}>Lectures</a></li>
+            <li><a href="#/help" aria-current={route.view === 'help' ? 'page' : undefined}>Help</a></li>
+          </ul>
+          <SettingsPanel settings={settings} onChange={setSettings} />
+        </nav>
       </header>
       <main id="main" tabIndex={-1}>
-        {route.view === 'library'
-          ? <Library onOpen={(n) => nav(`#/lecture/${encodeURIComponent(n)}`)} />
-          : <LectureView key={route.name} name={route.name} page={route.page} settings={settings}
-              onNavigate={(p) => nav(`#/lecture/${encodeURIComponent(route.name)}/${p}`)}
-              onBack={() => nav('#/')} />}
+        {route.view === 'library' && <Library onOpen={(n) => nav(`#/lecture/${encodeURIComponent(n)}`)} />}
+        {route.view === 'help' && <Help />}
+        {route.view === 'lecture' && (
+          <LectureView key={route.name} name={route.name} page={route.page} mode={route.mode} settings={settings}
+            onNavigate={(p, m) => nav(lectureHash(route.name, p, m))}
+            onBack={() => nav('#/')} />
+        )}
       </main>
       <footer className="foot">
         <p>COMP 8117 SPLASH prototype, University of Windsor. Descriptions are made by AI and can be wrong.

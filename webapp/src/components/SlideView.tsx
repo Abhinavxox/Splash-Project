@@ -1,11 +1,10 @@
 import { useEffect, useRef } from 'react'
 import type { Slide } from '../api'
 import type { Settings } from '../settings'
-import { AskPanel } from './AskPanel'
 
-interface Props { lecture: string; slide: Slide; settings: Settings; focusOnShow: boolean }
+interface Props { slide: Slide; settings: Settings; focusOnShow: boolean }
 
-export function SlideView({ lecture, slide, settings, focusOnShow }: Props) {
+export function SlideView({ slide, settings, focusOnShow }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const d = slide.description
   const full = settings.detail === 'full'
@@ -95,8 +94,6 @@ export function SlideView({ lecture, slide, settings, focusOnShow }: Props) {
           </a>
         </details>
       )}
-
-      <AskPanel key={slide.page} lecture={lecture} page={slide.page} />
     </article>
   )
 }

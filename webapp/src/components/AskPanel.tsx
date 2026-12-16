@@ -1,14 +1,21 @@
 import { useState } from 'react'
 import { api, type Turn } from '../api'
 
-interface Props { lecture: string; page: number }
+interface Props {
+  lecture: string
+  page: number
+  turns?: Turn[]
+  onTurns?: (t: Turn[]) => void
+}
 
 // R2: back-and-forth follow-up questions about one slide.
 // Answers come only from that slide (prototype/ask.py). Each new answer is announced
 // once through a polite live region; the full conversation stays readable as a list.
-export function AskPanel({ lecture, page }: Props) {
+export function AskPanel({ lecture, page, turns: outer, onTurns }: Props) {
   const [question, setQuestion] = useState('')
-  const [turns, setTurns] = useState<Turn[]>([])
+  const [inner, setInner] = useState<Turn[]>([])
+  const turns = outer ?? inner
+  const setTurns = onTurns ?? setInner
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState('')
   const [error, setError] = useState('')
@@ -26,7 +33,7 @@ export function AskPanel({ lecture, page }: Props) {
     setStatus('Getting the answer, please wait.')
     try {
       const r = await api.ask(lecture, page, q, turns)
-      setTurns((t) => [...t, { question: q, answer: r.answer }])
+      setTurns([...turns, { question: q, answer: r.answer }])
       setQuestion('')
       setStatus(`Answer: ${r.answer}`)
     } catch (err) {

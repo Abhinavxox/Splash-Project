@@ -19,7 +19,7 @@ cd webapp && npm run dev
 ## Check it
 
 ```bash
-npm test        # 8 component tests (Vitest, Testing Library, axe-core)
+npm test        # 9 component tests (Vitest, Testing Library, axe-core)
 npm run lint    # oxlint
 npm run build   # type-check + production build
 ```

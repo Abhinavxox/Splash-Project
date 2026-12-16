@@ -1,21 +1,32 @@
-import { useEffect, useState } from 'react'
-import { api, type Lecture } from '../api'
+import { useEffect, useRef, useState } from 'react'
+import { api, type Lecture, type Turn } from '../api'
+import { lectureHash, type Mode } from '../routes'
 import type { Settings } from '../settings'
+import { AskPanel } from './AskPanel'
 import { BraillePanel } from './BraillePanel'
 import { SlideView } from './SlideView'
 
 interface Props {
   name: string
-  page: number | 'braille' | null
+  page: number | null
+  mode: Mode
   settings: Settings
-  onNavigate: (page: number | 'braille') => void
+  onNavigate: (page: number | null, mode: Mode) => void
   onBack: () => void
 }
 
-export function LectureView({ name, page, settings, onNavigate, onBack }: Props) {
+const MODES: { id: Mode; label: string; hint: string }[] = [
+  { id: 'explain', label: 'Explain', hint: 'What the slide teaches' },
+  { id: 'ask', label: 'Ask', hint: 'Questions about this slide' },
+  { id: 'braille', label: 'Braille', hint: 'The whole lecture in braille' },
+]
+
+export function LectureView({ name, page, mode, settings, onNavigate, onBack }: Props) {
   const [lecture, setLecture] = useState<Lecture | null>(null)
   const [error, setError] = useState('')
   const [moved, setMoved] = useState(false)
+  const [conversations, setConversations] = useState<Record<number, Turn[]>>({})
+  const askHeading = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
     api.lecture(name).then(setLecture).catch((e) => setError(e.message))
@@ -25,49 +36,93 @@ export function LectureView({ name, page, settings, onNavigate, onBack }: Props)
     if (lecture) document.title = `${lecture.title} · SPLASH Lecture Access`
   }, [lecture])
 
-  if (error) return <p className="error" role="alert">{error}</p>
-  if (!lecture) return <p role="status">Loading lecture…</p>
+  const slides = lecture?.slides ?? []
+  const current = slides.find((s) => s.page === page) ?? slides[0]
 
-  const slides = lecture.slides
-  const current = page === 'braille' ? null : slides.find((s) => s.page === page) ?? slides[0]
-  const idx = current ? slides.indexOf(current) : -1
-  const go = (p: number | 'braille') => { setMoved(true); onNavigate(p) }
+  useEffect(() => {
+    if (moved && mode === 'ask') askHeading.current?.focus()
+  }, [moved, mode, current?.page])
+
+  if (error) return <p className="error" role="alert">{error}</p>
+  if (!lecture || !current) return <p role="status">Loading lecture…</p>
+
+  const idx = slides.indexOf(current)
+  const go = (p: number | null, m: Mode) => { setMoved(true); onNavigate(p, m) }
+  const slideMode: Mode = mode === 'braille' ? 'explain' : mode
 
   return (
     <div className="lecture">
-      <nav className="slides-nav" aria-label="Slides">
+      <div className="lecture-head">
         <button className="link back" onClick={onBack}>← All lectures</button>
         <h1 className="lecture-title">{lecture.title}</h1>
-        <ol>
-          {slides.map((s) => (
-            <li key={s.page}>
-              <a href={`#/lecture/${encodeURIComponent(name)}/${s.page}`}
-                aria-current={current?.page === s.page ? 'page' : undefined}
-                onClick={(e) => { e.preventDefault(); go(s.page) }}>
-                <span className="num">{s.page}</span> {s.title}
-              </a>
-            </li>
-          ))}
-        </ol>
-        <a className={`braille-link${page === 'braille' ? ' on' : ''}`} href={`#/lecture/${encodeURIComponent(name)}/braille`}
-          aria-current={page === 'braille' ? 'page' : undefined}
-          onClick={(e) => { e.preventDefault(); go('braille') }}>
-          ⠃ Braille for this lecture
-        </a>
-      </nav>
+        <nav className="modes" aria-label="Lecture tools">
+          <ul>
+            {MODES.map((m) => (
+              <li key={m.id}>
+                <a href={lectureHash(name, current.page, m.id)} aria-current={mode === m.id ? 'page' : undefined}
+                  onClick={(e) => { e.preventDefault(); go(current.page, m.id) }}>
+                  <span className="mode-label">{m.label}</span>
+                  <span className="mode-hint">{m.hint}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
 
-      <div className="slide-area">
-        {page === 'braille'
-          ? <BraillePanel lecture={name} initial={lecture.braille} />
-          : current && (
+      <div className={`lecture-body${mode === 'braille' ? ' wide' : ''}`}>
+        {mode !== 'braille' && (
+          <nav className="slides-nav" aria-label="Slides">
+            <h2 className="nav-h">Slides</h2>
+            <ol>
+              {slides.map((s) => (
+                <li key={s.page}>
+                  <a href={lectureHash(name, s.page, slideMode)} aria-current={current.page === s.page ? 'page' : undefined}
+                    onClick={(e) => { e.preventDefault(); go(s.page, slideMode) }}>
+                    <span className="num">{s.page}</span> {s.title}
+                    {(conversations[s.page]?.length ?? 0) > 0 && (
+                      <span className="badge"> · {conversations[s.page].length} asked</span>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
+        <div className="slide-area">
+          {mode === 'braille' && <BraillePanel lecture={name} initial={lecture.braille} />}
+
+          {mode === 'explain' && (
             <>
-              <SlideView lecture={name} slide={current} settings={settings} focusOnShow={moved} />
-              <nav className="pager" aria-label="Previous and next slide">
-                {idx > 0 && <button onClick={() => go(slides[idx - 1].page)}>← Previous: slide {slides[idx - 1].page}</button>}
-                {idx < slides.length - 1 && <button onClick={() => go(slides[idx + 1].page)}>Next: slide {slides[idx + 1].page} →</button>}
-              </nav>
+              <SlideView slide={current} settings={settings} focusOnShow={moved} />
+              <p className="cta">
+                <a className="button secondary" href={lectureHash(name, current.page, 'ask')} onClick={(e) => { e.preventDefault(); go(current.page, 'ask') }}>
+                  Ask a question about slide {current.page}
+                </a>
+              </p>
             </>
           )}
+
+          {mode === 'ask' && (
+            <article aria-labelledby="ask-slide-h">
+              <h2 id="ask-slide-h" tabIndex={-1} ref={askHeading}>
+                <span className="num">Slide {current.page} · Ask</span> {current.title}
+              </h2>
+              <p className="recap"><strong>In short:</strong> {current.description.overview}</p>
+              <AskPanel key={current.page} lecture={name} page={current.page}
+                turns={conversations[current.page] ?? []}
+                onTurns={(t) => setConversations((c) => ({ ...c, [current.page]: t }))} />
+            </article>
+          )}
+
+          {mode !== 'braille' && (
+            <nav className="pager" aria-label="Previous and next slide">
+              {idx > 0 && <button onClick={() => go(slides[idx - 1].page, slideMode)}>← Previous: slide {slides[idx - 1].page}</button>}
+              {idx < slides.length - 1 && <button onClick={() => go(slides[idx + 1].page, slideMode)}>Next: slide {slides[idx + 1].page} →</button>}
+            </nav>
+          )}
+        </div>
       </div>
     </div>
   )
