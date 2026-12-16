@@ -35,6 +35,7 @@ describe('routing', () => {
   it('parses library, slide and braille routes', () => {
     expect(parseHash('')).toEqual({ view: 'library' })
     expect(parseHash('#/help')).toEqual({ view: 'help' })
+    expect(parseHash('#/settings')).toEqual({ view: 'settings' })
     expect(parseHash('#/lecture/lec%201/23')).toEqual({ view: 'lecture', name: 'lec 1', page: 23, mode: 'explain' })
     expect(parseHash('#/lecture/x/23/ask')).toEqual({ view: 'lecture', name: 'x', page: 23, mode: 'ask' })
     expect(parseHash('#/lecture/x/braille')).toEqual({ view: 'lecture', name: 'x', page: null, mode: 'braille' })

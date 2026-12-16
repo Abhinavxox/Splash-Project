@@ -1,4 +1,6 @@
-# Web app for P1 and P2
+# Lectern: web app for P1 and P2
+
+Name: **Lectern** (Dec 16, 2026; the team project is still SPLASH).
 
 Owner: Abhinav Pandey. Built Dec 16, 2026. Code: `webapp/` (React 19, TypeScript, Vite) and `prototype/server.py` (Python JSON API).
 
@@ -20,7 +22,7 @@ P1 and P2 worked from the command line, and P1's output was a static HTML file. 
 
 To avoid cognitive overload, the app never shows everything at once.
 
-- **Top bar:** Lectures · Help · Reading settings.
+- **Top bar:** Lectures · Settings · Help. Settings is its own page, not a pop-up.
 - **Lecture bar:** Explain (what the slide teaches) · Ask (questions about this slide) · Braille (the whole lecture). Each has its own address, so it can be bookmarked or opened in a new tab.
 - Explain and Ask share the slide list and previous/next; the Ask screen starts with a one-line recap of the slide. A conversation is kept when switching between Explain and Ask, and the slide list shows "· 2 asked".
 - Help explains the three tools and screen reader keys in plain words.
@@ -34,7 +36,7 @@ To avoid cognitive overload, the app never shows everything at once.
 - Errors use `role="alert"` and plain words.
 - Real `<table>` with row and column headers; MathML from pandoc.
 - Visible 4 px focus ring; buttons at least 44 px tall; layout becomes one column on narrow screens and at large text sizes.
-- Light, dark (follows the system) and high-contrast themes.
+- Plain design: one reading column, thin dividers, one accent colour, no boxes or decoration. Light, dark (follows the system) and high-contrast themes.
 
 ## Tests (Dec 16, 2026)
 
@@ -44,8 +46,8 @@ To avoid cognitive overload, the app never shows everything at once.
 | Whole back end | `python3 -m unittest discover -s tests` in `prototype/` | **44 / 44** |
 | Components | `npm test` in `webapp/`: routing (incl. round trip), full vs brief detail, focus on navigation, ask history sent, empty question, server error, axe-core structure rules | **9 / 9** |
 | Static checks | `npm run lint` (oxlint), `npm run build` (TypeScript) | Clean |
-| Accessibility scan, live app | axe-core 4.14 in the browser, WCAG 2.0/2.1 A and AA plus best practices, all `<details>` opened: library, help, slide 22 (Explain), slide 23 (Ask), braille | **0 violations** on all 5 |
-| High contrast | axe-core WCAG AA on the braille page with high contrast on | **0 violations** |
+| Accessibility scan, live app | axe-core 4.14 in the browser, WCAG 2.0/2.1 A and AA plus best practices, all `<details>` opened: library, settings, help, slide 23 (Explain), slide 23 (Ask), braille | **0 violations** on all 6 |
+| High contrast | same 6 screens with high contrast on | **0 violations** |
 | End to end, live model | Slide 23: "What is the top left value of the difference grid?" → 46; then "How was that number calculated?" → \|56 − 10\| = 46 (used the first answer) | Pass |
 | Screen reader | VoiceOver / NVDA walk-through | **Not done** |
 | Blind or low vision users | | **Not done: 0** |

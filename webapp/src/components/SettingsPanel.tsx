@@ -5,14 +5,15 @@ interface Props { settings: Settings; onChange: (s: Settings) => void }
 export function SettingsPanel({ settings, onChange }: Props) {
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => onChange({ ...settings, [k]: v })
   return (
-    <details className="settings">
-      <summary>Reading settings</summary>
+    <section className="settings">
+      <h1>Reading settings</h1>
+      <p className="lead">Changes apply right away and are saved in this browser.</p>
       <form onSubmit={(e) => e.preventDefault()}>
         <label>
           Detail level
           <select value={settings.detail} onChange={(e) => set('detail', e.target.value as Settings['detail'])}>
-            <option value="full">Full: overview, parts, relationships, formulas, tables</option>
-            <option value="brief">Brief: overview only</option>
+            <option value="full">Full (overview, parts, relationships, formulas, tables)</option>
+            <option value="brief">Brief (overview only)</option>
           </select>
         </label>
         <label>
@@ -37,6 +38,6 @@ export function SettingsPanel({ settings, onChange }: Props) {
           Include the original slide image (for magnification)
         </label>
       </form>
-    </details>
+    </section>
   )
 }

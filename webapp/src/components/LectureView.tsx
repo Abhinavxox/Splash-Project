@@ -15,10 +15,10 @@ interface Props {
   onBack: () => void
 }
 
-const MODES: { id: Mode; label: string; hint: string }[] = [
-  { id: 'explain', label: 'Explain', hint: 'What the slide teaches' },
-  { id: 'ask', label: 'Ask', hint: 'Questions about this slide' },
-  { id: 'braille', label: 'Braille', hint: 'The whole lecture in braille' },
+const MODES: { id: Mode; label: string }[] = [
+  { id: 'explain', label: 'Explain' },
+  { id: 'ask', label: 'Ask' },
+  { id: 'braille', label: 'Braille' },
 ]
 
 export function LectureView({ name, page, mode, settings, onNavigate, onBack }: Props) {
@@ -33,7 +33,7 @@ export function LectureView({ name, page, mode, settings, onNavigate, onBack }: 
   }, [name])
 
   useEffect(() => {
-    if (lecture) document.title = `${lecture.title} · SPLASH Lecture Access`
+    if (lecture) document.title = `${lecture.title} · Lectern`
   }, [lecture])
 
   const slides = lecture?.slides ?? []
@@ -53,7 +53,7 @@ export function LectureView({ name, page, mode, settings, onNavigate, onBack }: 
   return (
     <div className="lecture">
       <div className="lecture-head">
-        <button className="link back" onClick={onBack}>← All lectures</button>
+        <button className="link back" onClick={onBack}>All lectures</button>
         <h1 className="lecture-title">{lecture.title}</h1>
         <nav className="modes" aria-label="Lecture tools">
           <ul>
@@ -61,8 +61,7 @@ export function LectureView({ name, page, mode, settings, onNavigate, onBack }: 
               <li key={m.id}>
                 <a href={lectureHash(name, current.page, m.id)} aria-current={mode === m.id ? 'page' : undefined}
                   onClick={(e) => { e.preventDefault(); go(current.page, m.id) }}>
-                  <span className="mode-label">{m.label}</span>
-                  <span className="mode-hint">{m.hint}</span>
+                  {m.label}
                 </a>
               </li>
             ))}
