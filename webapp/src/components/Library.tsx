@@ -39,7 +39,7 @@ export function Library({ onOpen }: Props) {
   return (
     <>
       <section className="hero" aria-labelledby="lib-h">
-        <h1 id="lib-h">Lecture visuals, explained.</h1>
+        <h1 id="lib-h">Lectern</h1>
         <p className="lead">Open a lecture to hear what each diagram, chart and formula teaches, ask follow-up questions
           about any slide, and get the lecture in braille. It works with the screen reader you already use.</p>
       </section>
@@ -57,7 +57,7 @@ export function Library({ onOpen }: Props) {
       </section>
 
       <section aria-labelledby="list-h">
-        <h2 id="list-h">Your lectures</h2>
+        <h2 id="list-h">Open a lecture</h2>
         {items === null && !error && <p>Loading lectures…</p>}
         {items?.length === 0 && <p>No lectures yet. Add a PDF above.</p>}
         {items && items.length > 0 && (

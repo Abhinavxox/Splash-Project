@@ -17,7 +17,8 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (route.view !== 'lecture') document.title = route.view === 'help' ? 'Help · SPLASH Lecture Access' : 'SPLASH Lecture Access'
+    const names = { library: 'Lectern', help: 'Help · Lectern', settings: 'Reading settings · Lectern' } as const
+    if (route.view !== 'lecture') document.title = names[route.view]
   }, [route])
 
   const nav = (h: string) => { location.hash = h }
@@ -26,20 +27,19 @@ export default function App() {
     <div className={`app detail-${settings.detail}`}>
       <a className="skip" href="#main">Skip to content</a>
       <header className="top">
-        <a className="brand" href="#/" aria-label="SPLASH Lecture Access, home">
-          <span className="logo" aria-hidden="true">⠎</span> SPLASH <span className="brand-sub">Lecture Access</span>
-        </a>
+        <a className="brand" href="#/" aria-label="Lectern, home">Lectern</a>
         <nav className="topnav" aria-label="Main">
           <ul>
             <li><a href="#/" aria-current={route.view === 'library' ? 'page' : undefined}>Lectures</a></li>
+            <li><a href="#/settings" aria-current={route.view === 'settings' ? 'page' : undefined}>Settings</a></li>
             <li><a href="#/help" aria-current={route.view === 'help' ? 'page' : undefined}>Help</a></li>
           </ul>
-          <SettingsPanel settings={settings} onChange={setSettings} />
         </nav>
       </header>
       <main id="main" tabIndex={-1}>
         {route.view === 'library' && <Library onOpen={(n) => nav(`#/lecture/${encodeURIComponent(n)}`)} />}
         {route.view === 'help' && <Help />}
+        {route.view === 'settings' && <SettingsPanel settings={settings} onChange={setSettings} />}
         {route.view === 'lecture' && (
           <LectureView key={route.name} name={route.name} page={route.page} mode={route.mode} settings={settings}
             onNavigate={(p, m) => nav(lectureHash(route.name, p, m))}
@@ -47,7 +47,7 @@ export default function App() {
         )}
       </main>
       <footer className="foot">
-        <p>COMP 8117 SPLASH prototype, University of Windsor. Descriptions are made by AI and can be wrong.
+        <p>Lectern is a student prototype (COMP 8117, University of Windsor). Descriptions are made by AI and can be wrong.
           Not yet tested with blind or low vision students.</p>
       </footer>
     </div>

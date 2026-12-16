@@ -1,4 +1,4 @@
-# SPLASH Lecture Access (web app)
+# Lectern (web app)
 
 React + TypeScript front end for prototypes P1 (explain and ask, R1/R2) and P2 (braille, R3).
 Design and test record: `prototypes/WEB-APP.md`.
