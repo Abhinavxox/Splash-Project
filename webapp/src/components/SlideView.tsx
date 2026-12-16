@@ -1,0 +1,102 @@
+import { useEffect, useRef } from 'react'
+import type { Slide } from '../api'
+import type { Settings } from '../settings'
+import { AskPanel } from './AskPanel'
+
+interface Props { lecture: string; slide: Slide; settings: Settings; focusOnShow: boolean }
+
+export function SlideView({ lecture, slide, settings, focusOnShow }: Props) {
+  const heading = useRef<HTMLHeadingElement>(null)
+  const d = slide.description
+  const full = settings.detail === 'full'
+
+  // Move focus to the slide heading when the student picks another slide,
+  // so the screen reader starts reading the new slide.
+  useEffect(() => {
+    if (focusOnShow) heading.current?.focus()
+  }, [slide.page, focusOnShow])
+
+  return (
+    <article className="slide" aria-labelledby={`slide-${slide.page}`}>
+      <h2 id={`slide-${slide.page}`} tabIndex={-1} ref={heading}>
+        <span className="num">Slide {slide.page}</span> {slide.title}
+      </h2>
+
+      <section aria-labelledby={`ov-${slide.page}`} className="card">
+        <h3 id={`ov-${slide.page}`}>Overview</h3>
+        <p>{d.overview}</p>
+      </section>
+
+      {full && d.has_visual && d.parts.length > 0 && (
+        <section aria-labelledby={`pa-${slide.page}`} className="card">
+          <h3 id={`pa-${slide.page}`}>Parts</h3>
+          <ul>{d.parts.map((p, i) => <li key={i}>{p}</li>)}</ul>
+        </section>
+      )}
+
+      {full && d.relationships && (
+        <section aria-labelledby={`re-${slide.page}`} className="card">
+          <h3 id={`re-${slide.page}`}>How the parts relate</h3>
+          <p>{d.relationships}</p>
+        </section>
+      )}
+
+      {full && d.math.length > 0 && (
+        <section aria-labelledby={`ma-${slide.page}`} className="card">
+          <h3 id={`ma-${slide.page}`}>Formulas</h3>
+          {d.math.map((m, i) => (
+            <div key={i} className="formula">
+              <p>{m.spoken_context}</p>
+              {m.mathml
+                ? <div className="mathml" dangerouslySetInnerHTML={{ __html: m.mathml }} />
+                : <p><code>{m.latex}</code></p>}
+              <details><summary>LaTeX source</summary><pre><code>{m.latex}</code></pre></details>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {full && d.tables.length > 0 && (
+        <section aria-labelledby={`ta-${slide.page}`} className="card">
+          <h3 id={`ta-${slide.page}`}>Tables</h3>
+          {d.tables.map((t, i) => {
+            const width = Math.max(...t.rows.map((r) => r.length))
+            return (
+              <div className="table-wrap" key={i}>
+                <table>
+                  <caption>{t.caption}</caption>
+                  <thead>
+                    <tr><td />{Array.from({ length: width }, (_, c) => <th scope="col" key={c}>Column {c + 1}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {t.rows.map((row, r) => (
+                      <tr key={r}><th scope="row">Row {r + 1}</th>{row.map((v, c) => <td key={c}>{v}</td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )
+          })}
+        </section>
+      )}
+
+      {settings.slideText && slide.text && (
+        <details className="card plain">
+          <summary>Slide's own text</summary>
+          <pre className="slide-text">{slide.text}</pre>
+        </details>
+      )}
+
+      {settings.images && (
+        <details className="card plain">
+          <summary>Original slide image</summary>
+          <a href={slide.image} target="_blank" rel="noreferrer">
+            <img src={slide.image} alt={`Original image of slide ${slide.page}. The description above gives its content.`} />
+          </a>
+        </details>
+      )}
+
+      <AskPanel key={slide.page} lecture={lecture} page={slide.page} />
+    </article>
+  )
+}

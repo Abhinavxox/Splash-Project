@@ -61,3 +61,10 @@ Decision. Build `prototype/braille.py`: liblouis UEB grade 2 BRF files (32 cells
 Options. Rely only on the screen reader's braille from the HTML (Oct 25 decision), build our own translator, or use liblouis.
 Evidence. Back-translation kept 136 of 136 numbers and 719 of 720 words on 3 slides. The check found a real tool-chain bug (LaTeX backslashes eaten) on its first run, now fixed and tested. APH lists BRF and PNG among the files the Monarch opens.
 Would change if. A braille reader finds the BRF hard to read, or braille users say the screen reader's braille from the HTML is enough.
+
+## December 16. Put P1 and P2 behind one accessible web app
+
+Decision. Build a React web app (`webapp/`) with a small Python API (`prototype/server.py`) that reuses the tested prototype code, and make follow-up questions a real conversation (earlier answers are sent as history).
+Options. Keep the static HTML page and the command line, or build an app.
+Evidence. Students could not upload, keep a conversation, or get braille without a terminal. After building: axe-core found 0 WCAG A/AA violations on all pages, including high contrast; 44 back-end and 8 front-end tests pass; a two-step conversation worked with the live model.
+Would change if. A screen reader walk-through or blind users find the app harder to use than the plain HTML page.
