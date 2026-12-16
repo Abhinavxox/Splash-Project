@@ -1,0 +1,49 @@
+{
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/api/lectures",
+      "destination": "/data/lectures.json"
+    },
+    {
+      "source": "/api/lectures/:name/ask",
+      "destination": "/api/ask?name=:name"
+    },
+    {
+      "source": "/api/lectures/:name/braille",
+      "destination": "/api/disabled"
+    },
+    {
+      "source": "/api/upload",
+      "destination": "/api/disabled"
+    },
+    {
+      "source": "/api/lectures/:name",
+      "destination": "/data/lecture/:name.json"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/files/(.*)\\.brf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=us-ascii"
+        }
+      ]
+    },
+    {
+      "source": "/files/(.*)\\.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  ]
+}
