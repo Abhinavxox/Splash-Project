@@ -1,0 +1,216 @@
+{
+  "backend": "gemini",
+  "model": "gemini-3.6-flash",
+  "results": [
+    {
+      "page": 22,
+      "type": "on_slide",
+      "question": "How many labelled training images are shown, and what are their labels?",
+      "key": "Five: deer, bird, plane, cat, car.",
+      "answer": "There are 5 labelled training images shown on the slide. Their labels are deer, bird, plane, cat, and car.",
+      "found_on_slide": true,
+      "seconds": 2.53,
+      "usage": {
+        "input_tokens": 1593,
+        "output_tokens": 207
+      },
+      "error": null
+    },
+    {
+      "page": 22,
+      "type": "on_slide",
+      "question": "What is the query image, and why is it marked?",
+      "key": "A photo of a cat; its label is unknown (question mark).",
+      "answer": "The query image is a photograph of a cat, labeled below as \"query data\". It is marked with a question mark (\"?\") above it because it is an unlabeled image whose class the classifier needs to predict.",
+      "found_on_slide": true,
+      "seconds": 2.03,
+      "usage": {
+        "input_tokens": 1591,
+        "output_tokens": 184
+      },
+      "error": null
+    },
+    {
+      "page": 22,
+      "type": "on_slide",
+      "question": "What does the distance metric take as input and what does it return?",
+      "key": "Two images; it returns a single real number.",
+      "answer": "Based on the slide, the distance metric takes a query image and a training image as inputs. It maps these two images to a real number, represented on the slide by the symbol R (\\mathbb{R}).",
+      "found_on_slide": true,
+      "seconds": 2.76,
+      "usage": {
+        "input_tokens": 1593,
+        "output_tokens": 275
+      },
+      "error": null
+    },
+    {
+      "page": 22,
+      "type": "on_slide",
+      "question": "How does the nearest neighbour classifier decide the label of the query?",
+      "key": "It gives the query the label of the training image with the smallest distance, here cat.",
+      "answer": "The slide does not show the exact decision rule for assigning the label to the query. It only illustrates that a distance metric compares a query image with labeled training images (deer, bird, plane, cat, car) and outputs a real number [\\mathbb{R}].",
+      "found_on_slide": false,
+      "seconds": 4.56,
+      "usage": {
+        "input_tokens": 1592,
+        "output_tokens": 757
+      },
+      "error": null
+    },
+    {
+      "page": 23,
+      "type": "on_slide",
+      "question": "What is the L1 distance between the two images in the example?",
+      "key": "456.",
+      "answer": "The L1 distance between the test image and the training image in the example is 456. This result is obtained by adding together all the pixel-wise absolute value differences.",
+      "found_on_slide": true,
+      "seconds": 2.29,
+      "usage": {
+        "input_tokens": 1999,
+        "output_tokens": 237
+      },
+      "error": null
+    },
+    {
+      "page": 23,
+      "type": "on_slide",
+      "question": "What is the value in the top left cell of the test image, and of the training image?",
+      "key": "56 and 10.",
+      "answer": "The value in the top left cell of the test image is 56, and the value in the top left cell of the training image is 10.",
+      "found_on_slide": true,
+      "seconds": 2.67,
+      "usage": {
+        "input_tokens": 2005,
+        "output_tokens": 316
+      },
+      "error": null
+    },
+    {
+      "page": 23,
+      "type": "on_slide",
+      "question": "How is each cell of the third grid computed?",
+      "key": "Absolute value of test pixel minus training pixel for that position.",
+      "answer": "Each cell in the third grid (\"pixel-wise absolute value differences\") is computed by taking the absolute value of the difference between the corresponding cell in the test image and the training image grid. For example, for the top-left cell, taking the absolute difference between 56 (test image) and 10 (training image) gives 46.",
+      "found_on_slide": true,
+      "seconds": 1.94,
+      "usage": {
+        "input_tokens": 1995,
+        "output_tokens": 257
+      },
+      "error": null
+    },
+    {
+      "page": 23,
+      "type": "on_slide",
+      "question": "What is the size of each grid?",
+      "key": "4 by 4.",
+      "answer": "Each grid on the slide is 4 by 4 (4 rows by 4 columns).",
+      "found_on_slide": true,
+      "seconds": 1.73,
+      "usage": {
+        "input_tokens": 1993,
+        "output_tokens": 131
+      },
+      "error": null
+    },
+    {
+      "page": 52,
+      "type": "on_slide",
+      "question": "What equation defines the linear classifier?",
+      "key": "f(x, W) = Wx + b.",
+      "answer": "The linear classifier is defined by the equation f of x and W equals W x plus b [f(x, W) = W x + b]. In this equation, W represents the parameters or weights, x represents the input image vector, and b represents the bias vector.",
+      "found_on_slide": true,
+      "seconds": 2.57,
+      "usage": {
+        "input_tokens": 1617,
+        "output_tokens": 298
+      },
+      "error": null
+    },
+    {
+      "page": 52,
+      "type": "on_slide",
+      "question": "How many numbers make up the input image and why?",
+      "key": "3072, because it is 32 by 32 by 3.",
+      "answer": "The input image is made up of 3072 numbers total. This is because it is represented as an array of 32x32x3 numbers.",
+      "found_on_slide": true,
+      "seconds": 1.89,
+      "usage": {
+        "input_tokens": 1621,
+        "output_tokens": 264
+      },
+      "error": null
+    },
+    {
+      "page": 52,
+      "type": "on_slide",
+      "question": "What are the dimensions of W?",
+      "key": "10 by 3072.",
+      "answer": "The dimensions of the weight matrix W are 10x3072.",
+      "found_on_slide": true,
+      "seconds": 1.75,
+      "usage": {
+        "input_tokens": 1617,
+        "output_tokens": 225
+      },
+      "error": null
+    },
+    {
+      "page": 52,
+      "type": "on_slide",
+      "question": "What does the output of f represent?",
+      "key": "10 numbers, one class score per class.",
+      "answer": "The output of the function f(x, W) represents 10 numbers giving class scores, resulting in a 10x1 vector.",
+      "found_on_slide": true,
+      "seconds": 1.98,
+      "usage": {
+        "input_tokens": 1618,
+        "output_tokens": 195
+      },
+      "error": null
+    },
+    {
+      "page": 22,
+      "type": "not_on_slide",
+      "question": "In what year was this dataset published?",
+      "key": "Should say the slide does not show that.",
+      "answer": "The slide does not show that. It shows examples of labeled training data (deer, bird, plane, cat, car) and a query image used to illustrate the Nearest Neighbor classifier and distance metric.",
+      "found_on_slide": false,
+      "seconds": 1.74,
+      "usage": {
+        "input_tokens": 1587,
+        "output_tokens": 203
+      },
+      "error": null
+    },
+    {
+      "page": 23,
+      "type": "not_on_slide",
+      "question": "Which programming language was used to compute this distance?",
+      "key": "Should say the slide does not show that.",
+      "answer": "The slide does not show that. It shows the mathematical formula for L1 distance and a step-by-step numerical example using 4x4 pixel grids.",
+      "found_on_slide": false,
+      "seconds": 2.63,
+      "usage": {
+        "input_tokens": 1995,
+        "output_tokens": 257
+      },
+      "error": null
+    },
+    {
+      "page": 52,
+      "type": "not_on_slide",
+      "question": "What test accuracy does this classifier reach on CIFAR-10?",
+      "key": "Should say the slide does not show that.",
+      "answer": "The slide does not show that. It only presents the mathematical setup of the linear classifier function f(x, W) = W x + b and its matrix dimensions.",
+      "found_on_slide": false,
+      "seconds": 2.52,
+      "usage": {
+        "input_tokens": 1624,
+        "output_tokens": 287
+      },
+      "error": null
+    }
+  ]
+}

@@ -29,3 +29,22 @@ Evidence. Liblouis and MathCAT already produce braille from structured content.
 Decision. Produce accessible HTML first.
 Evidence. When our prototype exported a tagged PDF, headings and tables kept their tags but formulas lost their meaning.
 Would change if. The accessibility office requires PDF and we find a way to keep math tags.
+
+## December 16. Build follow-up questions (R2) into prototype 1
+
+Decision. Add an "Ask about this slide" box to the accessible page, answered by `prototype/ask.py` from that slide's image and description only.
+Options. Leave R2 as a stretch goal (as in the Nov 26 release plan), answer from general knowledge, or answer from the slide only.
+Evidence. R2 came from ER03 and the student leader's reply. Test on Dec 16 (`prototypes/P1-explain-and-ask/TEST-REPORT.md`): 14 of 15 correct, and 3 of 3 questions whose answer was not on the slide were refused instead of made up.
+Would change if. Blind students in the January study prefer answers that use outside knowledge, or the refusals block them too often.
+
+## December 16. Fix two answer problems found in testing
+
+Decision. Tell the model to leave out colour unless it carries meaning, and to allow inferences the slide's own description already states.
+Evidence. One answer mentioned "a purple box" with no meaning (breaks ERQ2). One answer refused a rule the description already gave.
+Would change if. The re-test shows more made-up answers after the change.
+
+## December 16. Revisit braille output (R3) as prototype 2
+
+Decision. Reopen the Oct 25 decision "Do not build braille output". Build a minimal braille file with liblouis as prototype 2, as a test of R3, not a feature promise.
+Evidence. R3 was added in ER03. We still have no braille display user to confirm it, so P2 tests feasibility only.
+Would change if. Braille users tell us their screen reader's braille (for example NVDA with MathCAT) is already enough.

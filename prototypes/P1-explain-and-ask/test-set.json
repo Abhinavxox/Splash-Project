@@ -1,0 +1,97 @@
+{
+  "written": "2026-12-16, before any answer was generated",
+  "source": "on_slide questions and keys copied unchanged from research/study/questions-draft.json (written Nov 25); not_on_slide questions added Dec 16 to test grounding",
+  "pdf": "test-data/cs231n_lecture2.pdf",
+  "items": [
+    {
+      "page": 22,
+      "type": "on_slide",
+      "question": "How many labelled training images are shown, and what are their labels?",
+      "key": "Five: deer, bird, plane, cat, car."
+    },
+    {
+      "page": 22,
+      "type": "on_slide",
+      "question": "What is the query image, and why is it marked?",
+      "key": "A photo of a cat; its label is unknown (question mark)."
+    },
+    {
+      "page": 22,
+      "type": "on_slide",
+      "question": "What does the distance metric take as input and what does it return?",
+      "key": "Two images; it returns a single real number."
+    },
+    {
+      "page": 22,
+      "type": "on_slide",
+      "question": "How does the nearest neighbour classifier decide the label of the query?",
+      "key": "It gives the query the label of the training image with the smallest distance, here cat."
+    },
+    {
+      "page": 23,
+      "type": "on_slide",
+      "question": "What is the L1 distance between the two images in the example?",
+      "key": "456."
+    },
+    {
+      "page": 23,
+      "type": "on_slide",
+      "question": "What is the value in the top left cell of the test image, and of the training image?",
+      "key": "56 and 10."
+    },
+    {
+      "page": 23,
+      "type": "on_slide",
+      "question": "How is each cell of the third grid computed?",
+      "key": "Absolute value of test pixel minus training pixel for that position."
+    },
+    {
+      "page": 23,
+      "type": "on_slide",
+      "question": "What is the size of each grid?",
+      "key": "4 by 4."
+    },
+    {
+      "page": 52,
+      "type": "on_slide",
+      "question": "What equation defines the linear classifier?",
+      "key": "f(x, W) = Wx + b."
+    },
+    {
+      "page": 52,
+      "type": "on_slide",
+      "question": "How many numbers make up the input image and why?",
+      "key": "3072, because it is 32 by 32 by 3."
+    },
+    {
+      "page": 52,
+      "type": "on_slide",
+      "question": "What are the dimensions of W?",
+      "key": "10 by 3072."
+    },
+    {
+      "page": 52,
+      "type": "on_slide",
+      "question": "What does the output of f represent?",
+      "key": "10 numbers, one class score per class."
+    },
+    {
+      "page": 22,
+      "type": "not_on_slide",
+      "question": "In what year was this dataset published?",
+      "key": "Should say the slide does not show that."
+    },
+    {
+      "page": 23,
+      "type": "not_on_slide",
+      "question": "Which programming language was used to compute this distance?",
+      "key": "Should say the slide does not show that."
+    },
+    {
+      "page": 52,
+      "type": "not_on_slide",
+      "question": "What test accuracy does this classifier reach on CIFAR-10?",
+      "key": "Should say the slide does not show that."
+    }
+  ]
+}
