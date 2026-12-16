@@ -72,9 +72,19 @@ def validate(question, page, out_dir):
     return question, json.loads(desc.read_text()), image
 
 
-def build_prompt(question, description):
+MAX_HISTORY = 6  # earlier question/answer pairs kept for back-and-forth (R2)
+
+
+def build_prompt(question, description, history=None):
+    convo = ""
+    for turn in (history or [])[-MAX_HISTORY:]:
+        q, a = str(turn.get("question", ""))[:MAX_QUESTION], str(turn.get("answer", ""))[:2000]
+        if q and a:
+            convo += f"Student: {q}\nYou: {a}\n"
+    if convo:
+        convo = f"Earlier in this conversation about the same slide:\n{convo}\n"
     return (f"Saved description of this slide (JSON):\n{json.dumps(description, ensure_ascii=False)}\n\n"
-            f"Student's question: {question}")
+            f"{convo}Student's question: {question}")
 
 
 def _gemini(client, image_bytes, text):
@@ -114,12 +124,12 @@ def _claude(client, image_bytes, text):
             {"input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens})
 
 
-def answer(client, backend, question, page, out_dir, call=None):
+def answer(client, backend, question, page, out_dir, call=None, history=None):
     """Return a dict {answer, found_on_slide, usage, seconds}. Raises AskError."""
     question, description, image = validate(question, page, out_dir)
     call = call or (_gemini if backend == "gemini" else _claude)
     t0 = time.time()
-    raw, usage = call(client, image.read_bytes(), build_prompt(question, description))
+    raw, usage = call(client, image.read_bytes(), build_prompt(question, description, history))
     try:
         result = json.loads(raw)
         text = str(result["answer"]).strip()

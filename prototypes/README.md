@@ -27,6 +27,7 @@ Each loop has four steps. Every prototype file below is written in this order.
 |---|---|---|---|
 | P1 | [`P1-explain-and-ask/`](P1-explain-and-ask/DESIGN.md) | R1, R2 | R1 built and measured. R2 built and tested Dec 16 ([test report](P1-explain-and-ask/TEST-REPORT.md)) |
 | P2 | [`P2-braille/`](P2-braille/DESIGN.md) | R3 | Built Dec 16 ([test report](P2-braille/TEST-REPORT.md)). BRF + tactile PNG for the Monarch. Not checked by a braille reader |
+| App | [`WEB-APP.md`](WEB-APP.md) | R1, R2, R3 | React web app over P1 and P2, built Dec 16. 0 axe violations; 44 back-end and 8 front-end tests pass |
 
 ## History of loops so far
 

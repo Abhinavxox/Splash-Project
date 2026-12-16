@@ -114,6 +114,11 @@ def main():
             if err:
                 errors.append((slide["page"], err))
 
+    # Slide manifest for the web app (server.py): title, text and image per slide.
+    (out / "slides.json").write_text(json.dumps(
+        [{"page": s["page"], "title": s["title"], "text": s["text"],
+          "image": f"images/{pathlib.Path(s['image']).name}"} for s in slides], indent=2))
+
     html_path = out / f"{name}-accessible.html"
     display = name.split("_")[-1] if name.startswith("http") else name
     build_html.build(display.replace("_", " ").replace("-", " "), slides, html_path)
