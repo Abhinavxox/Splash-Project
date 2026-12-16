@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { api, type Turn } from '../api'
+import { exampleQuestions } from '../examples'
 
 interface Props {
   lecture: string
@@ -23,7 +24,11 @@ export function AskPanel({ lecture, page, turns: outer, onTurns }: Props) {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
-    const q = question.trim()
+    await send(question)
+  }
+
+  async function send(raw: string) {
+    const q = raw.trim()
     if (!q) {
       setError('Please type a question first.')
       return
@@ -56,6 +61,17 @@ export function AskPanel({ lecture, page, turns: outer, onTurns }: Props) {
             </li>
           ))}
         </ol>
+      )}
+      {turns.length === 0 && (
+        <div className="examples">
+          <h4 id={`${id}-ex`}>Try a question</h4>
+          <ul aria-labelledby={`${id}-ex`}>
+            {exampleQuestions(lecture, page).map((q) => (
+              <li key={q}><button type="button" className="chip" disabled={busy} onClick={() => send(q)}>{q}</button></li>
+            ))}
+          </ul>
+          <p className="hint">Or type your own below.</p>
+        </div>
       )}
       <form onSubmit={submit} className="ask-form">
         <label htmlFor={`${id}-q`}>

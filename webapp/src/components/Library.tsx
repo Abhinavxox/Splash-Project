@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { api, type LectureSummary } from '../api'
+import { EXAMPLE_LECTURE } from '../examples'
+import { Welcome, WELCOME_KEY } from './Welcome'
 
 interface Props { onOpen: (name: string) => void }
 
@@ -8,6 +10,7 @@ export function Library({ onOpen }: Props) {
   const [error, setError] = useState('')
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
+  const [welcome, setWelcome] = useState(() => !localStorage.getItem(WELCOME_KEY))
   const file = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -38,6 +41,7 @@ export function Library({ onOpen }: Props) {
 
   return (
     <>
+      {welcome && <Welcome onDone={() => setWelcome(false)} onTry={(h) => { location.hash = h }} />}
       <section className="hero" aria-labelledby="lib-h">
         <h1 id="lib-h">Lectern</h1>
         <p className="lead">Open a lecture to hear what each diagram, chart and formula teaches, ask follow-up questions
@@ -62,10 +66,11 @@ export function Library({ onOpen }: Props) {
         {items?.length === 0 && <p>No lectures yet. Add a PDF above.</p>}
         {items && items.length > 0 && (
           <ul className="lectures">
-            {items.map((l) => (
+            {[...items].sort((a, b) => Number(b.name === EXAMPLE_LECTURE) - Number(a.name === EXAMPLE_LECTURE)).map((l) => (
               <li key={l.name}>
                 <button className="lecture-card" onClick={() => onOpen(l.name)}>
                   <span className="t">{l.title}</span>
+                  {l.name === EXAMPLE_LECTURE && <span className="ex-tag">Example</span>}
                   <span className="m">{l.slides} slides{l.braille ? ' · braille ready' : ''}</span>
                   <span className="m folder">Folder: {l.name}</span>
                 </button>
