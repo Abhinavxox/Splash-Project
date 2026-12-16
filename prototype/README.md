@@ -32,6 +32,7 @@ The output goes to `out/<pdf name>/<pdf name>-accessible.html`. Open it in any b
 | `ask.py` | R2 follow-up questions. `ask.py serve out/<name>` serves the page with a working **Ask about this slide** box on 127.0.0.1; `ask.py once out/<name> 22 "question"` answers in the terminal. Answers come only from that slide. Logs to `out/<name>/ask-log.csv` without the question text |
 | `ask_acceptance.py` | Live acceptance test for `ask.py` on a fixed question set. See `prototypes/P1-explain-and-ask/TEST-REPORT.md` |
 | `tests/` | Automated tests, no network: `python3 -m unittest discover -s tests -v` |
+| `braille.py` | R3 braille. `braille.py out/<name>` writes `out/<name>/braille/`: a BRF file (UEB grade 2, 32 cells per line for the APH Monarch; `--width 40` for most displays), a Unicode braille preview, black-and-white PNGs for the Monarch's Tactile Viewer, and a back-translation check. Needs `brew install liblouis` |
 | `simulate.py` | Simulated persona pre-test (not impact evidence). See `results/sim/summary.md` |
 | `runs.csv` | One row per run: time taken, tokens and cost in USD. This is the evidence for M3 and M4. Commit it |
 | `make_accessible.py`, `slides.json` | **Superseded.** The Oct 25 sketch with hand-written descriptions for 3 slides. Kept as project history; `run.py --offline slides.json` uses it only to test the pipeline without an API key |

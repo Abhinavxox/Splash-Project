@@ -54,3 +54,10 @@ Would change if. Braille users tell us their screen reader's braille (for exampl
 Decision. Keep the new ask prompt (no styling colours, allowed inferences). Same 14 of 15 score, and no answer mentioned colour.
 Evidence. Re-test in `prototypes/P1-explain-and-ask/TEST-REPORT.md` section 7. The colour problem also comes from the slide description, so the describe prompt needs the same fix and a new accuracy run.
 Would change if. The re-run of `evaluate.py` after a describe-prompt fix scores lower than 90% / 88%.
+
+## December 16. Build braille output (R3) as a feasibility prototype
+
+Decision. Build `prototype/braille.py`: liblouis UEB grade 2 BRF files (32 cells, for the APH Monarch), a Unicode preview, tactile PNGs for the Monarch's Tactile Viewer, and an automatic back-translation check.
+Options. Rely only on the screen reader's braille from the HTML (Oct 25 decision), build our own translator, or use liblouis.
+Evidence. Back-translation kept 136 of 136 numbers and 719 of 720 words on 3 slides. The check found a real tool-chain bug (LaTeX backslashes eaten) on its first run, now fixed and tested. APH lists BRF and PNG among the files the Monarch opens.
+Would change if. A braille reader finds the BRF hard to read, or braille users say the screen reader's braille from the HTML is enough.
