@@ -61,3 +61,20 @@
 - **Change** the prompt: no colour unless it carries meaning; allow plain inferences that the slide's own description states.
 - **Before the demo:** VoiceOver test of the Ask box; a second team member re-grades section 3.
 - Logged in `docs/decisions-log.md` (Dec 16).
+
+## 7. Re-test after the prompt fix (Dec 16, same day)
+
+**Change:** `ASK_PROMPT` in `prototype/ask.py` now (a) allows plain inferences that the slide's description already states, and (b) says not to mention colours, boxes or styling unless they carry meaning.
+**Same test set, same model.** Raw results: `results/p1-ask/acceptance-2026-12-16-v2.json`. Automated tests: 20 / 20 pass.
+
+| | Before | After |
+|---|---|---|
+| On-slide | 11 / 12 | 11 / 12 |
+| Not-on-slide refused | 3 / 3 | 3 / 3 |
+| Answers mentioning colour or boxes | 1 (end-to-end check) | 0 / 15 |
+
+The slide 22 decision-rule answer improved: it no longer refuses and says the classifier finds the closest training image. It still does not say the query gets that image's label ("cat"), so it is still a miss against the key.
+
+**Also found:** the colour slip starts in the slide description itself (slide 52 parts list: "A purple-boxed vector b"), written by `describe.py`. Not changed today, because changing the describe prompt would make the Nov 26 AI2D/ChartQA results out of date; it needs its own re-run.
+
+**Decision:** keep the new prompt. Next: fix the describe prompt the same way and re-run `evaluate.py`.

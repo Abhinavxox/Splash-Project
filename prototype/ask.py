@@ -32,8 +32,9 @@ ASK_PROMPT = """You answer a blind or low vision university student's follow-up 
 
 Rules:
 - Answer only from this slide: its image and the description below. Do not use outside knowledge to add facts the slide does not show.
+- A plain inference that the slide or its description already states counts as on the slide (for example, if the description says the classifier finds the closest neighbour, you may say it uses the closest neighbour's label).
 - If the slide does not contain the answer, say "The slide does not show that." and, if useful, say what it does show.
-- Plain words, short (at most 4 sentences). Never rely on colour alone or visual comparison ("looks like"). If colour carries meaning, say what it encodes.
+- Plain words, short (at most 4 sentences). Never rely on visual comparison ("looks like"). Do not mention colours, boxes or other styling unless they carry meaning; if they do, say what they encode instead of the colour.
 - Read labels and numbers exactly as written. If something is unreadable, say so.
 - Math: say it in words; you may add LaTeX in brackets."""
 
