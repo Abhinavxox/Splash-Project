@@ -27,6 +27,12 @@ To avoid cognitive overload, the app never shows everything at once.
 - Explain and Ask share the slide list and previous/next; the Ask screen starts with a one-line recap of the slide. A conversation is kept when switching between Explain and Ask, and the slide list shows "· 2 asked".
 - Help explains the three tools and screen reader keys in plain words.
 
+## Examples and onboarding
+
+- **Welcome guide** on first visit: four numbered steps (open, Explain, Ask, Braille) and a "Try the example lecture" button that opens slide 23. Focus moves to its heading. It is remembered in the browser; Help has "Show the welcome guide again".
+- **Example lecture** (CS231n lecture 2, slides 22, 23, 52) is marked "Example" and listed first.
+- **Ready-made questions** on the Ask screen, asked with one click. For the example lecture they come from the P1 test set; the third one on each slide is deliberately not on the slide, to show that Lectern says so. Other lectures get three general questions.
+
 ## Accessibility design
 
 - Landmarks (header, nav "Slides", main, footer) and a skip link.
@@ -44,7 +50,7 @@ To avoid cognitive overload, the app never shows everything at once.
 |---|---|---|
 | API (Python) | `tests/test_server.py`: lecture list, slide data with MathML, ask with history, plain-word errors, braille make and download, bad widths, path escapes, upload checks | 11 / 11 |
 | Whole back end | `python3 -m unittest discover -s tests` in `prototype/` | **44 / 44** |
-| Components | `npm test` in `webapp/`: routing (incl. round trip), full vs brief detail, focus on navigation, ask history sent, empty question, server error, axe-core structure rules | **9 / 9** |
+| Components | `npm test` in `webapp/`: routing (incl. round trip), full vs brief detail, focus on navigation, ask history sent, empty question, server error, axe-core structure rules | **12 / 12** |
 | Static checks | `npm run lint` (oxlint), `npm run build` (TypeScript) | Clean |
 | Accessibility scan, live app | axe-core 4.14 in the browser, WCAG 2.0/2.1 A and AA plus best practices, all `<details>` opened: library, settings, help, slide 23 (Explain), slide 23 (Ask), braille | **0 violations** on all 6 |
 | High contrast | same 6 screens with high contrast on | **0 violations** |

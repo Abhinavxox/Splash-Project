@@ -6,6 +6,7 @@ import type { Slide } from './api'
 import { lectureHash, parseHash } from './routes'
 import { AskPanel } from './components/AskPanel'
 import { SlideView } from './components/SlideView'
+import { Welcome, WELCOME_KEY } from './components/Welcome'
 import { DEFAULTS } from './settings'
 
 const slide: Slide = {
@@ -107,5 +108,32 @@ describe('AskPanel (R2)', () => {
     render(<AskPanel lecture="l" page={23} />)
     await userEvent.type(screen.getByLabelText('Your question about this slide'), 'x{Enter}')
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Slide 23 has not been processed.'))
+  })
+})
+
+describe('examples and onboarding', () => {
+  it('a ready-made question is asked with one click', async () => {
+    const f = mockFetch({ answer: 'It is 456.', found_on_slide: true })
+    render(<AskPanel lecture="lecture2" page={23} />)
+    await userEvent.click(screen.getByRole('button', { name: 'What is the L1 distance between the two images in the example?' }))
+    await waitFor(() => expect(screen.getByText('It is 456.')).toBeInTheDocument())
+    expect(JSON.parse(f.mock.calls[0][1].body).question).toBe('What is the L1 distance between the two images in the example?')
+    expect(screen.queryByRole('heading', { name: 'Try a question' })).toBeNull()
+  })
+
+  it('other lectures get general example questions', () => {
+    render(<AskPanel lecture="other" page={4} />)
+    expect(screen.getByRole('button', { name: 'What is this slide about, in one sentence?' })).toBeInTheDocument()
+  })
+
+  it('welcome guide focuses its heading and remembers it was seen', async () => {
+    localStorage.clear()
+    const done = vi.fn(), go = vi.fn()
+    render(<Welcome onDone={done} onTry={go} />)
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Welcome to Lectern' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Try the example lecture' }))
+    expect(localStorage.getItem(WELCOME_KEY)).toBe('1')
+    expect(go).toHaveBeenCalledWith('#/lecture/lecture2/23')
+    expect(done).toHaveBeenCalled()
   })
 })

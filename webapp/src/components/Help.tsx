@@ -1,3 +1,5 @@
+import { WELCOME_KEY } from './Welcome'
+
 export function Help() {
   return (
     <article className="help">
@@ -11,6 +13,7 @@ export function Help() {
         <li><h2>Braille</h2><p>Make a braille file (Unified English Braille, grade 2) for the whole lecture and
           download it for a braille display, the APH Monarch (32 cells), or an embosser.</p></li>
       </ol>
+      <p><button onClick={() => { localStorage.removeItem(WELCOME_KEY); location.hash = '#/' }}>Show the welcome guide again</button></p>
       <h2>Moving around with a screen reader</h2>
       <ul>
         <li>Press H to jump between headings. Each slide starts with a level 2 heading.</li>
