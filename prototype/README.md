@@ -29,6 +29,9 @@ The output goes to `out/<pdf name>/<pdf name>-accessible.html`. Open it in any b
 | `run.py` | Command line entry. Renders pages, calls the describer, builds the page, logs the run |
 | `describe.py` | Vision model call (Gemini 3.6 Flash by default; Claude Opus 5.5 with `SPLASH_BACKEND=claude`) with a fixed prompt and JSON schema. The rules come from ERQ1–ERQ4. Results are cached per page in `out/.../descriptions/`, so a re-run costs nothing |
 | `build_html.py` | HTML builder: headings per slide, layered description, MathML plus LaTeX source, real tables, the original image as a separate file. A **Reading settings** panel (standard labelled controls) lets each student set the detail level, text size, high contrast, whether to include the slide text and the image, and whether to expand LaTeX. Settings are saved in the browser |
+| `ask.py` | R2 follow-up questions. `ask.py serve out/<name>` serves the page with a working **Ask about this slide** box on 127.0.0.1; `ask.py once out/<name> 22 "question"` answers in the terminal. Answers come only from that slide. Logs to `out/<name>/ask-log.csv` without the question text |
+| `ask_acceptance.py` | Live acceptance test for `ask.py` on a fixed question set. See `prototypes/P1-explain-and-ask/TEST-REPORT.md` |
+| `tests/` | Automated tests, no network: `python3 -m unittest discover -s tests -v` |
 | `simulate.py` | Simulated persona pre-test (not impact evidence). See `results/sim/summary.md` |
 | `runs.csv` | One row per run: time taken, tokens and cost in USD. This is the evidence for M3 and M4. Commit it |
 | `make_accessible.py`, `slides.json` | **Superseded.** The Oct 25 sketch with hand-written descriptions for 3 slides. Kept as project history; `run.py --offline slides.json` uses it only to test the pipeline without an API key |
