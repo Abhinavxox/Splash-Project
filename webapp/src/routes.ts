@@ -1,10 +1,27 @@
-// Hash routes: #/ (library), #/lecture/<name>/<page|braille>
+// Hash routes:
+//   #/                                library
+//   #/help                            help
+//   #/lecture/<name>/<page>           explain one slide
+//   #/lecture/<name>/<page>/ask       ask about one slide
+//   #/lecture/<name>/braille          braille for the lecture
 
-export type Route = { view: 'library' } | { view: 'lecture'; name: string; page: number | 'braille' | null }
+export type Mode = 'explain' | 'ask' | 'braille'
+export type Route =
+  | { view: 'library' }
+  | { view: 'help' }
+  | { view: 'lecture'; name: string; page: number | null; mode: Mode }
 
 export function parseHash(hash: string): Route {
-  const m = hash.match(/^#\/lecture\/([^/]+)(?:\/(braille|\d+))?$/)
+  if (hash === '#/help') return { view: 'help' }
+  const m = hash.match(/^#\/lecture\/([^/]+)(?:\/(braille|\d+)(?:\/(ask))?)?$/)
   if (!m) return { view: 'library' }
-  const page = m[2] === 'braille' ? 'braille' : m[2] ? Number(m[2]) : null
-  return { view: 'lecture', name: decodeURIComponent(m[1]), page }
+  const name = decodeURIComponent(m[1])
+  if (m[2] === 'braille') return { view: 'lecture', name, page: null, mode: 'braille' }
+  return { view: 'lecture', name, page: m[2] ? Number(m[2]) : null, mode: m[3] ? 'ask' : 'explain' }
+}
+
+export function lectureHash(name: string, page: number | null, mode: Mode): string {
+  const n = encodeURIComponent(name)
+  if (mode === 'braille') return `#/lecture/${n}/braille`
+  return `#/lecture/${n}/${page ?? ''}${mode === 'ask' ? '/ask' : ''}`.replace(/\/$/, '')
 }

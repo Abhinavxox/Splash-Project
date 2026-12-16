@@ -131,11 +131,8 @@ details > summary { cursor: pointer; }
 .lecture-card .m { font-weight: 500; color: var(--muted); }
 
 /* Lecture */
-.lecture { display: grid; grid-template-columns: minmax(14rem, 19rem) 1fr; gap: 2rem; align-items: start; }
-@media (max-width: 52rem) { .lecture { grid-template-columns: 1fr; } }
-:root[style*="font-size: 160%"] .lecture, :root[style*="font-size: 200%"] .lecture { grid-template-columns: 1fr; }
 @media (min-width: 52.01rem) { .slides-nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; } }
-.lecture-title { font-size: 1.25rem; margin: .8rem 0; }
+.lecture-title { font-size: clamp(1.4rem, 3vw, 1.9rem); margin: .5rem 0 1rem; }
 .slides-nav ol { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .3rem; }
 .slides-nav ol a, .braille-link { display: block; padding: .55rem .75rem; border-radius: 10px; text-decoration: none;
   color: var(--ink); border: 2px solid transparent; }
@@ -143,7 +140,6 @@ details > summary { cursor: pointer; }
 .slides-nav a[aria-current="page"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 700; }
 .slides-nav a[aria-current="page"]::after { content: " (current)"; font-weight: 500; color: var(--muted); }
 .num { display: inline-block; min-width: 2.2rem; font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 700; }
-.braille-link { border-color: var(--line); font-weight: 700; }
 
 .slide h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 1rem; }
 .slide h2 .num { display: block; font-size: .95rem; text-transform: uppercase; letter-spacing: .08em; }
@@ -179,3 +175,36 @@ th { background: var(--accent-soft); }
 @media (prefers-reduced-motion: no-preference) {
   button, .lecture-card, .slides-nav a { transition: background-color .15s, border-color .15s; }
 }
+
+/* Navigation: one thing per screen */
+.topnav { display: flex; align-items: center; gap: 1rem; }
+.topnav ul { list-style: none; display: flex; gap: .3rem; margin: 0; padding: 0; }
+.topnav a { display: block; padding: .45rem .9rem; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 700; border: 2px solid transparent; }
+.topnav a:hover { background: var(--accent-soft); }
+.topnav a[aria-current="page"] { border-color: var(--accent); background: var(--accent-soft); }
+
+.lecture { display: block; }
+.lecture-head { margin-bottom: 1.25rem; }
+.modes ul { list-style: none; margin: 0; padding: .3rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .3rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.modes a { display: flex; flex-direction: column; padding: .65rem 1rem; border-radius: 12px; text-decoration: none; color: var(--ink); border: 2px solid transparent; }
+.modes a:hover { background: var(--accent-soft); }
+.modes a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+.mode-label { font-weight: 800; font-size: 1.1rem; }
+.mode-hint { font-size: .88rem; opacity: .85; }
+@media (max-width: 40rem) { .mode-hint { display: none; } }
+
+.lecture-body { display: grid; grid-template-columns: minmax(13rem, 17rem) 1fr; gap: 2rem; align-items: start; }
+.lecture-body.wide { grid-template-columns: 1fr; }
+@media (max-width: 52rem) { .lecture-body { grid-template-columns: 1fr; } }
+:root[style*="font-size: 160%"] .lecture-body, :root[style*="font-size: 200%"] .lecture-body { grid-template-columns: 1fr; }
+.nav-h { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 .5rem; }
+.badge { color: var(--muted); font-weight: 500; font-size: .9rem; }
+.cta { margin-top: 1.25rem; }
+.button.secondary { background: var(--surface); color: var(--accent); }
+.recap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1.2rem; }
+.slide-area article > h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 1rem; }
+.slide-area article > h2 .num { display: block; font-size: .95rem; text-transform: uppercase; letter-spacing: .08em; }
+.help { max-width: 48rem; }
+.steps { padding-left: 1.2rem; }
+.steps h2 { margin-bottom: .2rem; }
