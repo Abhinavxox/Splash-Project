@@ -26,7 +26,7 @@ Each loop has four steps. Every prototype file below is written in this order.
 | # | Folder | Requirements | Status on Dec 16 |
 |---|---|---|---|
 | P1 | [`P1-explain-and-ask/`](P1-explain-and-ask/DESIGN.md) | R1, R2 | R1 built and measured. R2 built and tested Dec 16 ([test report](P1-explain-and-ask/TEST-REPORT.md)) |
-| P2 | [`P2-braille/`](P2-braille/DESIGN.md) | R3 | Designed, not built |
+| P2 | [`P2-braille/`](P2-braille/DESIGN.md) | R3 | Built Dec 16 ([test report](P2-braille/TEST-REPORT.md)). BRF + tactile PNG for the Monarch. Not checked by a braille reader |
 
 ## History of loops so far
 
@@ -37,5 +37,6 @@ Each loop has four steps. Every prototype file below is written in this order.
 | 2 | Nov 25 | Are our test questions broken? | AI personas only, not users (`results/sim/`) | No |
 | 3 | Nov 26 | Are the descriptions correct? | AI2D 90%, ChartQA 88% (`results/eval/summary.md`) | No |
 | 4 | Dec 16 | Do follow-up answers make things up? (R2) | 14/15 on a fixed set; 3/3 off-slide questions refused (`results/p1-ask/`) | Yes, Dec 16 |
+| 5 | Dec 16 | Can braille be made automatically without losing content? (R3) | 136/136 numbers, 719/720 words survive back-translation; 1 tool bug fixed | Yes, Dec 16 |
 
 The missing step 4 decisions are the main gap. The professor asked "what was decided?" in ER02.
