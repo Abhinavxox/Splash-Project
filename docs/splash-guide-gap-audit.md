@@ -1,6 +1,6 @@
 # SPLASH guide gap audit
 
-Checked on Dec 16, 2026: every requirement in the course guide (`COMP8117_Project_SPLASH_Overview_2_0_202603F.html`, all 1,226 lines) against what is actually in this repo.
+Checked on Dec 16, 2026: every requirement in the course guide (`docs/course/splash-guide.html`, all 1,226 lines) against what is actually in this repo.
 
 **Status key:**
 - ✅ done, with a file as evidence
@@ -8,6 +8,17 @@ Checked on Dec 16, 2026: every requirement in the course guide (`COMP8117_Projec
 - ❌ missing
 
 "Owner" follows `docs/final-plan-to-defense.md` where that file already assigns the work. Otherwise it says **TBD**: the team has to decide.
+
+## Files started on Dec 16 (gaps stay open until they are filled with real data)
+
+| Gap | File | State |
+|---|---|---|
+| System map, four roles, "why not done before", UML, evidence plan (C, D, E8, N2) | `docs/system-analysis.md` | Written; evidence rows still open |
+| AI-use and collaboration disclosure (O) | `docs/ai-use-disclosure.md` | Written; each member confirms their row |
+| Costs and resources (H) | `docs/resource-and-cost-register.md` | Template; **rate decision and hours still empty** |
+| Reflective reports (M) | `docs/reflections/README.md` | Template + hints; **no reports yet** |
+| Each person's deliverables | `docs/team-work-packs-MOCKUP.md` | Mockup only; placeholders, no data |
+| Everything above in one visual page | `docs/project-pack.html` | |
 
 ## The five biggest gaps
 

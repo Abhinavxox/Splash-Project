@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style data-page-style>
+    /* ── SPLASH palette (page only) ────────────────────── */
+    .splash-page {
+      --sp-blue: #0369a1;
+      --sp-blue-dark: #0c4a6e;
+      --sp-sky: #38bdf8;
+      --sp-sky-light: #e0f2fe;
+      --sp-water: #f0f9ff;
+    }
+
+    /* ── Logo card ─────────────────────────────────────── */
+    .splash-logo-card { text-align: center; }
+    .splash-logo-card img { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
+
+    /* ── Lists inside dark boxnotes ────────────────────── */
+    .boxnote-dark ul, .boxnote-dark li { color: #e2e8f0; }
+    .boxnote-dark li::marker { color: var(--sp-sky); }
+
+    /* ── Tables ────────────────────────────────────────── */
+    .splash-table-wrap { overflow-x: auto; margin: 16px 0 28px; }
+    .splash-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+    .splash-table th { background: var(--structure); color: #f1f5f9; padding: 10px 14px; text-align: left; font-weight: 700; font-size: 0.8em; letter-spacing: 0.4px; }
+    .splash-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-main); }
+    .splash-table tr:last-child td { border-bottom: none; }
+    .splash-table tr:nth-child(even) td { background: #f8fafc; }
+
+
+    /* ── SPLASH competency × Learning Outcome matrix ─────────── */
+    .competency-matrix-wrap { margin: 16px 0 10px; overflow: visible; }
+    .competency-matrix {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+      font-size: 0.86em;
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 6px;
+      overflow: visible;
+      background: #fff;
+    }
+    .competency-matrix th,
+    .competency-matrix td {
+      border-right: 1px solid var(--border, #e2e8f0);
+      border-bottom: 1px solid var(--border, #e2e8f0);
+    }
+    .competency-matrix tr:last-child th,
+    .competency-matrix tr:last-child td { border-bottom: none; }
+    .competency-matrix th:last-child,
+    .competency-matrix td:last-child { border-right: none; }
+    .competency-matrix thead th {
+      background: var(--structure, #0f172a);
+      color: #f8fafc;
+      text-align: center;
+      vertical-align: middle;
+      padding: 9px 4px;
+      font-size: 0.78em;
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      white-space: nowrap;
+      position: relative;
+      overflow: visible;
+    }
+    .competency-matrix thead th:first-child {
+      width: 42%;
+      text-align: left;
+      padding-left: 12px;
+    }
+    .competency-matrix tbody th {
+      text-align: left;
+      padding: 9px 12px;
+      font-weight: 650;
+      color: var(--text-dark, #0f172a);
+      background: #fff;
+      line-height: 1.35;
+    }
+    .competency-matrix tbody td {
+      text-align: center;
+      vertical-align: middle;
+      padding: 7px 3px;
+      background: #fff;
+      color: var(--text-main, #334155);
+    }
+    .competency-matrix tbody tr:nth-child(even) th,
+    .competency-matrix tbody tr:nth-child(even) td { background: #f8fafc; }
+    .competency-matrix .matrix-x {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 1.05em;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--accent, #c2410c);
+    }
+    .competency-matrix .hover-trigger {
+      color: inherit;
+      border-bottom-color: rgba(255,255,255,0.55);
+      cursor: help;
+    }
+    .competency-matrix .hover-panel {
+      width: 285px;
+      white-space: normal;
+      text-align: left;
+      font-weight: 400;
+      letter-spacing: normal;
+      z-index: 500;
+    }
+    .competency-matrix-key {
+      margin: 8px 0 24px;
+      font-size: 0.78em;
+      color: #64748b;
+      text-align: right;
+    }
+    @media (max-width: 800px) {
+      .competency-matrix-wrap { overflow-x: auto; padding-bottom: 6px; }
+      .competency-matrix { min-width: 760px; }
+    }
+    .splash-tba { color: #94a3b8; font-style: italic; }
+
+    /* ── Two-column cards ──────────────────────────────── */
+    .splash-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 24px; }
+    .splash-card { border: 1px solid var(--border); border-top: 4px solid var(--sp-sky); padding: 16px 18px; background: #fff; }
+    .splash-card.alt { border-top-color: var(--sp-blue); }
+    .splash-card-title { font-weight: 800; font-size: 1.05em; color: var(--sp-blue-dark); margin-bottom: 8px; }
+    .splash-card-kicker { font-size: 0.76em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #64748b; margin-bottom: 4px; }
+    .splash-card p { margin: 0 0 8px; font-size: 0.93em; }
+    .splash-card p:last-child { margin-bottom: 0; }
+    .splash-card ul { margin: 0; padding-left: 20px; font-size: 0.93em; }
+    .splash-card li { margin-bottom: 4px; }
+    .splash-card li::marker { color: var(--sp-blue); }
+    @media (max-width: 600px) { .splash-duo { grid-template-columns: 1fr; } }
+
+    /* ── Three-stage conceptual chain ──────────────────── */
+    .splash-chain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 24px; }
+    .splash-chain-item { position: relative; border: 1px solid var(--border); background: var(--sp-water); padding: 14px 16px; }
+    .splash-chain-item strong { display: block; color: var(--sp-blue-dark); margin-bottom: 4px; }
+    .splash-chain-item span { font-size: 0.9em; color: var(--text-main); }
+    @media (max-width: 760px) { .splash-chain { grid-template-columns: 1fr; } }
+
+    /* ── Numbered steps ────────────────────────────────── */
+    .splash-steps { counter-reset: sp-step; list-style: none; padding: 0; margin: 16px 0 24px; }
+    .splash-steps li { counter-increment: sp-step; position: relative; padding: 10px 14px 10px 52px; border-left: 3px solid var(--sp-sky); background: #f6fbfe; margin-bottom: 8px; }
+    .splash-steps li::before { content: counter(sp-step); position: absolute; left: 14px; top: 9px; width: 26px; height: 26px; border-radius: 50%; background: var(--sp-blue-dark); color: var(--sp-sky); font-weight: 800; font-size: 0.85em; display: flex; align-items: center; justify-content: center; }
+
+    /* ── Compact process line ──────────────────────────── */
+    .splash-process { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin: 18px 0 24px; }
+    .splash-process span { display: inline-block; border: 1px solid #bae6fd; background: #f0f9ff; color: var(--sp-blue-dark); font-size: 0.86em; font-weight: 700; padding: 6px 9px; }
+    .splash-process i { color: #64748b; }
+
+    /* ── Core SPLASH responsibilities ───────────────────── */
+    .splash-responsibilities {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+    .splash-responsibility {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sp-blue);
+      background: #f8fafc;
+      padding: 14px 16px;
+    }
+    .splash-responsibility-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--sp-blue-dark);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .splash-responsibility-title i { color: var(--sp-blue); font-size: 1.15em; }
+    .splash-responsibility p { margin: 0; font-size: 0.93em; }
+    @media (max-width: 700px) {
+      .splash-responsibilities { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <script src="bootstrap-config.js"></script>
+  <script
+    src="bootstrap.js"
+    data-page-type="course-page"
+    data-modules="tabler-icons"
+  ></script>
+</head>
+<body>
+
+  <div class="edtech-wrapper splash-page">
+
+    <div id="fw-sticky-bar"></div>
+    <div id="fw-hero"></div>
+
+    <div class="edtech-container">
+
+      <!-- ── SIDEBAR BEFORE ─────────────────────────────── -->
+      <aside class="sidebar-before">
+
+        <div class="sidebar-card splash-logo-card">
+          <img data-asset="splash-logo.png" alt="SPLASH: Self-Paced Learning in Applied Software for Humanity">
+        </div>
+
+        <div class="sidebar-card">
+          <h3>🌊 SPLASH at a Glance</h3>
+          <div class="fact-row">
+            <span class="fact-label">Format</span>
+            <span class="fact-value">Self-directed learning</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Milestones</span>
+            <span class="fact-value">3 minimum</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Group size</span>
+            <span class="fact-value">4 members</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Attempts</span>
+            <span class="fact-value">Unlimited</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Resources</span>
+            <span class="fact-value">Limited — must be evaluated</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Deadlines</span>
+            <span class="fact-value">Indicative</span>
+          </div>
+        </div>
+
+      </aside>
+
+      <div class="summary-box">
+        <div class="summary-box-title">🌊 Before You Start</div>
+        <p>
+          SPLASH does not give you a project plan to execute. You investigate a real situation, decide where software
+          can meaningfully intervene, construct an engineering approach, gather evidence, observe consequences, and
+          revise your decisions when reality contradicts your assumptions.
+        </p>
+        <p>
+          The project is the environment in which you learn. <strong>Your engineering reasoning and the evidence that
+          supports it are what make that learning visible.</strong>
+        </p>
+      </div>
+
+      <!-- ── MAIN CONTENT ──────────────────────────────── -->
+      <main class="main-content">
+
+        <nav class="inline-toc"></nav>
+
+        <!-- ── 1. WHAT SPLASH IS ─────────────────────── -->
+        <h2 id="section-what">What SPLASH Is</h2>
+
+        <p>
+          <strong>SPLASH — Self-Paced Learning in Applied Software for Humanity — is a self-directed, experiential
+          learning environment for the practice of user-centered and system-oriented software engineering.</strong>
+          You carry out a complete engineering project on a real problem, without a predefined solution,
+          prescribed lifecycle, fixed methodology, or sequence of technical tasks.
+        </p>
+
+        <p>
+          Your responsibility is to investigate a situation, determine where software can create a meaningful change,
+          formulate an engineering response, and establish through evidence whether that intervention produced the
+          intended effect. SPLASH therefore develops and assesses your ability to act under
+          <span class="hover-trigger">engineering uncertainty
+            <span class="hover-panel">
+              <span class="hover-panel-title">Engineering uncertainty</span>
+              <span class="hover-panel-text">A situation in which important information, constraints, causal relations, stakeholder expectations, technical feasibility, or outcomes are not fully known in advance.</span>
+              <span class="hover-panel-text">In SPLASH, uncertainty is something you investigate and manage, not something the instructor removes for you.</span>
+            </span>
+          </span>
+          rather than your ability to follow a recipe.
+        </p>
+
+        <div class="boxnote boxnote-dark">
+          <div class="boxnote-title"><i data-emoji="important" aria-hidden="true"></i> The SPLASH Principle</div>
+          <p>
+            Your goal is not to prove that you can build software. Your goal is to demonstrate that you can
+            <strong>reason and act as a software engineer when neither the problem, the solution, nor the path between
+            them has been predetermined.</strong>
+          </p>
+        </div>
+
+        <details class="fw-accordion">
+          <summary>What You Are Expected to Do</summary>
+          <div class="fw-accordion-body">
+            <p>
+              SPLASH gives you substantial freedom over the subject, scope, process, and technical form of your project,
+              but that freedom does not mean that the expected engineering work is undefined. By the end of the experience,
+              your team must be able to show that it has carried out the following responsibilities as a coherent engineering process.
+            </p>
+
+            <div class="splash-responsibilities">
+              <div class="splash-responsibility">
+                <div class="splash-responsibility-title"><i class="ti ti-package" aria-hidden="true"></i> Build a software product</div>
+                <p>Define, implement, integrate, and operate a working software intervention whose scope is appropriate to the problem you chose.</p>
+              </div>
+              <div class="splash-responsibility">
+                <div class="splash-responsibility-title"><i class="ti ti-microscope" aria-hidden="true"></i> Define how you will investigate and engineer</div>
+                <p>Construct and justify a <strong>scientific method of investigation</strong> and an <strong>engineering approach</strong> suited to the uncertainty, constraints, stakeholders, and evidence available in your context.</p>
+              </div>
+              <div class="splash-responsibility">
+                <div class="splash-responsibility-title"><i class="ti ti-coins" aria-hidden="true"></i> Control resources and costs</div>
+                <p>Identify the resources your project consumes, evaluate their cost and availability, monitor how they are used, and justify that expenditure against the value your solution is expected to create.</p>
+              </div>
+              <div class="splash-responsibility">
+                <div class="splash-responsibility-title"><i class="ti ti-target-arrow" aria-hidden="true"></i> Solve a real problem</div>
+                <p>Document the problem, trace its source through the larger system, define the part you can realistically address, and demonstrate that your intervention changes the problem within that declared scope.</p>
+              </div>
+              <div class="splash-responsibility">
+                <div class="splash-responsibility-title"><i class="ti ti-chart-line" aria-hidden="true"></i> Demonstrate impact</div>
+                <p>Define what impact means for your project, establish observable criteria and a baseline, collect evidence, and show what changed in the real target context because of your intervention.</p>
+              </div>
+              <div class="splash-responsibility">
+                <div class="splash-responsibility-title"><i class="ti ti-shield-check" aria-hidden="true"></i> Assure quality</div>
+                <p>Define the qualities that matter for your product and process, establish defensible validation criteria, gather evidence against them, and continuously judge whether the project meets the level of quality you claim.</p>
+              </div>
+            </div>
+
+            <div class="boxnote boxnote-info">
+              <div class="boxnote-title"><i data-emoji="info" aria-hidden="true"></i> These Responsibilities Are Interdependent</div>
+              <p>
+                They are not six independent deliverables to complete one after another. Your investigation shapes the problem you frame;
+                the problem constrains the software you build; resource limits influence your engineering choices; quality criteria shape how
+                you evaluate the result; and the operation of the solution allows you to judge its impact. SPLASH assesses how coherently you manage
+                these relationships across the project.
+              </p>
+            </div>
+
+          </div>
+        </details>
+
+        <!-- ── 2. THE ENGINEERING PROBLEM ─────────────── -->
+        <h2 id="section-problem">Start from the Problem, Not the Product</h2>
+
+        <p>
+          SPLASH is not an exercise in finding a justification for an application you already want to build.
+          Statements such as <em>“we will build a recommendation system,” “we will create a platform,”</em> or
+          <em>“we will train an AI model”</em> describe possible solutions. They do not establish what problem exists,
+          why it exists, or whether that solution addresses its source. Before committing to a product, you must establish
+          what is happening, who and what participate in the situation, where the relevant constraints or failures occur,
+          and why a computational intervention is an appropriate response.
+        </p>
+
+        <div class="boxnote boxnote-info">
+          <div class="boxnote-title"><i data-emoji="info" aria-hidden="true"></i> How do you define a problem properly?</div>
+          <p>
+            The problem must concern <strong>real users or stakeholders in a real context</strong>, and your team must
+            document that it actually exists. Plausibility is not enough.
+          </p>
+          <p>A well-defined problem should make clear:</p>
+          <ul>
+            <li><strong>what is happening</strong>;</li>
+            <li><strong>who or what is affected</strong>;</li>
+            <li><strong>where the problem occurs in the larger system</strong>;</li>
+            <li><strong>what conditions, constraints, or mechanisms sustain it</strong>; and</li>
+            <li><strong>how you know the problem is real</strong>.</li>
+          </ul>
+          <p>
+            Depending on the project, appropriate evidence may come from observations, interviews, operational data,
+            existing processes, incidents, measurements, market evidence, scientific literature, institutional documentation,
+            or other defensible sources.
+          </p>
+        </div>
+
+        <!-- ── 3. SYSTEM VIEW ─────────────────────────── -->
+        <h2 id="section-system">Software Inside a Larger System</h2>
+
+        <p>
+          In SPLASH, contemporary software is not treated as an isolated application. It operates within
+          <span class="hover-trigger">larger systems
+            <span class="hover-panel">
+              <span class="hover-panel-title">System-oriented view</span>
+              <span class="hover-panel-text">The software is analysed as one component among people, organizations, devices, policies, workflows, data sources, infrastructure, external services, and other software systems.</span>
+              <span class="hover-panel-text">The relevant unit of analysis is therefore larger than the codebase itself.</span>
+            </span>
+          </span>
+          involving people, organizations, physical infrastructure, regulation, economic processes, data flows,
+          external services, and heterogeneous technical systems.
+        </p>
+
+        <p>
+          A web interface, mobile application, machine-learning model, API, library, embedded component, or
+          decision-support tool may therefore be only one element of the intervention required to address a problem.
+          Your first task is not to decide what application to build. It is to understand the system in which the
+          problem exists.
+        </p>
+
+        <div class="splash-chain">
+          <div class="splash-chain-item">
+            <strong>1. Observe the system</strong>
+            <span>Identify actors, processes, dependencies, constraints, information flows, and observable effects.</span>
+          </div>
+          <div class="splash-chain-item">
+            <strong>2. Locate the mechanism</strong>
+            <span>Determine where the problem is produced or sustained rather than stopping at the visible symptom.</span>
+          </div>
+          <div class="splash-chain-item">
+            <strong>3. Design the intervention</strong>
+            <span>Define where computation can alter that mechanism and what evidence would show that it worked.</span>
+          </div>
+        </div>
+
+        <!-- ── 4. VALUE CHAIN ─────────────────────────── -->
+        <h2 id="section-value-chain">Follow the Problem Through the System</h2>
+
+        <p>
+          A frequent engineering mistake is to assume that the person ultimately affected by a problem must also be
+          the direct user or client of the software solution. SPLASH requires you to question that assumption.
+        </p>
+
+        <p>
+          The observable difficulty experienced by an end user may originate elsewhere: in an organizational process,
+          an information flow, an interoperability failure, a resource-allocation mechanism, a decision process, an
+          upstream supplier, an institutional constraint, or another technical subsystem. You are expected to trace the
+          problem through its <span class="hover-trigger">value chain
+            <span class="hover-panel">
+              <span class="hover-panel-title">Value chain</span>
+              <span class="hover-panel-text">The sequence of actors, activities, resources, information, and transformations through which value is created, transferred, or blocked.</span>
+              <span class="hover-panel-text">In SPLASH, following the value chain helps locate the point where a software intervention can have the greatest justified effect.</span>
+            </span>
+          </span>
+          and causal structure until you identify an intervention point where computing can realistically act on the
+          mechanism sustaining the problem.
+        </p>
+
+        <div class="boxnote boxnote-info">
+          <div class="boxnote-title"><i data-emoji="info" aria-hidden="true"></i> Four Roles That May Be Different</div>
+          <p>
+            The user experiencing the problem, the stakeholder owning the problem, the actor capable of changing the
+            situation, and the direct user of your software may be four different entities.
+          </p>
+        </div>
+
+        <!-- ── 5. COMPUTING ───────────────────────────── -->
+        <h2 id="section-computing">Computing as an Engineering Instrument</h2>
+
+        <p>
+          In SPLASH, computing is understood in its broader historical and engineering sense: the
+          <strong>processing of computation and information to support problem solving and decision making
+          through mathematics, modelling, and automation.</strong>
+        </p>
+
+        <p>
+          Computing is therefore not reduced to building interfaces, managing databases, or automating existing tasks.
+          It provides engineers with ways to represent aspects of the world, formalize relationships and constraints,
+          process information, evaluate alternatives, simulate behaviours, support decisions, and automate actions where
+          appropriate.
+        </p>
+
+        <div class="splash-process" aria-label="Computational intervention process">
+          <span>Observe</span><i class="ti ti-arrow-right" aria-hidden="true"></i>
+          <span>Model</span><i class="ti ti-arrow-right" aria-hidden="true"></i>
+          <span>Represent</span><i class="ti ti-arrow-right" aria-hidden="true"></i>
+          <span>Compute</span><i class="ti ti-arrow-right" aria-hidden="true"></i>
+          <span>Intervene</span><i class="ti ti-arrow-right" aria-hidden="true"></i>
+          <span>Measure effect</span>
+        </div>
+
+        <p>
+          Your responsibility is to determine <strong>what should be modelled, what information is relevant, what can
+          be computed, what should be automated, and how those computational mechanisms can contribute to resolving the
+          problem within the larger system.</strong>
+        </p>
+
+        <p>
+          Programming may be necessary to implement that intervention, but programming is not the central learning
+          objective of SPLASH. The software is the computational intervention through which your engineering reasoning
+          acts on the system.
+        </p>
+
+        <!-- ── 6. YOUR MISSION ───────────────────────── -->
+        <h2 id="section-mission">Your Mission</h2>
+
+        <div class="boxnote boxnote-dark">
+          <div class="boxnote-title"><i data-emoji="important" aria-hidden="true"></i> The Objective</div>
+          <p>
+            Develop a software-based intervention for <strong>real users or stakeholders</strong> addressing a
+            <strong>real, documented problem</strong>. Define the intended impact, establish observable success criteria,
+            and collect evidence throughout the project. By the final defense, demonstrate that the problem,
+            <strong>as operationally defined within your declared scope</strong>, has <strong>disappeared or been reduced to
+            the success threshold you established in the real target context, without relying on hypothetical future
+            conditions, unavailable data, missing integrations, or dependencies that are not yet in place</strong>—and
+            present a credible strategy for scaling that effect.
+          </p>
+        </div>
+
+        <p>Your subject is open, but your project must satisfy the following requirements:</p>
+
+        <ul>
+          <li>Address a <strong>real, documented problem</strong>.</li>
+          <li>Target <strong>real users, stakeholders, or operational actors</strong> in a real context.</li>
+          <li>Define the intended <strong>impact</strong> and how it will be observed.</li>
+          <li>Use <strong>software as the main engineered intervention</strong>, understood as one component of a larger system.</li>
+          <li>Define an appropriate software scope, from a full-stack product to a library, service, model, API, embedded component, or other software subsystem.</li>
+          <li>Operate under <strong>limited time and resource constraints</strong>.</li>
+          <li>Apply <strong>software engineering principles and practices throughout the project lifecycle</strong>.</li>
+        </ul>
+
+        <div class="boxnote boxnote-error">
+          <div class="boxnote-title"><i data-emoji="warning" aria-hidden="true"></i> Before You Commit to an Idea</div>
+          <p>
+            Most problems you are likely to identify have already been addressed in some form. Turning an existing
+            algorithm, model, or technique into an accessible product is therefore not, by itself, necessarily a
+            sufficiently substantial engineering problem to solve. Accessibility can be a legitimate problem, but simply
+            packaging an existing solution often leaves deeper technical, organizational, economic, regulatory, or
+            operational difficulties unexplored.
+          </p>
+          <p>
+            Before committing to an idea, ask yourself: <strong>why has this not already been done by professional
+            engineers?</strong> The answer may reveal the real engineering problem.
+          </p>
+          <p>
+            Likewise, the fact that large companies have access to far greater resources is <strong>not a valid reason to
+            conclude that your team cannot address the problem</strong>. Resource limitations are part of the engineering
+            context and must be managed explicitly. Similarly, delegating a difficult part of the problem to another
+            organization simply because your team does not yet know how to solve it does not remove that difficulty from
+            the engineering problem.
+          </p>
+        </div>
+
+        <!-- ── 7. IMPACT ─────────────────────────────── -->
+        <h2 id="section-impact">Define and Measure Impact</h2>
+
+        <div class="boxnote boxnote-warning">
+          <div class="boxnote-title"><i data-emoji="warning" aria-hidden="true"></i> Define Success Before You Claim It</div>
+          <p>
+            You cannot define success retrospectively from whatever your system happens to produce. Your impact criteria
+            must be explicit enough that the observed results can challenge your expectations rather than merely confirm them.
+          </p>
+        </div>
+
+        <p>
+          SPLASH does not prescribe what kind of impact matters. Impact may be economic, operational, environmental,
+          societal, social, organizational, scientific, accessibility-related, safety-related, educational, or take
+          another form justified by the problem.
+        </p>
+
+        <p>Your team must define:</p>
+        <ul>
+          <li><strong>who or what</strong> is expected to be affected;</li>
+          <li><strong>what observable change</strong> would constitute an improvement;</li>
+          <li><strong>how that change</strong> can be measured or otherwise observed;</li>
+          <li><strong>what baseline or comparison</strong> is appropriate;</li>
+          <li><strong>what criterion or threshold</strong> would justify claiming that the problem has been resolved within your declared scope.</li>
+        </ul>
+
+        <!-- ── 8. RESOURCES ─────────────────────────── -->
+        <h2 id="section-resources">Engineering Under Resource Constraints</h2>
+
+        <p>
+          Engineering is performed under constraints. Time, labour, data, stakeholder access, computing capacity,
+          infrastructure, licenses, money, attention, and organizational availability are finite resources. Even when
+          team members are not paid by the project, their time still has an economic value.
+        </p>
+
+        <p>
+          You <strong>must identify</strong> the resources your project consumes, quantify their cost and availability,
+          and monitor their use throughout the project. These resources must be treated as engineering constraints.
+          You <strong>must justify</strong> engineering choices against the value they are expected to create and revise
+          those choices when their cost, complexity, risk, or delay is no longer justified by that value.
+        </p>
+
+        <div class="boxnote boxnote-neutral">
+          <div class="boxnote-title"><i data-emoji="info" aria-hidden="true"></i> Example — “Free” Resources Still Have a Cost</div>
+          <p>
+            Jean and Jacques are working on an unpaid student project. Jean spends <strong>8 hours</strong> on the project
+            and uses a <strong>Visual Studio license provided by the university</strong>.
+          </p>
+          <p>
+            Neither Jean’s time nor the software license is truly free. The cost is simply borne by someone else — for
+            example the student, the university, or another organization. SPLASH therefore requires you to
+            <strong>identify and quantify these resources</strong>, even when your team does not pay for them directly.
+          </p>
+          <p>
+            The objective is not necessarily to reimburse or monetize every resource, but to understand the real
+            resources consumed by the project and who bears their cost.
+          </p>
+        </div>
+
+        <div class="boxnote boxnote-info">
+          <div class="boxnote-title"><i data-emoji="info" aria-hidden="true"></i> More Is Not Automatically Better</div>
+          <p>
+            A technically more sophisticated solution can still be an inferior engineering decision if its additional
+            cost, resource consumption, complexity, or operational burden is not justified by a corresponding improvement
+            in impact.
+          </p>
+        </div>
+
+        <!-- ── 9. WORKING RELEASE ────────────────────── -->
+        <h2 id="section-release">Your Working Release</h2>
+
+        <p>
+          Your team defines what constitutes its <span class="hover-trigger">working release
+            <span class="hover-panel">
+              <span class="hover-panel-title">Working release</span>
+              <span class="hover-panel-text">A release that is operationally complete within the scope your team claims and can be exercised under the real conditions required to support those claims.</span>
+              <span class="hover-panel-text">Its scope may be deliberately narrow; what matters is that the demonstrated behaviour is real rather than hypothetical.</span>
+            </span>
+          </span>.
+          SPLASH does not prescribe its size or architectural form. It may be a complete full-stack application, a
+          service, an algorithmic component, an API, a library, an embedded subsystem,
+          an analytical pipeline, or another software component appropriate to the intervention you designed.
+        </p>
+
+        <p>
+          What matters is not breadth but <strong>operational completeness within the scope you claim</strong>. If the
+          scope is too large to demonstrate honestly with the resources available, reduce the scope rather than replacing
+          evidence with promises.
+        </p>
+
+        <div class="boxnote boxnote-error">
+          <div class="boxnote-title"><i data-emoji="error" aria-hidden="true"></i> A Working Release Is Not a Prototype or a Promise</div>
+          <p>
+            Statements such as “the banking workflow will work once we have access to the real payment system” or
+            “the model should work once real training data becomes available” describe unresolved dependencies, not a
+            demonstrated working release. A prototype can be useful during the project, but your final claims must rely on operation with the real data,
+            integrations, dependencies, and conditions required to support them.
+          </p>
+          <p><strong>Reduce the scope if necessary, but demonstrate what you claim.</strong></p>
+        </div>
+
+        <!-- ── 10. TWO OUTCOMES ────────────────────────── -->
+        <h2 id="section-outcomes">Two Outcomes Exist in SPLASH</h2>
+
+        <div class="splash-duo">
+          <div class="splash-card">
+            <div class="splash-card-kicker">Engineering outcome</div>
+            <div class="splash-card-title">Change the real situation</div>
+            <p>
+              Your team places a functioning software intervention into a real context and determines whether it
+              produces the effect you defined.
+            </p>
+          </div>
+          <div class="splash-card alt">
+            <div class="splash-card-kicker">Learning outcome</div>
+            <div class="splash-card-title">Demonstrate engineering competence</div>
+            <p>
+              Each student demonstrates engineering competence through the course Learning Outcomes, which become
+              observable through reasoning, decisions, actions, reflection, adaptation, and professional practice.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          These outcomes are related, but they are not equivalent. A successful product does not automatically
+          demonstrate competent engineering: it may succeed through luck, inappropriate shortcuts, external assistance,
+          or decisions that cannot be justified. Conversely, a project may encounter serious limitations while still
+          producing strong evidence of engineering competence if those limitations are investigated, understood,
+          managed, and incorporated into subsequent decisions.
+        </p>
+
+        <div class="boxnote boxnote-dark">
+          <div class="boxnote-title"><i data-emoji="important" aria-hidden="true"></i> Production Is Not the Priority</div>
+          <p>
+            SPLASH is not organized around being right or wrong, and its purpose is not simply to obtain a finished
+            product. The project exists because authentic engineering activity creates situations in which competencies
+            can be acquired, exercised, challenged, and demonstrated.
+          </p>
+          <p>
+            <strong>Your software is the vehicle of the learning experience, not its sole purpose.</strong> The purpose of the
+            learning experience is to develop an understanding of how engineering processes, decisions, constraints,
+            uncertainty, and resource choices influence the quality and consequences of a real large-scale project.
+          </p>
+        </div>
+
+        <!-- ── 11. TEAM ──────────────────────────────── -->
+        <h2 id="section-team">Your Team</h2>
+
+        <div class="boxnote boxnote-info">
+          <div class="boxnote-title"><i data-emoji="info" aria-hidden="true"></i> Form Your SPLASH Team</div>
+          <p>
+            To join a SPLASH team, go to <a href="https://brightspace.uwindsor.ca/d2l/groups-sections/227327/groups/management/category/6068" target="_top"><strong>Brightspace &gt; Community &gt; Groups &gt; SPLASH</strong></a> and select an available
+            SPLASH group. The list of students enrolled in SPLASH is also available on SharePoint and can be used to
+            identify potential teammates.
+          </p>
+          <p>
+            <a href="https://uwin365.sharepoint.com/sites/Section_COMP8117-1-R-2026F/Lists/COMP8117_Students_List_202603F/AllItems.aspx" target="_blank" class="resource-link">👥 View the SPLASH participant list on SharePoint</a>
+          </p>
+        </div>
+
+        <ul>
+          <li>Your team is composed of 4 members.</li>
+          <li>You respect mixity and parity where possible (men/women, juniors/seniors).</li>
+          <li>You designate one team leader.</li>
+        </ul>
+
+        <p>
+          Although team composition is flexible, it must be justified by the needs of the project. Your choices should
+          reflect the expertise, roles, workload, coordination demands, and constraints required to carry out the work effectively.
+        </p>
+
+        <p>
+          The team defines its roles, internal governance, working agreements, technical responsibilities, decision
+          process, timeline, lifecycle, documentation strategy, and coordination mechanisms. These choices are not
+          administrative details: they are part of the engineering system you create to make the project possible.
+        </p>
+
+        <!-- ── 12. COMPETENCIES ──────────────────────── -->
+        <h2 id="section-competencies">Demonstrating Competencies</h2>
+
+        <h3>You Are the Judge</h3>
+
+        <p>
+          SPLASH deliberately places part of the responsibility for judgment on you. You are expected to evaluate
+          engineering processes, artifacts, claims, and competency demonstrations <strong>critically and scientifically</strong>.
+          Judgment must be grounded in evidence, explicit criteria, and defensible reasoning—not preference, intuition,
+          confidence, or opinion.
+        </p>
+
+        <p>
+          For the dimensions of the project you evaluate, your team must develop its own
+          <span class="hover-trigger">rubrics
+            <span class="hover-panel">
+              <span class="hover-panel-title">Student-Defined Rubrics</span>
+              <span class="hover-panel-text">A rubric makes your quality model explicit: what dimensions matter, what evidence is relevant, and what distinguishes weak, acceptable, and strong performance.</span>
+              <span class="hover-panel-text">A rubric is not merely a scoring table. It is an argument about what quality means in the context of your project.</span>
+            </span>
+          </span>
+          and
+          <span class="hover-trigger">validation criteria
+            <span class="hover-panel">
+              <span class="hover-panel-title">Validation Criteria</span>
+              <span class="hover-panel-text">Observable conditions used to decide whether a requirement, hypothesis, process, release, impact claim, or competency claim is sufficiently supported.</span>
+              <span class="hover-panel-text">Criteria should be defined before the result is known whenever possible, so that success is not redefined retrospectively.</span>
+            </span>
+          </span>.
+          You must explain why those criteria are appropriate, what conception of quality they embody, what evidence can
+          test them, and what limitations or trade-offs they introduce.
+        </p>
+
+        <div class="boxnote boxnote-dark">
+          <div class="boxnote-title"><i data-emoji="important" aria-hidden="true"></i> Judge from Evidence, Not Opinion</div>
+          <p>
+            A statement such as <em>“we think this is good”</em> is not an engineering evaluation. A defensible judgment
+            identifies the claim being evaluated, the criteria used, the evidence collected, the method used to interpret
+            that evidence, and the reasoning that connects the evidence to the conclusion.
+          </p>
+        </div>
+
+        <p>
+          Your rubrics and validation criteria must then be <strong>confronted with the rubrics provided by the teaching
+          team</strong>. The purpose is not to copy the teaching-team rubric or treat it as an answer key. Compare the two
+          quality models, identify agreements and disagreements, examine what each one emphasizes or omits, and justify
+          whether your own criteria should be retained, revised, or rejected. This comparison is itself evidence of your
+          capacity for critical engineering judgment.
+        </p>
+
+        <h3>Demonstrating Competence Through Evidence</h3>
+
+        <p>
+          SPLASH is evidence-based. The SPLASH Skills Matrix identifies the competencies assessed through the
+          project and the Learning Outcomes through which those competencies become observable. Your responsibility is
+          to ensure that these Learning Outcomes become visible in the work you produce throughout the project.
+        </p>
+
+        <p>
+          A <strong>competency</strong> combines <strong>knowledge, action, and environment</strong>: the knowledge that can
+          be mobilized, the actions performed using that knowledge, and the environment in which those actions must be
+          carried out. A <strong>Learning Outcome (LO)</strong> is a measurable statement describing an observable
+          manifestation of that competency at a given level.
+        </p>
+
+        <p>
+          <span class="hover-trigger">Evidence of competence
+            <span class="hover-panel">
+              <span class="hover-panel-title">Evidence of competence</span>
+              <span class="hover-panel-text">An observable artifact, action, result, decision, interaction, measurement, or explanation that supports a claim about what you can do.</span>
+              <span class="hover-panel-text">The existence of an artifact is not sufficient by itself; you must explain what competency it demonstrates and why.</span>
+            </span>
+          </span>
+          may include technical artifacts, models, experiments, decision records, stakeholder interactions, measurements,
+          analyses, demonstrations, documentation, project records, or other defensible traces of engineering work.
+        </p>
+
+        <div class="boxnote boxnote-success">
+          <div class="boxnote-title"><i data-emoji="success" aria-hidden="true"></i> Evidence Must Connect Action to Learning</div>
+          <p>
+            Do not collect artifacts merely because they exist. For each competency claim, identify the Learning
+            Outcome through which that competency becomes observable, the artifact or activity in which it appears, and
+            the reasoning that connects what is observed to the competency claim.
+          </p>
+        </div>
+
+        <details class="fw-accordion">
+          <summary>Competencies and Learning Outcomes</summary>
+          <div class="fw-accordion-body">
+
+          <div class="boxnote boxnote-info">
+            <div class="boxnote-title"><i data-emoji="info" aria-hidden="true"></i> How to Read the Matrix</div>
+            <p>
+              The matrix is not a checklist of documents and it is not a complete grading rubric.
+            </p>
+          </div>
+
+          <div class="competency-matrix-wrap">
+            <table class="competency-matrix" aria-label="SPLASH competencies mapped to course Learning Outcomes">
+              <thead>
+                <tr>
+                  <th scope="col">Competency assessed in SPLASH</th>
+                  <th scope="col">
+                    <span class="hover-trigger">A.1
+                      <span class="hover-panel">
+                        <span class="hover-panel-title">ASE.A.1</span>
+                        <span class="hover-panel-text">Apply various software development models such as waterfall model, iterative model and agile development.</span>
+                      </span>
+                    </span>
+                  </th>
+                  <th scope="col">
+                    <span class="hover-trigger">B.1
+                      <span class="hover-panel">
+                        <span class="hover-panel-title">ASE.B.1</span>
+                        <span class="hover-panel-text">Access, retrieve and analyze the latest technical information on software development, testing and verification from a variety of sources.</span>
+                      </span>
+                    </span>
+                  </th>
+                  <th scope="col">
+                    <span class="hover-trigger">C.1
+                      <span class="hover-panel">
+                        <span class="hover-panel-title">ASE.C.1</span>
+                        <span class="hover-panel-text">Apply object-oriented design and analysis techniques for software development.</span>
+                      </span>
+                    </span>
+                  </th>
+                  <th scope="col">
+                    <span class="hover-trigger">D.1
+                      <span class="hover-panel">
+                        <span class="hover-panel-title">ASE.D.1</span>
+                        <span class="hover-panel-text">Interpret informal user specifications to create accurate project requirements and deliverables.</span>
+                      </span>
+                    </span>
+                  </th>
+                  <th scope="col">
+                    <span class="hover-trigger">F.1
+                      <span class="hover-panel">
+                        <span class="hover-panel-title">ASE.F.1</span>
+                        <span class="hover-panel-text">Clearly and effectively communicate software functionalities through technical reports and oral presentations.</span>
+                      </span>
+                    </span>
+                  </th>
+                  <th scope="col">
+                    <span class="hover-trigger">G.1
+                      <span class="hover-panel">
+                        <span class="hover-panel-title">ASE.G.1</span>
+                        <span class="hover-panel-text">Work in a team environment and co-ordinate implementation of different project components with others.</span>
+                      </span>
+                    </span>
+                  </th>
+                  <th scope="col">
+                    <span class="hover-trigger">I.1
+                      <span class="hover-panel">
+                        <span class="hover-panel-title">ASE.I.1</span>
+                        <span class="hover-panel-text">Identify recent developments in software engineering and communicate how they affect current practice.</span>
+                      </span>
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Apply a scientific method</th><td><span class="matrix-x" aria-label="Mapped">×</span></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Reason across disciplines</th><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td><span class="matrix-x" aria-label="Mapped">×</span></td></tr>
+                <tr><th scope="row">Arbitrate under constraints</th><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td></tr>
+                <tr><th scope="row">Evaluate technical consequences</th><td></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Produce added value</th><td></td><td></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Design human-centred systems</th><td></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Advise in service of other fields</th><td></td><td></td><td></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td><td></td></tr>
+                <tr><th scope="row">Organize large-scale teams</th><td></td><td></td><td></td><td></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td></tr>
+                <tr><th scope="row">Justify through literature</th><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td><td></td><td></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td></tr>
+                <tr><th scope="row">Judge literature critically</th><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td><td></td><td></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td></tr>
+                <tr><th scope="row">Adapt knowledge to new contexts</th><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td><td></td><td></td><td></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td></tr>
+                <tr><th scope="row">Learn autonomously</th><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td><td></td><td></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td></tr>
+                <tr><th scope="row">Demonstrate professionalism</th><td></td><td></td><td></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td></tr>
+                <tr><th scope="row">Distinguish engineering from development</th><td><span class="matrix-x" aria-label="Mapped">×</span></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td></tr>
+                <tr><th scope="row">Model formally</th><td></td><td></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td><span class="matrix-x" aria-label="Mapped">×</span></td><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+            <div class="competency-matrix-key"><strong>×</strong> = associated Learning Outcome &nbsp;·&nbsp; Hover a LO code to view its full statement.</div>
+          </div>
+
+          <p>
+            You do not need to create a separate artifact for every Learning Outcome. The same artifact, decision, method,
+            milestone, or demonstration may make several Learning Outcomes observable. Across the project, the Learning
+            Outcomes associated with the assessed competencies must become visible in your work.
+          </p>
+
+          </div>
+        </details>
+
+        <!-- ── 13. AUTONOMY ──────────────────────────── -->
+        <h2 id="section-autonomy">Autonomy Is Part of the Assessment</h2>
+
+        <div class="splash-duo">
+          <div class="splash-card">
+            <div class="splash-card-title">You receive</div>
+            <ul>
+              <li>The overall SPLASH objective and constraints.</li>
+              <li>The course Learning Outcomes and SPLASH Skills Matrix.</li>
+              <li>Three suggested expert-review dates.</li>
+              <li>Access to teaching-team expertise, questions, and resources.</li>
+              <li>Feedback on the work and reasoning you choose to present.</li>
+            </ul>
+          </div>
+          <div class="splash-card alt">
+            <div class="splash-card-title">You decide</div>
+            <ul>
+              <li>The problem-framing and investigation strategy.</li>
+              <li>The lifecycle, methodology, milestones, and project-management approach.</li>
+              <li>The software scope, architecture, technologies, and engineering practices.</li>
+              <li>The team organization and schedule.</li>
+              <li>The evidence, metrics, and criteria used to demonstrate your claims and competencies.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="boxnote boxnote-warning">
+          <div class="boxnote-title"><i data-emoji="warning" aria-hidden="true"></i> Autonomy Does Not Mean Working Without Supervision</div>
+          <p>
+            Autonomy does not mean the absence of monitoring, guidance, or discussion. The teaching team will not
+            continuously chase your team for updates or tell you when to seek help. <strong>It is your responsibility to
+            approach the teaching team, discuss your decisions, expose uncertainties, and request feedback when it is
+            useful.</strong>
+          </p>
+          <p>
+            Being autonomous also does <strong>not</strong> mean that you are expected to work alone or avoid supervision.
+            Knowing when to seek expertise, challenge your reasoning, or discuss a difficult decision is itself part of
+            professional engineering practice.
+          </p>
+        </div>
+
+        <p>
+          SPLASH deliberately does not prescribe <strong>how you organize and conduct the engineering work</strong>.
+          This is not an absence of expectations. <strong>Choosing, justifying, adapting, and evaluating your approach is
+          itself part of the engineering work you must demonstrate.</strong>
+        </p>
+
+        <p>
+          Your team must therefore be capable of explaining what it did, why the chosen approach was appropriate,
+          what alternatives were considered, <strong>what information informed its decisions</strong>, what assumptions and
+          risks were accepted, and how the approach evolved when the environment contradicted those assumptions.
+        </p>
+
+        <!-- ── 13. TEACHING TEAM ─────────────────────── -->
+        <h2 id="section-support">The Teaching Team Does Not Own Your Decisions</h2>
+
+        <p>
+          The teaching team acts as an <strong>expert resource, challenger, and provider of learning opportunities</strong>.
+          It can answer general questions about course content, assist with technical issues, provide resources such as
+          computers, devices, software, and space, challenge assumptions, expose contradictions, identify overlooked
+          perspectives, discuss alternatives, and help you interpret evidence.
+        </p>
+
+        <div class="boxnote boxnote-dark">
+          <div class="boxnote-title"><i data-emoji="important" aria-hidden="true"></i> Guidance Is Not Validation</div>
+          <p>
+            The role of the teaching team is not to approve your methodology, certify your architecture, validate your requirements,
+            choose your technologies, or determine whether a decision is “correct.” Its role is to open questions and debates;
+            responsibility for the decision remains with your team.
+          </p>
+          <p>
+            <strong>Receiving no objection from an instructor is not evidence that a decision is sound.</strong>
+          </p>
+        </div>
+
+        <!-- ── 15. MILESTONES ────────────────────────── -->
+        <h2 id="section-milestones">Milestones Are Expert Reviews, Not Approval Gates</h2>
+
+        <p>
+          SPLASH provides <strong>three scheduled milestones</strong>. Their purpose is not to authorize your next
+          phase or tell you whether the project is “good.” They create three structured opportunities to expose your
+          current reasoning and project state to <strong>expert scrutiny</strong> while there is still time to act on what you learn.
+        </p>
+
+        <ol class="splash-steps">
+          <li>Present the current state of the problem, project, and evidence.</li>
+          <li>Show which Learning Outcomes are observable in your current work and which competencies they make visible.</li>
+          <li>Confront your decisions, assumptions, and interpretations with expert questions.</li>
+          <li>Identify blind spots, unresolved assumptions, and weaknesses in the evidence.</li>
+          <li>Decide whether and how your trajectory should change.</li>
+        </ol>
+
+        <p>
+          The three scheduled milestones are a <strong>minimum pedagogical structure</strong>, not your project
+          lifecycle. Your team defines its own internal milestones and may request additional expert reviews whenever
+          they are useful.
+        </p>
+
+        <!-- ── 16. REPORTS ───────────────────────────── -->
+        <h2 id="section-reports">What You Submit at Each Milestone</h2>
+
+        <p>Each milestone requires two complementary forms of documentation: a <strong>team progress report</strong> and an <strong>individual reflective report</strong>.</p>
+
+        <div class="splash-duo">
+          <div class="splash-card">
+            <div class="splash-card-kicker">Team evidence</div>
+            <div class="splash-card-title">📄 Progress Report — What is happening to the project?</div>
+            <p>
+              The progress report maintains a trace of the project as an evolving engineered system. It records how the
+              project has evolved relative to previous expectations: problem understanding, scope, stakeholders,
+              assumptions, requirements, architecture, resources, schedule, risks, experiments, evidence, costs, and
+              observed outcomes.
+            </p>
+            <p><strong>Its purpose is not to advertise progress. It makes project evolution inspectable and traceable.</strong></p>
+          </div>
+          <div class="splash-card alt">
+            <div class="splash-card-kicker">Individual evidence</div>
+            <div class="splash-card-title">🧠 Reflective Report — How am I reasoning as an engineer?</div>
+            <p>
+              The reflective report makes your reasoning inspectable. You explain what you believed, what evidence
+              supported that belief, what alternatives you considered, why you selected a course of action, what you
+              expected to happen, what actually happened, and how the result changes your understanding or next decision.
+            </p>
+            <p><strong>It is not a diary or a contribution summary; it makes your engineering judgment and learning observable.</strong></p>
+          </div>
+        </div>
+
+        <p>
+          Documentation guidance and templates are provided in the instructions for each milestone, in the course
+          material, and in the additional course resources. <strong>Use them as memory aids and structural prompts to
+          identify what should be considered, documented, and made explicit. Adapt them to your project and engineering
+          approach, and do not treat them as prescriptions.</strong>
+        </p>
+
+        <!-- ── 17. FINAL DEFENSE ─────────────────────── -->
+        <h2 id="section-defense">Final Defense</h2>
+
+        <p>
+          In week 12, your team presents a <strong>final defense</strong> with the working release and the engineering
+          documentation produced throughout the project. The defense includes a <strong>demonstration of the working release</strong>
+          and an evidence-based engineering argument connecting the problem, intervention, engineering process, observed
+          effect, and impact.
+        </p>
+
+        <div class="boxnote boxnote-error">
+          <p><strong>Be careful: this is not a product pitch.</strong> Although you must be able to advocate for your product and demonstrate its business impact, you <strong>must not</strong> develop or present a business model.</p>
+        </div>
+
+        <p>You demonstrate that:</p>
+
+        <ol class="splash-steps">
+          <li><strong>The problem is real.</strong> Demonstrate that the problem is <strong>real, bounded, and documented</strong> using evidence from the actual target context.</li>
+          <li><strong>The intervention is appropriate and feasible.</strong> Show that the intervention point and software scope follow from your analysis of the larger system rather than from a predetermined product idea, and that the computational intervention can operate under the intended conditions.</li>
+          <li><strong>The product works.</strong> Demonstrate the working release in operation, with the relevant data, integrations, users, dependencies, and operating conditions required to support the claims you make about it.</li>
+          <li><strong>The engineering method protects quality while managing resources.</strong> Show that your engineering choices were <strong>deliberate, informed, traceable, and adapted as evidence changed</strong>, and explain how your process, controls, trade-offs, resources, uncertainty, and constraints influenced product quality and project outcomes.</li>
+          <li><strong>The solution removes the problem.</strong> Provide observed evidence that the defined problem <strong>disappeared, or was reduced to the success threshold you established, within the operational scope of the project</strong>, rather than relying on hypothetical future performance.</li>
+          <li><strong>The impact is real and scalable.</strong> Demonstrate that the observed effect constitutes meaningful impact according to the criteria you defined, and present a <strong>credible strategy to scale</strong> that effect, including the additional technical, organizational, human, data, regulatory, or financial conditions that would have to be addressed.</li>
+          <li><strong>The entire reasoning is evidence-based.</strong> Show that your problem framing, assumptions, system analysis, engineering choices, validation criteria, quality judgments, interpretations, and conclusions are grounded in evidence rather than opinion.</li>
+        </ol>
+
+        <!-- ── 18. PROJECT EVALUATION ────────────────── -->
+        <h2 id="section-evaluation">Project Evaluation</h2>
+
+        <p>
+          <strong>Project evaluation takes place at the end of the semester.</strong> The intermediate milestones are
+          formative expert reviews; their assessment is used only to determine the <strong>Competency Floor</strong>.
+          They do not determine the final project grade.
+        </p>
+
+        <p>
+          Your evaluation rests on the evidence and metrics you provide. SPLASH does not award marks simply for effort,
+          volume of code, number of features, or adherence to a preferred methodology. The relevant question is what your
+          evidence demonstrates about the quality of the intervention and engineering process, and <strong>what your
+          individual work makes observable about your learning and competencies</strong>.
+        </p>
+
+        <div class="splash-table-wrap">
+          <table class="splash-table">
+            <thead>
+              <tr><th>Component</th><th>Weight</th><th>Format</th><th>Assessed on</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Product quality</td><td>15%</td><td>Group</td><td><span class="hover-trigger">Originality<span class="hover-panel"><span class="hover-panel-title">Originality</span><span class="hover-panel-text">Originality does not require inventing something that has never existed before. It refers to the extent to which the solution, its framing, or its engineering choices emerge from the team’s own analysis, reasoning, adaptation, and synthesis rather than from merely reproducing an existing solution.</span></span></span>, operational completeness, fitness for the target context, documented impact, and the extent to which the intervention resolves the defined problem within its declared scope.</td></tr>
+              <tr><td>Methodology quality</td><td>15%</td><td>Group</td><td>Rigour, coherence, adaptability, traceability, and justified use of software engineering principles and resources across the lifecycle.</td></tr>
+              <tr><td>Reflection</td><td>10%</td><td>Individual</td><td>Quality of the reasoning made visible through reflective reports, including assumptions, evidence, alternatives, expected effects, observed effects, and learning.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="boxnote boxnote-success">
+          <div class="boxnote-title"><i data-emoji="success" aria-hidden="true"></i> Competency Floor</div>
+          <p>
+            Your demonstrated level of competency is determined through the relevant Learning Outcomes made observable
+            in your work. The <strong>Competency Floor</strong> guarantees a minimum grade corresponding to the competencies
+            you have demonstrated, independently of whether every project ambition is ultimately achieved.
+          </p>
+        </div>
+
+        <!-- ── 19. WHAT YOU GAIN ─────────────────────── -->
+        <h2 id="section-gain">What You Take Away from the Course</h2>
+
+        <p>SPLASH is intended to leave you with more than a grade.</p>
+
+        <div class="splash-duo">
+          <div class="splash-card">
+            <div class="splash-card-title"><i class="ti ti-briefcase" aria-hidden="true"></i> A portfolio-ready engineering project</div>
+            <p>
+              You finish with a real software engineering project grounded in an actual problem and supported by
+              evidence of its operation, impact, engineering decisions, and constraints—not only screenshots or source code.
+              <strong>You can present this experience in your CV, portfolio, and job interviews as a concrete example of
+              engineering work carried out in a real context.</strong>
+            </p>
+          </div>
+          <div class="splash-card alt">
+            <div class="splash-card-title"><i class="ti ti-route" aria-hidden="true"></i> Engineering methods learned through experience</div>
+            <p>
+              You practice selecting, adapting, evaluating, and revising engineering approaches under uncertainty,
+              incomplete information, heterogeneous stakeholders, resource constraints, and real consequences.
+            </p>
+          </div>
+          <div class="splash-card">
+            <div class="splash-card-title"><i class="ti ti-chart-line" aria-hidden="true"></i> Experience creating measurable impact</div>
+            <p>
+              You learn to connect software engineering decisions to observable changes in a real context, and to judge
+              whether those changes are sufficient to claim that the intervention has actually addressed the problem.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          The central outcome is not that you have followed one particular “advanced” methodology. It is that you have
+          learned how to <strong>construct and revise an engineering approach in response to reality</strong>, and that
+          you can make the corresponding competencies observable through your work.
+        </p>
+
+        <!-- ── 20. CALENDAR ──────────────────────────── -->
+        <h2 id="section-calendar">Calendar</h2>
+
+        <div class="boxnote boxnote-neutral">
+          <div class="boxnote-title"><i data-emoji="note" aria-hidden="true"></i> About Deadlines</div>
+          <p>
+            Milestone deadlines are indicative, and no late penalty applies. However, delaying a milestone also delays your expert
+            review and reduces the time available to investigate feedback, revise your reasoning, collect new evidence,
+            and change course before the final defense.
+          </p>
+        </div>
+
+        <p>
+          The SPLASH project runs for <strong>10 production weeks</strong>. <strong>Week 1 begins on September 17, and Week 10 ends on November 25.</strong>
+          Reading Week counts as a production week even though no deliverable is expected during that period.
+        </p>
+
+        <div class="splash-table-wrap">
+          <table class="splash-table">
+            <thead>
+              <tr><th>Milestone</th><th>Indicative Deadline</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Expert Review 1</td><td><s>October 7 — End of Week 3</s> <strong>October 9</strong></td></tr>
+              <tr><td>Expert Review 2</td><td>October 28 — End of Week 6</td></tr>
+              <tr><td>Expert Review 3</td><td>November 18 — End of Week 9</td></tr>
+              <tr><td>Final Defense (Academic Week 12)</td><td>December 2–9</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ── 21. AI USE AND COLLABORATION ──────────── -->
+        <h2 id="section-integrity">AI Use and Collaboration</h2>
+
+        <div class="boxnote boxnote-warning">
+          <div class="boxnote-title"><i data-emoji="warning" aria-hidden="true"></i> Disclose, Verify, Remain Accountable</div>
+          <p>
+            Generative AI use and collaboration are permitted within the limits established by the course rules. In
+            particular, <strong>collaboration between teams and the use of generative AI must be disclosed</strong>,
+            including the tool used, its purpose, and the measures taken to verify its outputs. Your submissions must
+            remain original, and responsibility for every engineering claim, decision, artifact, and result remains
+            with you.
+          </p>
+        </div>
+
+      </main>
+
+      <!-- ── SIDEBAR AFTER ──────────────────────────────── -->
+      <aside class="sidebar-after">
+        <div class="sidebar-card">
+          <h3>🔗 Useful Links</h3>
+          <a href="https://brightspace.uwindsor.ca/d2l/le/lessons/227327/topics/1513784" target="_top" class="resource-link">📋 Course Syllabus</a>
+          <a href="https://brightspace.uwindsor.ca/d2l/le/lessons/227327/topics/1513783" target="_top" class="resource-link">📊 Evaluation &amp; Learning Outcomes</a>
+          <a href="https://brightspace.uwindsor.ca/d2l/le/lessons/227327/topics/1513783" target="_top" class="resource-link">⚖️ Rights &amp; Responsibilities</a>
+        </div>
+      </aside>
+
+    </div><!-- /edtech-container -->
+
+  </div><!-- /edtech-wrapper -->
+
+  <!-- Page configuration -->
+  <script>
+    window.PAGE_CONFIG = {
+      pageShortTitle: 'SPLASH Guide',
+      moduleTitle: 'Project',
+      heroTitle: 'SPLASH: Project Guide',
+      heroSubtitle: 'Self-Paced Learning in Applied Software for Humanity',
+      autoNumberSections: true,
+      navSections: [
+        { id: 'section-what',         label: 'What SPLASH Is' },
+        { id: 'section-problem',      label: 'Start from the Problem' },
+        { id: 'section-system',       label: 'Software Inside a System' },
+        { id: 'section-value-chain',  label: 'Follow the Problem' },
+        { id: 'section-computing',    label: 'Computing as an Instrument' },
+        { id: 'section-mission',      label: 'Your Mission' },
+        { id: 'section-impact',       label: 'Define Impact' },
+        { id: 'section-resources',    label: 'Resource Constraints' },
+        { id: 'section-release',      label: 'Working Release' },
+        { id: 'section-outcomes',     label: 'Two Outcomes' },
+        { id: 'section-team',         label: 'Your Team' },
+        { id: 'section-competencies', label: 'Demonstrating Competencies' },
+        { id: 'section-autonomy',     label: 'Autonomy' },
+        { id: 'section-support',      label: 'Teaching Team' },
+        { id: 'section-milestones',   label: 'Expert Reviews' },
+        { id: 'section-reports',      label: 'Milestone Reports' },
+        { id: 'section-defense',      label: 'Final Defense' },
+        { id: 'section-evaluation',   label: 'Project Evaluation' },
+        { id: 'section-gain',         label: 'What You Take Away' },
+        { id: 'section-calendar',     label: 'Calendar' },
+        { id: 'section-integrity',    label: 'AI Use and Collaboration' },
+      ],
+    };
+  </script>
+
+</body>
+</html>
