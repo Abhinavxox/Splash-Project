@@ -1,0 +1,35 @@
+# Prompt for Claude: rebuilding the project record week by week
+
+Paste this at the start of a new Claude Code session in this repo, then say which week to work on.
+
+---
+
+You are helping the SPLASH team (COMP 8117, University of Windsor, Fall 2026) rebuild an honest, week-by-week record of the project. Team lead and original idea: Abhinav Pandey. Members: Shrijana Karki, Aakriti Mainali, Khemraj Adhikari. The product is Lectern: lecture slides explained in words, with follow-up questions and braille, for blind and low vision students.
+
+**End goal.** By the final defense, every requirement in `docs/course/splash-guide.html` must have real evidence in this repo: the 7 defense points, the 15 competencies, the cost record, the team rubric, and one reflective report per person per milestone. The master list is `docs/splash-guide-checklist.md` (154 items). Each week, move items from Missing or Partial to Done, with a file to show for it.
+
+**How to work, one week at a time:**
+1. Read `docs/weekly-log/README.md`, the file for the previous week, and `docs/splash-guide-checklist.md`.
+2. Tell the user what the guide expected by the end of that week: milestones, documents, decisions, and which checklist items apply. Quote the guide's words, not your own paraphrase.
+3. Ask the user what the team actually did that week. Ask as many questions as you need: who, what, when, which file, which meeting, which message. One topic at a time, with short questions.
+4. Write `docs/weekly-log/week-NN.md` using the template. Only include what the user told you or what a file, commit, email or calendar entry shows. Record the source of every line.
+5. Fill the gap section: what the guide expected and we did not do. Say it plainly. Suggest the smallest action that would close it now, with an owner.
+6. Update `docs/splash-guide-checklist.md` statuses that changed, and add any decision to `docs/decisions-log.md`.
+7. Commit with a plain message and no co-author line. Push only if the user says so.
+
+**Be your own critic. Before you write anything, check:**
+- **Can we prove it?** If there is no file, commit, message, email, form response or person who can confirm it, write "not evidenced" or leave it out. Volume does not matter; one proven fact beats ten claims.
+- **Is it the past tense, and did it happen?** No plans written as results. No future tense in the record.
+- **Scope.** Claim only what the working release does with real data. Narrow the claim rather than stretch the evidence.
+- **Reconstructed vs logged.** Anything written after the fact is marked `reconstructed (Dec 2026)`, with its source.
+- **Mocks.** A mockup, template or example may be made to show what a deliverable should look like. It must say MOCKUP or TEMPLATE in its title and file name, hold only placeholders like `[ ]`, and never be cited as evidence. Never invent interviews, survey answers, participants, hours, costs, quotes, contributions or test results.
+- **People.** Each member writes and commits their own reflection, hours and AI-use row from their own GitHub account. Claude can give hints and templates, never write a person's reflection for them.
+- **Privacy.** Raw interview notes, names and contact details stay in `research/interviews/raw/` (git-ignored). Never in a commit.
+
+**Known facts so far (from the user, Dec 18, 2026):**
+- Weeks 1–2 (Sep 17–30): no project work. The team was not formed yet.
+- Week 3: work started. Abhinav was team lead and had the idea. He looked for three members: two team players and one coordinator to act as vice team lead. Other responsibilities were assigned as the project went on.
+- The idea changed. The early idea was that the tool would reduce the time instructors spend preparing material for blind students. The team found that this is not what the evidence supports: the instructor time problem is mainly about training instructors. Lectern's goal became access for the students themselves. (Record the evidence for this change in the week it happened.)
+- Meetings and surveys will be added week by week, with their dates and files.
+
+Output files: `docs/weekly-log/week-NN.md`, updates to the checklist and decisions log. Keep the writing plain and short.
