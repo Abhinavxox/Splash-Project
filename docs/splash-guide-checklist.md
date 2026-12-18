@@ -33,6 +33,9 @@ Update this table every time a week file is written. Status changes only when a 
 | Dec 18 | week-06.md | P2-11, P1-11, P4-04 (scope) | None (already Done) | Scope set in week 6: lecture PDFs, research papers, YouTube; books dropped; accuracy first; braille for embosser and Monarch; tutor voice |
 | Dec 18 | week-06.md | P2-21, P2-22, P4-08 (claims vs working release) | Flagged at risk | YouTube, papers and voice are in scope but not built or tested |
 
+| Dec 18 | week-06.md | P1-26 (four roles), P2-08 (real users) | None (strengthened) | Users and stakeholders defined, our team included; rough cost estimate added; requirements draft |
+| Dec 18 | pending-design.md | P2-21, P2-22 | None | 8 requirements Lectern doesn't meet yet, listed for design |
+
 **Since Dec 18: 1 item moved to Done (P3-02).**
 
 ## To-do by owner
