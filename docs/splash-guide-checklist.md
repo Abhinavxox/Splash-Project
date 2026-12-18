@@ -28,6 +28,9 @@ Update this table every time a week file is written. Status changes only when a 
 
 | Dec 18 | week-04.md | P1-18, P1-16, P3-44, P3-41 | None (context added) | Two approaches (desk research + outreach to SAS and blind students) recorded; needs the outreach log and the paper split to prove it |
 
+| Dec 18 | week-06.md | P2-11, P1-11, P4-04 (scope) | None (already Done) | Scope set in week 6: lecture PDFs, research papers, YouTube; books dropped; accuracy first; braille for embosser and Monarch; tutor voice |
+| Dec 18 | week-06.md | P2-21, P2-22, P4-08 (claims vs working release) | Flagged at risk | YouTube, papers and voice are in scope but not built or tested |
+
 **Since Dec 18: 1 item moved to Done (P3-02).**
 
 ## To-do by owner
