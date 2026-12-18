@@ -50,7 +50,7 @@ Replies came in week 5 (see week-05.md).
 ## Evidence we need to attach for week 4
 | Claim | Evidence to attach | Status |
 |---|---|---|
-| Papers split equally, deadline at week's end | The split message, or a list with dates. (The repo's list is `paper-reading-division.md`, made **Dec 16**. Git shows "Assign six repository papers to each member" on **Oct 26**. Which one was week 4?) | Needed |
+| Papers split equally, deadline at week's end | The split message, or a list with dates.  | Needed |
 | Cold emails sent | An outreach log: date, organisation type, channel, reply yes/no. **No names or emails in the repo**; raw copies stay in `research/interviews/raw/` | Needed |
 | Survey form made | The question list (`research/study/questions-draft.json` exists, date unclear); the form's creation date; consent text | Partial |
 | Offered meetings | One sent email showing the offer (anonymised) | Needed |
@@ -101,7 +101,6 @@ These are written from the lead's words. Each member should say whether they had
 
 ## Claude's notes (critic)
 - These hypotheses fit the later evidence: the SAS interview (Nov 24) and the Monarch support in prototype 2. If week 4 notes or messages exist, link them. Without them this is **reconstructed**.
-- The repo says Oct 10–18 was spent comparing ideas: border waits, buses, food bank, accessible course material. That may be the same research seen from another angle: several ideas, with accessibility winning. Confirm which is true.
 - The early "save instructors time" idea (from earlier in the conversation) belongs in this week or the next if that is when it appeared. Record when it was dropped and why: the instructor-time problem is mainly a training problem, so the tool's goal became student access.
 
 ## Checklist mapping for week 4

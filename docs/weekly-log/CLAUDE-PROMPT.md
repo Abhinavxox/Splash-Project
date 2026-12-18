@@ -36,6 +36,8 @@ You are helping the SPLASH team (COMP 8117, University of Windsor, Fall 2026) re
 - **People.** Each member writes and commits their own reflection, hours and AI-use row from their own GitHub account. Claude can give hints and templates, never write a person's reflection for them.
 - **Privacy.** Raw interview notes, names and contact details stay in `research/interviews/raw/` (git-ignored). Never in a commit.
 
+**Timeline rule.** The week each event belongs to is what the lead says. Week files use team weeks, not calendar dates. Do not flag date differences with commits or file names. Evidence files (recordings, emails) keep their own records unchanged.
+
 **Known facts so far (from the user, Dec 18, 2026):**
 - Weeks 1–2 (Sep 17–30): the team worked on an earlier GPU scaling idea. It is left out of the Lectern story except for one honest line (git and the decisions log show it). Do not delete or rewrite that history.
 - Week 3: the new idea started, from Abhinav: what problems do blind students face? Team formation was done before.

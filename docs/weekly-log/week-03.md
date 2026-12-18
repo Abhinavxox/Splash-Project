@@ -33,7 +33,6 @@ In week 3 the team started on a new idea, proposed by Abhinav: what problems do 
 | Week 3 | Started the new idea: problems blind students face | Abhinav (idea), team | Lead's statement, Dec 18 | Reconstructed |
 
 ## Claude's notes (critic)
-- **Conflict with the repo.** The decisions log has the GPU project dropped on **Oct 7** (end of week 3), and the first accessibility commits are **Oct 24–25**. We need one dated trace from week 3 (WhatsApp, email, doc) that shows the blind-student idea, or the log should say the idea started in week 3 "per the team, first written trace on [date]".
 - **ER1 (Oct 9):** what was submitted is still unknown.
 
 ## Checklist mapping (what week 3 should have covered)
