@@ -27,8 +27,8 @@ You are helping the SPLASH team (COMP 8117, University of Windsor, Fall 2026) re
 - **Privacy.** Raw interview notes, names and contact details stay in `research/interviews/raw/` (git-ignored). Never in a commit.
 
 **Known facts so far (from the user, Dec 18, 2026):**
-- Weeks 1–2 (Sep 17–30): no project work. The team was not formed yet.
-- Week 3: work started. Abhinav was team lead and had the idea. He looked for three members: two team players and one coordinator to act as vice team lead. Other responsibilities were assigned as the project went on.
+- Weeks 1–2 (Sep 17–30): the team worked on an earlier GPU scaling idea. It is left out of the Lectern story except for one honest line (git and the decisions log show it). Do not delete or rewrite that history.
+- Week 3: work on the accessibility project started. Abhinav was team lead and had the idea. He looked for three members: two team players and one coordinator to act as vice team lead. Other responsibilities were assigned as the project went on.
 - The idea changed. The early idea was that the tool would reduce the time instructors spend preparing material for blind students. The team found that this is not what the evidence supports: the instructor time problem is mainly about training instructors. Lectern's goal became access for the students themselves. (Record the evidence for this change in the week it happened.)
 - Meetings and surveys will be added week by week, with their dates and files.
 
