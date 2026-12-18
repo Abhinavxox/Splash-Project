@@ -5,7 +5,7 @@ Updated Dec 18, 2026. These are things an engineer, or a SPLASH examiner, would 
 ## A. Problem and users (defense points 1–2)
 | # | Unclear | Why it matters | Checklist | Owner |
 |---|---|---|---|---|
-| A1 | **Who is the main user?** Week 5: support groups (SAS). Week 6: students. The repo still says student-first | Everything else follows from it: requirements, tests, demo, impact measure | P1-24, P1-26, P4-06 | Team |
+| A1 | ~~Who is the main user?~~ **Answered (week 6):** SAS and supporters first; students and parents can use it on their own; students are always the ones affected. Still to do: update system-analysis.md and the decisions log | Everything else follows from it: requirements, tests, demo, impact measure | P1-24, P1-26, P4-06 | Team |
 | A2 | **The problem in one sentence**, agreed and dated | The guide asks for what, who, where, why, and how we know | P1-17, P4-03 | Aakriti |
 | A3 | The **mechanism**: where exactly in the system the meaning is lost, and why software is the right fix and instructor training isn't | The guide: locate the mechanism, not the symptom | P1-25, P2-13 | Abhinav |
 | A4 | Evidence from **UWindsor** itself (our target context) | Point 1 says "from the actual target context" | P4-05 | Khemraj |
