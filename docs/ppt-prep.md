@@ -14,6 +14,9 @@ Deck (built week by week): https://claude.ai/artifact/5pAztahoTtGhptmrfTEDRP. Th
 | 4 | Scope we saw and didn't take (video, exams, instructor training…) | whynot | assistive-tech-and-scope.md §2 | Partly |
 | 4 | Changed goal: not saving instructors time (that is a training problem), but student access | history | Needs the date and evidence of the change | No |
 
+| 7 | Problem statement | problem | week-07.md §1 | Draft |
+| 7 | Design decisions with mechanism and evidence | design | week-07.md §2 | Yes |
+
 ## Slides to add or change
 - A **team** slide: roles, why each person, how roles changed. Needs team-charter.md.
 - On **history**: add "week 4 hypotheses" and "instructor time → student access".

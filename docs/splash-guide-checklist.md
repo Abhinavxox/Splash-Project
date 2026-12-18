@@ -36,6 +36,8 @@ Update this table every time a week file is written. Status changes only when a 
 | Dec 18 | week-06.md | P1-26 (four roles), P2-08 (real users) | None (strengthened) | Users and stakeholders defined, our team included; rough cost estimate added; requirements draft |
 | Dec 18 | pending-design.md | P2-21, P2-22 | None | 8 requirements Lectern doesn't meet yet, listed for design |
 
+| Dec 18 | week-07.md | P4-10, P1-23, P1-17, P4-07, P4-11, P3-38 | None (Partial, strengthened) | Iterative method, web app + hosted back end, decisions with mechanism and evidence, problem statement draft, cost and load formulas; numbers and UML come in week 8 |
+
 **Since Dec 18: 1 item moved to Done (P3-02).**
 
 ## To-do by owner
