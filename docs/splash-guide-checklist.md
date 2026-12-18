@@ -26,6 +26,8 @@ Update this table every time a week file is written. Status changes only when a 
 | Dec 18 | week-03.md | P3-04 (composition justified), P3-05/06 (roles) | Missing → Partial | Reasons for choosing members recorded; roles tracked week by week |
 | Dec 18 | week-04.md | P1-16, P4-03 (problem documented) | None (strengthened) | 7 sourced findings on barriers and assistive technology added |
 
+| Dec 18 | week-04.md | P1-18, P1-16, P3-44, P3-41 | None (context added) | Two approaches (desk research + outreach to SAS and blind students) recorded; needs the outreach log and the paper split to prove it |
+
 **Since Dec 18: 1 item moved to Done (P3-02).**
 
 ## To-do by owner

@@ -18,6 +18,44 @@ The team researched how blind students actually work. Two things came out of it:
 
 The team's agenda: there are problems here and there is room to act, but first we must **scope it and prove the problem is real**. The week ended with a set of hypotheses, not a product.
 
+## In the lead's words, Dec 18, part 2 (verbatim)
+> they also use standard braile documents printed out by special rpinter
+> so week 4
+> we pickout pepole to atalk to about this problem and we took two approaches
+> 1. finding out ourselfves through articles research papers dcouments every evidence we ca find on the internet
+> 2. talkinag direclty w people invovled in this the actors
+> so first one we divided it inot equal parts right the work we did last wed where each person gets about papers and thigns to read and teh deadline was that weekes end
+> and then cold mailing sasa groups and epopel in windsor i had major involement here.
+> and we thought of createing a nice surveyforms w questions already ther eand that woudl fillup oru googld sheets
+> and also we were open for meeting
+> and we contexcted people close to use in widnsor and in canada all over and in north america and walso blind students directly who they were and stuff
+> this was wholely done in week 4.
+
+## Summary, part 2
+Week 4 had two lines of investigation:
+1. **Desk research.** Articles, papers and documents, split equally among the four members, due at the end of the week.
+2. **Talking to the actors.** Cold emails to SAS offices and to people in Windsor, across Canada and North America, and to blind students directly. Abhinav led the outreach. We made a survey form (answers go into a Google Sheet) and offered meetings to anyone who preferred to talk.
+
+Students also use printed braille from braille embossers (added to assistive-tech-and-scope.md).
+Replies came in week 5 (see week-05.md).
+
+## Roles this week
+| Member | Role |
+|---|---|
+| Abhinav | Outreach lead (cold emails, contacts); research share |
+| Shrijana | Research share [+ ?] |
+| Aakriti | Research share [+ ?] |
+| Khemraj | Research share [+ ?] |
+
+## Evidence we need to attach for week 4
+| Claim | Evidence to attach | Status |
+|---|---|---|
+| Papers split equally, deadline at week's end | The split message, or a list with dates. (The repo's list is `paper-reading-division.md`, made **Dec 16**. Git shows "Assign six repository papers to each member" on **Oct 26**. Which one was week 4?) | Needed |
+| Cold emails sent | An outreach log: date, organisation type, channel, reply yes/no. **No names or emails in the repo**; raw copies stay in `research/interviews/raw/` | Needed |
+| Survey form made | The question list (`research/study/questions-draft.json` exists, date unclear); the form's creation date; consent text | Partial |
+| Offered meetings | One sent email showing the offer (anonymised) | Needed |
+| People contacted: Windsor, Canada, North America, blind students | Counts per group, from the outreach log only | Needed (counts not to be quoted until logged) |
+
 ## Expert Review 1 (moved here from week 3)
 | Checklist item | Requirement | Status |
 |---|---|---|
@@ -65,6 +103,29 @@ These are written from the lead's words. Each member should say whether they had
 - These hypotheses fit the later evidence: the SAS interview (Nov 24) and the Monarch support in prototype 2. If week 4 notes or messages exist, link them. Without them this is **reconstructed**.
 - The repo says Oct 10–18 was spent comparing ideas: border waits, buses, food bank, accessible course material. That may be the same research seen from another angle: several ideas, with accessibility winning. Confirm which is true.
 - The early "save instructors time" idea (from earlier in the conversation) belongs in this week or the next if that is when it appeared. Record when it was dropped and why: the instructor-time problem is mainly a training problem, so the tool's goal became student access.
+
+## Checklist mapping for week 4
+| Item | Requirement | Covered? | Status |
+|---|---|---|---|
+| P1-18 | Defensible evidence sources: interviews, literature, documents | Yes: both approaches | Done in later files; week-4 trace needed |
+| P1-16 | Real users in a real context | Yes: SAS and blind students contacted | Partial: replies are week 5 |
+| P1-06 | Manage uncertainty | Yes: hypotheses, then two ways to test them | Partial |
+| P4-16 | Assumptions grounded in evidence | Hypotheses written; testing started | Partial |
+| P3-41 | Information behind decisions | Research split + outreach | Partial |
+| P3-44 | The team approaches experts and stakeholders itself | Yes: cold outreach | Partial: needs the log |
+| P3-46, P3-47 | ER1: present state; show visible Learning Outcomes | Not yet told | Unknown |
+| P3-52 | ER1 progress report | Not yet told | Unknown |
+| P3-58–61 | ER1 reflections, one per member | Not yet told | Missing |
+| P3-05 | Roles given this week | Outreach lead = Abhinav; others to confirm | Partial |
+| Cost (resources) | Hours spent on research and outreach | Not yet given | Missing |
+| Ethics / privacy | Consent wording in the survey; contacts kept out of git | Not yet told | Unknown |
+
+**Also expected in week 4 that you haven't mentioned yet:**
+1. **Expert Review 1:** what was presented and submitted, and each member's reflective report.
+2. **Consent and privacy:** what the survey told people about how their answers would be used.
+3. **Hours:** rough hours per person for the research and outreach.
+4. **The idea change:** "save instructors time" → "student access". Did it happen in week 4?
+5. **Each member's own view.**
 
 ## Gaps
 | Gap | Smallest action now | Owner |
