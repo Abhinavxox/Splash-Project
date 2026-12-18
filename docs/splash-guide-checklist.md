@@ -22,7 +22,11 @@ Update this table every time a week file is written. Status changes only when a 
 | Dec 18 | week-04.md | P1-06 (uncertainty), P1-17 (well-defined problem), P4-16 (assumptions grounded in evidence), P3-41 (information behind decisions) | None | Hypotheses W4-H1 to H4 are now written down, but reconstructed. To move to Done, they need dated notes from that week and a final status for each in `docs/hypotheses-final.md` |
 | Dec 18 | week-03/04 | P3-04, P3-05 (roles) | None | Lead recruited 2 team players and 1 coordinator/vice lead; other roles were assigned later. Needs `docs/team-charter.md` with names and dates |
 
-**Since Dec 18: 0 items moved to Done.**
+| Dec 18 | week-03.md | P3-02 (mixity and parity) | Missing → Done | Lead: two women and two men, two experienced and two juniors |
+| Dec 18 | week-03.md | P3-04 (composition justified), P3-05/06 (roles) | Missing → Partial | Reasons for choosing members recorded; roles tracked week by week |
+| Dec 18 | week-04.md | P1-16, P4-03 (problem documented) | None (strengthened) | 7 sourced findings on barriers and assistive technology added |
+
+**Since Dec 18: 1 item moved to Done (P3-02).**
 
 ## To-do by owner
 

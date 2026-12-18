@@ -1,6 +1,8 @@
 # Presentation prep (running notes)
 
-Deck: https://claude.ai/artifact/A7Tsri53bwrARTtcuMvyGB. Slide-by-slide plan: `defense-deck-plan.md`. This file collects, week by week, what is worth saying on a slide and what proves it. Only items with a file in the Evidence column go on a slide.
+Deck (built week by week): https://claude.ai/artifact/5pAztahoTtGhptmrfTEDRP. The older full draft is https://claude.ai/artifact/A7Tsri53bwrARTtcuMvyGB, kept for reference.
+
+**Slides in the new deck:** cover · team (week 3) · idea (week 3) · research (week 4). Slide-by-slide plan: `defense-deck-plan.md`. This file collects, week by week, what is worth saying on a slide and what proves it. Only items with a file in the Evidence column go on a slide.
 
 | Week | Point to make | Slide (id) | Evidence | Ready? |
 |---|---|---|---|---|

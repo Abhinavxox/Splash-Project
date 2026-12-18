@@ -18,6 +18,31 @@ The team researched how blind students actually work. Two things came out of it:
 
 The team's agenda: there are problems here and there is room to act, but first we must **scope it and prove the problem is real**. The week ended with a set of hypotheses, not a product.
 
+## Expert Review 1 (moved here from week 3)
+| Checklist item | Requirement | Status |
+|---|---|---|
+| P3-46 | Present the state of the problem, project and evidence | [what was presented] |
+| P3-47 | Show which Learning Outcomes are visible | [ ] |
+| P3-52 | Team progress report | Progress Report 01 exists (dated Oct 25): confirm |
+| P3-58–61 | One reflective report per member | [submitted on Brightspace?] |
+
+## Research, part 1: what blind students struggle with, and what they use (Dec 18, with sources)
+**Problems they face**
+- Diagrams and graphics are the main barrier. A survey of 71 vision-impaired university students in Australia found access to graphics was a barrier for many, and these students were less likely to enrol in STEM. [cu.edu PDF](https://www.cu.edu/doc/understanding-graphical-challenges.pdf)
+- Braille and spoken description do not carry spatial information well, e.g. whether a point lies on a line. [Frontiers in Education 2023](https://www.frontiersin.org/articles/10.3389/feduc.2023.1071759)
+- Engineering classes are "full of drawing, diagrams, and designing", from a case study of a blind student in intro EE. [Stanford Engineering](https://engineering.stanford.edu/news/making-engineering-education-accessible-blind-and-low-vision-learners)
+- Lab work is mainly visual. [ASEE paper](https://peer.asee.org/43498.pdf)
+- Institutional inertia; isolation on campus. [U of Alberta, 2026](https://www.ualberta.ca/en/centre-for-teaching-and-learning/news/2026/04/breaking-barriers-for-visually-impaired-students.html)
+
+**What they use**
+- Screen readers are the main tool (VoiceOver, JAWS), with keyboard shortcuts. [arXiv 2501.07736](https://arxiv.org/abs/2501.07736)
+- Among blind and low vision adults, most use screen readers. Far fewer use braille hardware: refreshable braille display 23.1%, braille notetaker 17.8%. [AFB Barriers to Digital Inclusion](https://www.afb.org/Barriers-Digital-Inclusion-Survey/Assistive-Technology)
+- APH Monarch: 10 lines × 32 cells of braille, with tactile graphics. Its Tactile Viewer opens JPG, PNG and PDF; it also has a braille keyboard, a word processor and a graphing calculator. Made to give students braille textbooks and class material. [APH product page](https://www.aph.org/product/monarch/), [HumanWare spec PDF](https://humanware.com/wp-content/uploads/Monarch-Technical-Specification-Document.pdf)
+
+**What this means for our hypotheses:** it supports W4-H1 (barriers in visual material) and W4-H2 (tools exist but don't explain graphics). Braille hardware is used by a minority, so braille (R3) is for a smaller group than screen-reader text (R1/R2).
+
+**Still to research (week 4):** Canadian or UWindsor numbers; how SAS produces accessible material and how long it takes; what students say themselves.
+
 ## Hypotheses from week 4 (to confirm with the team)
 | # | Hypothesis | How it could be tested | Final status |
 |---|---|---|---|

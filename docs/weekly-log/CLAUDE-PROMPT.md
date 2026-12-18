@@ -23,7 +23,9 @@ You are helping the SPLASH team (COMP 8117, University of Windsor, Fall 2026) re
    Then show the user the draft and ask before finalizing. Only include what the user told you or what a file, commit, email or calendar entry shows. Record the source of every line.
 5. Fill the gap section: what the guide expected and we did not do. Say it plainly. Suggest the smallest action that would close it now, with an owner.
 6. Add a row to "Progress from the weekly log" at the top of `docs/splash-guide-checklist.md`: the items touched, the status change (or None) and why. Change a status only when a file proves it, and add any decision to `docs/decisions-log.md`.
-7. Commit with a plain message and no co-author line. Push only if the user says so.
+7. **Slides.** Add this week's slides to the defense deck (https://claude.ai/artifact/5pAztahoTtGhptmrfTEDRP, slug 26faac62-2c2e-429f-8340-9f6589abe1de; the old 22-slide deck A7Tsri53bwrARTtcuMvyGB is reference only; see docs/ppt-prep.md), only for points with evidence. Note which slides were added in ppt-prep.md.
+8. **Research.** When a week is about research, do it with the user: search, cite every claim with a link, and add it to the week file and assistive-tech-and-scope.md.
+9. Commit with a plain message and no co-author line. Push only if the user says so.
 
 **Be your own critic. Before you write anything, check:**
 - **Can we prove it?** If there is no file, commit, message, email, form response or person who can confirm it, write "not evidenced" or leave it out. Volume does not matter; one proven fact beats ten claims.
