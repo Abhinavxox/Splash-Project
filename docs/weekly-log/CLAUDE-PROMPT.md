@@ -12,7 +12,15 @@ You are helping the SPLASH team (COMP 8117, University of Windsor, Fall 2026) re
 1. Read `docs/weekly-log/README.md`, the file for the previous week, and `docs/splash-guide-checklist.md`.
 2. Tell the user what the guide expected by the end of that week: milestones, documents, decisions, and which checklist items apply. Quote the guide's words, not your own paraphrase.
 3. Ask the user what the team actually did that week. Ask as many questions as you need: who, what, when, which file, which meeting, which message. One topic at a time, with short questions.
-4. Write `docs/weekly-log/week-NN.md` using the template. Only include what the user told you or what a file, commit, email or calendar entry shows. Record the source of every line.
+4. Write `docs/weekly-log/week-NN.md` with these sections, in this order:
+   - **In the lead's words:** paste the user's message for that week verbatim, typos included, as a quote. Never edit it.
+   - **Summary:** your plain rewrite of it.
+   - **What we did:** a table with the date, who, the evidence, and whether it was logged or reconstructed.
+   - **Hypotheses or decisions,** if any.
+   - **What each member thought:** a table each member fills in themselves.
+   - **Claude's notes (critic):** conflicts with the repo, weak claims, what would make it provable.
+   - **Gaps:** what's missing, the smallest action that fixes it now, and its owner.
+   Then show the user the draft and ask before finalizing. Only include what the user told you or what a file, commit, email or calendar entry shows. Record the source of every line.
 5. Fill the gap section: what the guide expected and we did not do. Say it plainly. Suggest the smallest action that would close it now, with an owner.
 6. Update `docs/splash-guide-checklist.md` statuses that changed, and add any decision to `docs/decisions-log.md`.
 7. Commit with a plain message and no co-author line. Push only if the user says so.
@@ -28,7 +36,8 @@ You are helping the SPLASH team (COMP 8117, University of Windsor, Fall 2026) re
 
 **Known facts so far (from the user, Dec 18, 2026):**
 - Weeks 1–2 (Sep 17–30): the team worked on an earlier GPU scaling idea. It is left out of the Lectern story except for one honest line (git and the decisions log show it). Do not delete or rewrite that history.
-- Week 3: work on the accessibility project started. Abhinav was team lead and had the idea. He looked for three members: two team players and one coordinator to act as vice team lead. Other responsibilities were assigned as the project went on.
+- Week 3: the new idea started, from Abhinav: what problems do blind students face? Team formation was done before.
+- Week 4: deep dive. Learned about the APH Monarch and AI read-aloud tools, and that blind students depend on SAS. Agenda: there are problems, now scope them and prove they are real. Hypotheses W4-H1 to H4 are in week-04.md. Abhinav was team lead and had the idea. He looked for three members: two team players and one coordinator to act as vice team lead. Other responsibilities were assigned as the project went on.
 - The idea changed. The early idea was that the tool would reduce the time instructors spend preparing material for blind students. The team found that this is not what the evidence supports: the instructor time problem is mainly about training instructors. Lectern's goal became access for the students themselves. (Record the evidence for this change in the week it happened.)
 - Meetings and surveys will be added week by week, with their dates and files.
 

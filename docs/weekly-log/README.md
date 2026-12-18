@@ -5,8 +5,8 @@ One file per production week, rebuilt with the team from evidence. How to work o
 | Week | Dates | Guide milestone | File | Status |
 |---|---|---|---|---|
 | 1–2 | Sep 17–30 | — | week-01-02.md | Written |
-| 3 | Oct 1–7 | Expert Review 1 (Oct 9) | week-03.md | Next |
-| 4 | Oct 8–14 | | | |
+| 3 | Oct 1–7 | Expert Review 1 (Oct 9) | week-03.md | Draft |
+| 4 | Oct 8–14 | | week-04.md | Draft |
 | 5 | Oct 15–21 | Reading week | | |
 | 6 | Oct 22–28 | Expert Review 2 (Oct 28) | | |
 | 7 | Oct 29–Nov 4 | | | |
