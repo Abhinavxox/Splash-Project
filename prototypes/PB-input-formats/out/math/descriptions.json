@@ -1,0 +1,40 @@
+{
+ "lecture2_slide52": {
+  "has_visual": true,
+  "overview": "This slide introduces the parametric approach to image classification using a linear classifier. It maps an input image to class scores using a function parameterized by weights and a bias vector.",
+  "parts": [
+   "Slide title: Parametric Approach: Linear Classifier",
+   "Input Image: A photograph of a cat, labeled 'Image', described as an 'Array of 32x32x3 numbers (3072 numbers total)' representing vector x.",
+   "Mathematical formula: f(x,W) = W x + b",
+   "Dimensions annotations on formula: f(x,W) has dimension 10x1 (green box), W has dimension 10x3072 (red box), x has dimension 3072x1 (blue box), and b has dimension 10x1 (purple box).",
+   "Flow diagram: An arrow points from the input Image (3072 numbers total) to the function f(x, W).",
+   "Weight parameter input: An upward arrow points from 'W parameters or weights' (in red text) to the function f(x, W).",
+   "Output arrow: An arrow points from f(x, W) to '10 numbers giving class scores'."
+  ],
+  "relationships": "The linear classifier takes an input image flattened into a column vector x of size 3072x1 (32x32 pixels across 3 color channels). It multiplies this input vector by a parameter/weight matrix W of size 10x3072 and adds a bias vector b of size 10x1, resulting in an output vector f(x, W) of size 10x1 containing class scores for 10 categories.",
+  "math": [
+   {
+    "latex": "f(x, W) = W x + b",
+    "spoken_context": "The algebraic formula for a linear classifier mapping input vector x and weights W to output scores with bias b."
+   }
+  ],
+  "tables": [],
+  "latex_checks": [
+   {
+    "latex": "f(x, W) = W x + b",
+    "pandoc_mathml_ok": true,
+    "braces_balanced": true,
+    "has_spoken_context": true
+   }
+  ]
+ },
+ "resnet_page3_equations": {
+  "has_visual": false,
+  "overview": "This slide contains printed text from a computer science research paper discussing Deep Residual Learning, including formulation of residual learning, identity mapping by shortcuts, and network architectures.",
+  "parts": [],
+  "relationships": "",
+  "math": [],
+  "tables": [],
+  "latex_checks": []
+ }
+}

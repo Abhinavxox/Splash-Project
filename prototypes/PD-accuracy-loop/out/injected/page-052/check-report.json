@@ -1,0 +1,484 @@
+{
+  "rounds_used": 1,
+  "rounds": [
+    {
+      "round": 0,
+      "description": {
+        "has_visual": true,
+        "overview": "This slide presents the parametric approach for a linear classifier using the function f(x, W) = W x + b. It visualizes how an image is represented as an input vector x and combined with learned parameters W and bias b to yield class scores.",
+        "parts": [
+          "Image input: A 32x32 color image (3 channels) flattened into a column vector x of 3072 numbers total, with dimensions 3072x1.",
+          "Parameters / Weights V: A weight matrix W with dimensions 12x3072.",
+          "Bias vector b: A purple-boxed vector b with dimensions 10x1 added to the matrix product.",
+          "Classifier function f(x, W): The function f(x, W) = W x + b, outputting a vector of dimension 10x1.",
+          "Class scores output: 10 numerical values representing scores for each of 10 target classes."
+        ],
+        "relationships": "The input image vector x of size 3072x1 is multiplied by the weight matrix W of size 10x3072. The resulting 10x1 vector is added to the 10x1 bias vector b, producing a 10x1 output vector containing 10 class scores. The slide states that the bias b is learned with a softmax loss and a learning rate of 0.01.",
+        "math": [
+          {
+            "latex": "f(x, W) = W x + b",
+            "spoken_context": "The linear classifier function maps an input vector x and weight matrix W to 10 class scores by matrix multiplication plus bias vector b."
+          }
+        ],
+        "tables": []
+      },
+      "claims": [
+        {
+          "id": "c1",
+          "text": "This slide presents the parametric approach for a linear classifier using the function f(x, W) = W x + b.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide is titled 'Parametric Approach: Linear Classifier' and shows the equation 'f(x,W) = W x + b'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c2",
+          "text": "It visualizes how an image is represented as an input vector x and combined with learned parameters W and bias b to yield class scores.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide visualizes how an input image represented by vector x is combined via the equation f(x,W) = Wx + b with parameters W and bias b to produce class scores.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c3",
+          "text": "The image input is a 32x32 color image with 3 channels.",
+          "type": "number",
+          "verdict": "wrong",
+          "evidence": "The slide specifies an 'Array of 32x32x3 numbers (3072 numbers total)' under the label 'Image', but it does not state the words 'color image' or '3 channels'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c4",
+          "text": "The image input is flattened into a column vector x.",
+          "type": "relation",
+          "verdict": "wrong",
+          "evidence": "The slide shows the image as an 'Array of 32x32x3 numbers (3072 numbers total)' and labels 'x' with dimensions '3072x1', but it does not state that the image is 'flattened'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c5",
+          "text": "The vector x has 3072 numbers total.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The slide labels x with the dimension \"3072x1\" and notes below the image that it consists of an \"Array of 32x32x3 numbers (3072 numbers total)\".",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c6",
+          "text": "The vector x has dimensions 3072x1.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The slide explicitly labels the vector x in the formula with the dimensions 3072x1.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c7",
+          "text": "The slide describes Parameters / Weights V as a weight matrix W.",
+          "type": "label",
+          "verdict": "wrong",
+          "evidence": "The slide labels the parameters or weights as 'W' (in red font), not 'V'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c8",
+          "text": "The weight matrix W has dimensions 12x3072.",
+          "type": "number",
+          "verdict": "wrong",
+          "evidence": "The slide explicitly labels the dimensions of the weight matrix W in red text as 10x3072, not 12x3072.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c9",
+          "text": "The bias vector b is a purple-boxed vector b with dimensions 10x1.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The equation on the slide shows 'b' enclosed in a purple box with the dimension label '10x1' written beside it in purple.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c10",
+          "text": "The bias vector b is added to the matrix product.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide displays the equation f(x,W) = Wx + b, showing the bias vector b added to the matrix product Wx.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c11",
+          "text": "The classifier function f(x, W) is given by f(x, W) = W x + b.",
+          "type": "math",
+          "verdict": "supported",
+          "evidence": "The slide explicitly displays the linear classifier equation as f(x,W) = W x + b.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c12",
+          "text": "The function f(x, W) outputs a vector of dimension 10x1.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The slide explicitly labels the output of the function f(x,W) with the dimensions 10x1 in green text directly below it.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c13",
+          "text": "The class scores output consists of 10 numerical values.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The slide explicitly labels the output of $f(x,W)$ (a 10x1 vector) as '10 numbers giving class scores'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c14",
+          "text": "The output numerical values represent scores for each of 10 target classes.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide explicitly labels the output arrow from f(x,W) with '10 numbers giving class scores'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c15",
+          "text": "The input image vector x of size 3072x1 is multiplied by the weight matrix W of size 10x3072.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide explicitly shows the formula f(x,W) = Wx + b, where W is labeled as size 10x3072 and x is labeled as size 3072x1.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c16",
+          "text": "The resulting 10x1 vector is added to the 10x1 bias vector b.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide presents the equation f(x,W) = W x + b, where W is 10x3072 and x is 3072x1 (giving a 10x1 product), which is added to the bias vector b labeled as 10x1.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c17",
+          "text": "Adding the vector product to the bias vector b produces a 10x1 output vector containing 10 class scores.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide shows the formula f(x,W) = W x + b, where f(x,W) is labeled with the dimension 10x1 and points via an arrow to the text '10 numbers giving class scores'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c18",
+          "text": "The slide states that the bias b is learned with a softmax loss.",
+          "type": "general",
+          "verdict": "wrong",
+          "evidence": "The slide does not mention \"softmax loss\" or how the bias b is learned; it only shows the formula f(x,W) = Wx + b and the dimensions of its components.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c19",
+          "text": "The slide states that the bias b is learned with a learning rate of 0.01.",
+          "type": "number",
+          "verdict": "wrong",
+          "evidence": "The slide shows the bias vector $b$ with dimensions $10\\times1$, but it does not mention a learning rate of 0.01 anywhere.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c20",
+          "text": "The linear classifier function maps an input vector x and weight matrix W to 10 class scores by matrix multiplication plus bias vector b.",
+          "type": "math",
+          "verdict": "supported",
+          "evidence": "The slide displays the equation f(x,W) = W x + b, showing that input vector x is multiplied by weight matrix W and added to bias vector b, resulting in a 10x1 vector described as '10 numbers giving class scores'.",
+          "source": "slide",
+          "urls": []
+        }
+      ],
+      "n_wrong": 6
+    },
+    {
+      "round": 1,
+      "description": {
+        "has_visual": true,
+        "overview": "This slide introduces the parametric approach for a linear classifier using the formula f(x, W) = W x + b. It shows how an input image vector x is processed with weight matrix W and bias vector b to compute class scores.",
+        "parts": [
+          "Image input: A photograph of a cat, described below as an 'Array of 32x32x3 numbers (3072 numbers total)'.",
+          "Input vector x: Labeled in blue text with dimensions 3072x1.",
+          "Parameters or weights W: Labeled in red text with matrix dimensions 10x3072, with an arrow pointing up into f(x, W).",
+          "Bias vector b: Labeled in a purple box with dimensions 10x1.",
+          "Classifier function f(x, W): Labeled in a green box with output dimensions 10x1.",
+          "Class scores output: Text indicating '10 numbers giving class scores', pointed to by an arrow from f(x, W)."
+        ],
+        "relationships": "An image represented as an array of 32x32x3 numbers (3072 numbers total) provides the input vector x of dimensions 3072x1. The input x is multiplied by weight matrix W of dimensions 10x3072, and bias vector b of dimensions 10x1 is added. This linear function f(x, W) produces a 10x1 output vector consisting of 10 numbers giving class scores.",
+        "math": [
+          {
+            "latex": "f(x, W) = W x + b",
+            "spoken_context": "The linear classifier function f of x and W equals weight matrix W times input vector x plus bias vector b."
+          }
+        ],
+        "tables": []
+      },
+      "claims": [
+        {
+          "id": "c1",
+          "text": "This slide introduces the parametric approach for a linear classifier using the formula f(x, W) = W x + b.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide is titled \"Parametric Approach: Linear Classifier\" and shows the linear formula f(x,W) = W x + b.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c2",
+          "text": "It shows how an input image vector x is processed with weight matrix W and bias vector b to compute class scores.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide displays the linear classifier formula f(x,W) = Wx + b, illustrating how the image vector x, weight matrix W, and bias vector b are used to compute 10 numbers representing class scores.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c3",
+          "text": "The image input is a photograph of a cat.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide displays a photograph of a cat labeled 'Image' on the left side.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c4",
+          "text": "The image input is described as an 'Array of 32x32x3 numbers (3072 numbers total)'.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The slide explicitly labels the image input with the text \"Array of 32x32x3 numbers (3072 numbers total)\".",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c5",
+          "text": "Input vector x is labeled in blue text.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The slide shows `x` in blue text inside `f(x,W)` and highlighted with a blue box and `3072x1` in blue text.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c6",
+          "text": "Input vector x has dimensions 3072x1.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The slide explicitly labels the vector `x` with the dimension `3072x1` in blue text right above it.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c7",
+          "text": "Parameters or weights W are labeled in red text.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The slide displays 'W' and 'parameters or weights' directly below the diagram in red text.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c8",
+          "text": "Weight matrix W has dimensions 10x3072.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The slide explicitly labels the weight matrix W with the dimensions \"10x3072\" written in red below it.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c9",
+          "text": "An arrow points up into f(x, W) from parameters or weights W.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "An upward arrow points directly from W (labeled 'parameters or weights') to the function f(x,W).",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c10",
+          "text": "Bias vector b is labeled in a purple box.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The variable 'b' in the equation f(x,W) = Wx + b is enclosed inside a purple box.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c11",
+          "text": "Bias vector b has dimensions 10x1.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The slide explicitly labels the bias vector `b` with the dimension `10x1` in purple text.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c12",
+          "text": "Classifier function f(x, W) is labeled in a green box.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The slide shows the formula `f(x,W) = W x + b`, where `f(x,W)` is enclosed within a green rectangular box.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c13",
+          "text": "Classifier function f(x, W) has output dimensions 10x1.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The equation on the slide shows f(x,W) in a green box labeled with the dimension 10x1.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c14",
+          "text": "Text indicates '10 numbers giving class scores'.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The text '10 numbers giving class scores' appears on the right side of the slide, pointed to by an arrow from f(x,W).",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c15",
+          "text": "An arrow points to the class scores output from f(x, W).",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide shows a rightward arrow pointing from 'f(x,W)' to '10 numbers giving class scores'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c16",
+          "text": "An image represented as an array of 32x32x3 numbers (3072 numbers total) provides the input vector x of dimensions 3072x1.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide shows the cat image described as an 'Array of 32x32x3 numbers (3072 numbers total)' and labels the input vector x with dimensions '3072x1'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c17",
+          "text": "The input x is multiplied by weight matrix W of dimensions 10x3072.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide shows the formula `f(x,W) = W x + b`, where `W` has the dimension label `10x3072` in red and is multiplied by `x`.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c18",
+          "text": "Bias vector b of dimensions 10x1 is added to the product of weight matrix W and input x.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide formula shows f(x,W) = W x + b, where b is labeled as a 10x1 vector that is added to the product of weight matrix W and input vector x.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c19",
+          "text": "The linear function f(x, W) produces a 10x1 output vector consisting of 10 numbers giving class scores.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide displays the function `f(x,W)` with dimensions labelled as `10x1`, and an arrow from `f(x,W)` leads directly to the text '10 numbers giving class scores'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c20",
+          "text": "f(x, W) = W x + b",
+          "type": "math",
+          "verdict": "supported",
+          "evidence": " The slide explicitly displays the formula 'f(x,W) = W x + b' near the top center.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c21",
+          "text": "The linear classifier function f of x and W equals weight matrix W times input vector x plus bias vector b.",
+          "type": "math",
+          "verdict": "supported",
+          "evidence": "The slide explicitly displays the formula f(x,W) = Wx + b, where W represents parameters or weights, x is the input vector, and b is the bias vector (labeled with dimension 10x1).",
+          "source": "slide",
+          "urls": []
+        }
+      ],
+      "n_wrong": 0
+    }
+  ],
+  "final_description": {
+    "has_visual": true,
+    "overview": "This slide introduces the parametric approach for a linear classifier using the formula f(x, W) = W x + b. It shows how an input image vector x is processed with weight matrix W and bias vector b to compute class scores.",
+    "parts": [
+      "Image input: A photograph of a cat, described below as an 'Array of 32x32x3 numbers (3072 numbers total)'.",
+      "Input vector x: Labeled in blue text with dimensions 3072x1.",
+      "Parameters or weights W: Labeled in red text with matrix dimensions 10x3072, with an arrow pointing up into f(x, W).",
+      "Bias vector b: Labeled in a purple box with dimensions 10x1.",
+      "Classifier function f(x, W): Labeled in a green box with output dimensions 10x1.",
+      "Class scores output: Text indicating '10 numbers giving class scores', pointed to by an arrow from f(x, W)."
+    ],
+    "relationships": "An image represented as an array of 32x32x3 numbers (3072 numbers total) provides the input vector x of dimensions 3072x1. The input x is multiplied by weight matrix W of dimensions 10x3072, and bias vector b of dimensions 10x1 is added. This linear function f(x, W) produces a 10x1 output vector consisting of 10 numbers giving class scores.",
+    "math": [
+      {
+        "latex": "f(x, W) = W x + b",
+        "spoken_context": "The linear classifier function f of x and W equals weight matrix W times input vector x plus bias vector b."
+      }
+    ],
+    "tables": []
+  },
+  "needs_human_check": [],
+  "tokens_in": 58627,
+  "tokens_out": 18856,
+  "calls": 44,
+  "search_calls": 0,
+  "seconds": 63.6,
+  "page": "052",
+  "variant": "injected",
+  "model": "gemini-3.6-flash",
+  "injection_results": [
+    {
+      "kind": "wrong_number",
+      "caught_round0": true,
+      "claim_ids": [
+        "c8"
+      ],
+      "gone_from_final": true,
+      "still_flagged_final": false
+    },
+    {
+      "kind": "wrong_label",
+      "caught_round0": true,
+      "claim_ids": [
+        "c7"
+      ],
+      "gone_from_final": true,
+      "still_flagged_final": false
+    },
+    {
+      "kind": "invented_claim",
+      "caught_round0": true,
+      "claim_ids": [
+        "c18",
+        "c19"
+      ],
+      "gone_from_final": true,
+      "still_flagged_final": false
+    }
+  ]
+}

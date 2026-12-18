@@ -1,0 +1,212 @@
+[
+ {
+  "sections": [
+   {
+    "start": "00:00",
+    "visual_description": "Title slide with white text on a black background reading: 'Large Language Models for the curious beginner'.",
+    "adds_to_speech": "Establishes the main topic of the presentation visually."
+   },
+   {
+    "start": "00:01",
+    "visual_description": "An animated parchment scroll unrolls to reveal text containing a prompt starting with 'Human: Can you explain the history of transistors...'. Beside it, a block representing a neural model appears, receiving text input and outputting next-token predictions word by word.",
+    "adds_to_speech": "Shows the interactive prompt-and-response flow as a sequence of discrete token outputs from a model block."
+   },
+   {
+    "start": "00:37",
+    "visual_description": "The title 'Large Language Model' appears over a 3D block composed of stacked layers filled with dial-like parameters. An input text 'Paris is a city in ___' enters the front, and the model outputs a probability distribution table over next possible words with 'France' at the top at 17%.",
+    "adds_to_speech": "Illustrates how an LLM processes text inputs to produce a ranked probability list of candidate completion words."
+   },
+   {
+    "start": "01:00",
+    "visual_description": "A conversational prompt setting up an AI assistant interaction is fed into the Large Language Model block. The animation steps through token generation one word at a time ('Sure, there are plenty of things to...'), updating the output probability bar chart at every step.",
+    "adds_to_speech": "Demonstrates the autoregressive generation loop where each selected word becomes part of the context for predicting the next word."
+   },
+   {
+    "start": "01:28",
+    "visual_description": "Numerous classic text passages and quotes float around the central Large Language Model block, illustrating the vast pretraining text corpus.",
+    "adds_to_speech": "Visualizes the massive volume and diversity of internet text used to train foundational language models."
+   },
+   {
+    "start": "01:48",
+    "visual_description": "A close-up view of the internal grid of dials inside the model block. A single dial is highlighted as a 'Parameter / Weight'. Adjusting the dial settings alters the output probabilities on the right.",
+    "adds_to_speech": "Defines parameters or weights as adjustable internal knobs that determine the model's output probabilities."
+   },
+   {
+    "start": "02:20",
+    "visual_description": "The training process is animated: starting from random parameter settings, text chunks are passed through the model. When predicting next words, error arrows highlight incorrect probabilities, triggering parameter updates that increase the accuracy of true next words.",
+    "adds_to_speech": "Shows how gradient updates incrementally tune internal parameters to lower prediction error across thousands of training passages."
+   },
+   {
+    "start": "03:45",
+    "visual_description": "A slide titled 'Training' divides into two steps: 'Step 1: Pretraining' showing document completion, and 'Step 2: RLHF' (Reinforcement Learning with Human Feedback) depicting human reviewers scoring assistant responses.",
+    "adds_to_speech": "Distinguishes raw internet text completion (pretraining) from human preference tuning (RLHF) to create helpful AI assistants."
+   },
+   {
+    "start": "04:22",
+    "visual_description": "Diagram comparing sequential processing in previous models before 2017 with parallelized processing in 'Transformers'. A Google paper title 'Attention Is All You Need' appears, leading into a detailed 3D architecture layout containing Attention and Feedforward blocks across multiple layers.",
+    "adds_to_speech": "Highlights the Transformer architecture innovation that enables parallel compute on GPUs and attention-driven context processing."
+   },
+   {
+    "start": "05:11",
+    "visual_description": "Detailed visualization of Attention layers mapping relationships between vectors of input words (e.g., 'river bank' vs 'check at the bank'). Vector representations shift in multi-dimensional space, culminatng in final logit predictions. Concludes with logos for Computer History Museum and 3Blue1Brown, along with series recommendations and Patreon credits.",
+    "adds_to_speech": "Visualizes word embedding vectors, contextual attention connections, geometric vector shifts, and closing credits."
+   }
+  ],
+  "_run": {
+   "label": "video_B_file_perpart-MEDIA_RESOLUTION_LOW_think-low",
+   "model": "gemini-3.6-flash",
+   "thinking_level": "low",
+   "media_resolution": "default(unset)",
+   "seconds": 10.0,
+   "input": 31603,
+   "output": 1023,
+   "thoughts": 0,
+   "input_by_modality": {
+    "VIDEO": 31482,
+    "TEXT": 121
+   },
+   "usd_intro": 0.027539,
+   "usd_standard": 0.055077
+  }
+ },
+ {
+  "sections": [
+   {
+    "start": "00:00",
+    "visual_description": "Title slide with white text on a black background reading 'Large Language Models for the curious beginner'. A paper scroll unrolls showing a user prompt titled 'Human:' and a space for 'AI assistant:'. The scroll fades into a 3D block representing a model with multiple layers. Above the model, text shows 'To be or not to ____' pointing into the model with an arrow, and 'be' emerging out of the bottom with an arrow.",
+    "adds_to_speech": "Establishes the visual metaphor of the Large Language Model as a 3D block processing text completion step-by-step."
+   },
+   {
+    "start": "00:22",
+    "visual_description": "The prompt 'Human: Can you explain the history of transistors and how they're relevant to computers? What is a transistor, and how exactly is it used to perform computations? AI assistant:' is fed into the block model. The model generates tokens one by one, starting with 'A', then 'transistor', 'is', 'a', 'semiconductor', 'device', 'used', 'to', 'amplify', 'or', 'switch', 'electronic', 'signals.', 'It', 'consists', 'of', 'three', 'layers'.",
+    "adds_to_speech": "Shows how the LLM recursively appends generated output tokens back to the input prompt before predicting the next token."
+   },
+   {
+    "start": "00:37",
+    "visual_description": "The camera zooms into the 3D block labeled 'Large Language Model', revealing millions of small dial-like controls arranged in grid arrays inside every layer of the block.",
+    "adds_to_speech": "Provides a visual conceptualization of parameters inside the model as physical dials or switches arranged in layers."
+   },
+   {
+    "start": "00:40",
+    "visual_description": "An example input text 'Paris is a city in ____' enters the top of the LLM box via a white arrow. Below the box, a horizontal bar chart appears listing predicted candidate tokens with percentages: 'France 17%', 'and 15%', 'the 9%', 'Logan 7%', 'which 4%', 'Henry 3%', 'northern 3%', 'central 2%', 'northeastern 2%', 'Paris 1%', 'Texas 1%'.",
+    "adds_to_speech": "Illustrates that the model outputs a full probability distribution over vocabulary words rather than just a single word directly."
+   },
+   {
+    "start": "00:52",
+    "visual_description": "A chat system prompt is shown entering the model: 'What follows is a conversation between a user and a helpful, very knowledgeable AI assistant. User: Give me some ideas for what to do when visiting Santiago. AI Assistant: ____'. As text streams through, the right panel dynamically updates bar graphs showing next-token probabilities for words like 'Sure' (39%), 'there' (52%), 'are' (98%), 'plenty' (70%), 'of' (99%), 'things' (81%), 'to' (87%), 'do' (98%), 'in' (71%), 'Santiago' (99%), '!' (56%), 'One' (39%), 'option' (19%), 'could' (31%), 'be' (99%), 'to' (94%), 'take' (99%), 'a' (99%), 'walking' (71%), 'tour' (99%), 'of' (99%), 'the' (95%), 'historic' (87%), 'center' (43%).",
+    "adds_to_speech": "Demonstrates token-by-token generation live with top predicted probability percentages changing at each iteration."
+   },
+   {
+    "start": "01:28",
+    "visual_description": "Massive amounts of diverse text snippets float across the black screen into the central LLM block: classic literature quotes, scientific facts, humor, trivia, and news snippets.",
+    "adds_to_speech": "Visually conveys the vast scale and variety of internet text data ingested into the model."
+   },
+   {
+    "start": "01:49",
+    "visual_description": "Zooming in on one single dial parameter out of millions on a slice of the model box. A text prompt 'It was the best of times it was the ____' passes through the grid while all the internal dials turn and adjust. Text above labels the dials as 'Parameter / Weight'. The title 'Large Language Model' appears above.",
+    "adds_to_speech": "Defines parameters or weights visually as adjustable dials that alter the output probability distribution."
+   },
+   {
+    "start": "02:18",
+    "visual_description": "The dials on the model start in completely random orientations with red text overhead saying 'Initially random'. Example book passages flow through a single panel grid, showing how output tokens change randomly before training.",
+    "adds_to_speech": "Shows that an untrained LLM begins with random parameter values and produces gibberish or incorrect word predictions."
+   },
+   {
+    "start": "02:29",
+    "visual_description": "Text 'It was the best of times it was the worst' appears. Below, an arc arrow points from the full context window to the target token 'worst'. A red arrow and box highlight the word 'worst' in the output distribution with '10%', showing it should be higher, while 'age' with '87%' gets a red downward arrow.",
+    "adds_to_speech": "Visually demonstrates backpropagation and gradient descent: adjusting parameters to raise the probability of the actual target word."
+   },
+   {
+    "start": "03:45",
+    "visual_description": "The overall training pipeline is split into 'Step 1: Pretraining' (unsupervised text prediction from vast text blocks) and 'Step 2: RLHF' (Reinforcement Learning with Human Feedback, showing a human reviewer at a laptop reviewing paired assistant responses and marking incorrect/harmful ones with a red X). Dials adjust across multiple screens as a panel of human evaluators trains the model.",
+    "adds_to_speech": "Clearly distinguishes pretraining (learning language patterns from books/web) from RLHF (aligning model behavior using human preference ratings)."
+   }
+  ],
+  "_run": {
+   "label": "video_B_file_perpart-MEDIA_RESOLUTION_HIGH_think-low",
+   "model": "gemini-3.6-flash",
+   "thinking_level": "low",
+   "media_resolution": "default(unset)",
+   "seconds": 19.9,
+   "input": 126049,
+   "output": 1455,
+   "thoughts": 0,
+   "input_by_modality": {
+    "TEXT": 121,
+    "VIDEO": 125928
+   },
+   "usd_intro": 0.099993,
+   "usd_standard": 0.199986
+  }
+ },
+ {
+  "sections": [
+   {
+    "start": "00:00",
+    "visual_description": "Title screen: 'Large Language Models for the curious beginner' centered on a black background.",
+    "adds_to_speech": "Establishes the video's core topic."
+   },
+   {
+    "start": "00:03",
+    "visual_description": "A 3D paper scroll unrolls showing a dialogue prompt. Top: 'Human: Can you explain the history of transistors and how they're relevant to computers? What is a transistor, and how exactly is it used to perform computations?' Bottom: 'AI assistant:' with the rest torn off.",
+    "adds_to_speech": "Visualizes the missing text scenario."
+   },
+   {
+    "start": "00:14",
+    "visual_description": "On the right, a 3D block representing a language model receives the prompt 'To be or not to _' via a white arrow and outputs 'be' below.",
+    "adds_to_speech": "Illustrates next-word prediction mechanism."
+   },
+   {
+    "start": "00:22",
+    "visual_description": "The torn script prompt enters the 3D model block on the right. Words output sequentially underneath one by one: 'A', 'transistor', 'is', 'a semiconductor', 'device used to', 'amplify or switch electronic signals.', 'It consists of three layers'.",
+    "adds_to_speech": "Shows iterative word generation loop."
+   },
+   {
+    "start": "00:37",
+    "visual_description": "The 3D model block expands displaying layered grid matrices of dials. Title overlay reads 'Large Language Model'.",
+    "adds_to_speech": "Introduces the internal structure concept."
+   },
+   {
+    "start": "00:44",
+    "visual_description": "Input 'Paris is a city in ___' enters the model block. An arrow points to an output bar chart listing word probabilities: France (17%), and (15%), the (9%), Logan (7%), which (4%), Henry (3%), northern (3%), central (2%), northeastern (2%), Paris (1%), Texas (1%).",
+    "adds_to_speech": "Shows exact probability distribution outputs."
+   },
+   {
+    "start": "01:05",
+    "visual_description": "Input text: 'What follows is a conversation between a user and a helpful, very knowledgeable AI assistant. User: Give me some ideas for what to do when visiting Santiago. AI Assistant: ____'. Words get generated sequentially based on highest/chosen probabilities on the right graph.",
+    "adds_to_speech": "Demonstrates full conversational completion generation."
+   },
+   {
+    "start": "01:48",
+    "visual_description": "Diagram showing input 'It was the best of times it was the ____' entering a block grid of dials. A highlighted dial shows a meter gauge labeled 'Parameter / Weight'. Adjusting the dial changes output bar probabilities on the right.",
+    "adds_to_speech": "Explains parameters and weights visually using dial meters."
+   },
+   {
+    "start": "02:33",
+    "visual_description": "Training step: Passage 'It was the best of times it was the worst' has 'It was the best of times it was the' fed as input to the model. Output probabilities are compared against the target word 'worst' (10%), highlighting an upward arrow to increase its weight probability via backpropagation.",
+    "adds_to_speech": "Illustrates backpropagation adjustment visually."
+   },
+   {
+    "start": "04:54",
+    "visual_description": "Words 'Down by the river bank ... until they jumped into the' are mapped downward via white arrows to numerical vectors (columns of numbers like +1.0, +4.3, etc.). The vectors enter an 'Attention' block with curved interconnecting lines connecting different word vectors.",
+    "adds_to_speech": "Shows vector embeddings and Attention mechanism interconnections."
+   }
+  ],
+  "_run": {
+   "label": "video_B_youtube_url_think-low",
+   "model": "gemini-3.6-flash",
+   "thinking_level": "low",
+   "media_resolution": "default(unset)",
+   "seconds": 11.4,
+   "input": 43543,
+   "output": 940,
+   "thoughts": 0,
+   "input_by_modality": {
+    "VIDEO": 43422,
+    "TEXT": 121
+   },
+   "usd_intro": 0.036182,
+   "usd_standard": 0.072364
+  }
+ }
+]

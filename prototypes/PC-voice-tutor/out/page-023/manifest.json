@@ -1,0 +1,80 @@
+{
+ "voice": "Sulafat",
+ "model": "gemini-3.8-flash-tts",
+ "style": "calm, warm, unhurried, patient tutor speaking slowly and clearly",
+ "page": 23,
+ "lines": [
+  {
+   "i": 0,
+   "text": "This slide introduces the L1 distance metric, which measures how different two images are by comparing their grid of pixel values.",
+   "file": "../cache/a462057438677ffa3ed763c411d0a735.wav",
+   "seconds": 11.09,
+   "words": 21
+  },
+  {
+   "i": 1,
+   "text": "Near the top sits the formula label L1 distance, followed by its mathematical equation.",
+   "file": "../cache/7d010b46f098f11cd19ed32b18fcb734.wav",
+   "seconds": 8.1,
+   "words": 14
+  },
+  {
+   "i": 2,
+   "text": "Below the formula, three four-by-four grids sit side by side.",
+   "file": "../cache/cff249f0ece7d5c6893c5e3b9bfa46d9.wav",
+   "seconds": 7.4,
+   "words": 10
+  },
+  {
+   "i": 3,
+   "text": "The first grid is labeled test image, followed by a minus sign, then a four-by-four training image grid, an equals sign, and a final pixel-wise absolute differences grid.",
+   "file": "../cache/a7ecbd9a9ac861001fd6b80baf9a8239.wav",
+   "seconds": 17.72,
+   "words": 28
+  },
+  {
+   "i": 4,
+   "text": "Think of it like placing two square game boards side by side, measuring the difference between matching squares, and putting those differences onto a third board.",
+   "file": "../cache/ac1f36f99680b4a0c27e9d8b3803df12.wav",
+   "seconds": 13.71,
+   "words": 26
+  },
+  {
+   "i": 5,
+   "text": "Below the third grid, an arrow labeled add points down to the final total sum of four hundred fifty-six.",
+   "file": "../cache/5ee38fa4409ba338bd578067c1fd2413.wav",
+   "seconds": 10.24,
+   "words": 19
+  },
+  {
+   "i": 6,
+   "text": "To calculate this distance, each cell in the training image is subtracted from the matching cell in the test image, and the absolute value is recorded in the third grid.",
+   "file": "../cache/8543f76179d0e15ac31536c3e29c3cc8.wav",
+   "seconds": 13.94,
+   "words": 30
+  },
+  {
+   "i": 7,
+   "text": "Finally, all sixteen numbers in the difference grid are added together to produce a single final distance score.",
+   "file": "../cache/cb09d80a0940fcd6024b9b61a4310949.wav",
+   "seconds": 10.44,
+   "words": 18
+  },
+  {
+   "i": 8,
+   "text": "This process matters because it turns a complex pixel-by-pixel comparison of two images into a single number that summarizes their total difference.",
+   "file": "../cache/fa9ef74cdba0a7785c058fcb633857fe.wav",
+   "seconds": 13.34,
+   "words": 22
+  }
+ ],
+ "stats": {
+  "calls": 9,
+  "cached": 0,
+  "chars": 1143,
+  "text_tokens": 237,
+  "audio_tokens": 2652,
+  "gen_seconds": 37.16,
+  "audio_seconds": 105.98
+ }
+}

@@ -1,0 +1,1531 @@
+{
+  "rounds_used": 1,
+  "rounds": [
+    {
+      "round": 0,
+      "description": {
+        "has_visual": true,
+        "overview": "This slide introduces the L1 distance metric for comparing two images represented as pixel value grids. It presents the mathematical formula for L1 distance along with a worked example showing how pixel-by-pixel absolute differences between a test image and a training image are summed to produce a single scalar distance score. The slide also states that this metric takes about 2 milliseconds per image pair.",
+        "parts": [
+          "Slide title: Distance Metric to compare images",
+          "Formula label: L2 distance:",
+          "L1 distance equation: d_1(I_1, I_2) = \\sum_p |I_1^p - I_2^p|",
+          "Test image matrix: A 4x4 grid of pixel values.",
+          "Minus sign: Indicates subtraction between the test image and training image.",
+          "Training image matrix: A 4x4 grid of pixel values.",
+          "Equals sign: Indicates the result of pixel-wise absolute differences.",
+          "Pixel-wise absolute value differences matrix: A 4x4 grid containing the absolute difference for each corresponding pixel.",
+          "Add arrow and final sum: An arrow labeled 'add' points to the total sum 456."
+        ],
+        "relationships": "To calculate the L1 distance between a test image and a training image, each cell of the training image matrix is subtracted from the corresponding cell of the test image matrix, taking the absolute value of each result to form the matrix of pixel-wise absolute value differences. Finally, all 16 values in the difference matrix are added together (46 + 12 + 14 + 1 + 82 + 13 + 39 + 33 + 12 + 10 + 0 + 30 + 2 + 32 + 22 + 108) to give the final L1 distance score of 465.",
+        "math": [
+          {
+            "latex": "d_1(I_1, I_2) = \\sum_p |I_1^p - I_2^p|",
+            "spoken_context": "The L1 distance d sub 1 between image I sub 1 and image I sub 2 is equal to the sum over all pixels p of the absolute value of I sub 1 at pixel p minus I sub 2 at pixel p."
+          }
+        ],
+        "tables": [
+          {
+            "caption": "test image",
+            "rows": [
+              [
+                "56",
+                "32",
+                "10",
+                "18"
+              ],
+              [
+                "90",
+                "23",
+                "128",
+                "133"
+              ],
+              [
+                "24",
+                "26",
+                "178",
+                "200"
+              ],
+              [
+                "2",
+                "0",
+                "255",
+                "220"
+              ]
+            ]
+          },
+          {
+            "caption": "training image",
+            "rows": [
+              [
+                "10",
+                "20",
+                "24",
+                "17"
+              ],
+              [
+                "8",
+                "10",
+                "89",
+                "100"
+              ],
+              [
+                "12",
+                "16",
+                "178",
+                "170"
+              ],
+              [
+                "4",
+                "32",
+                "233",
+                "112"
+              ]
+            ]
+          },
+          {
+            "caption": "pixel-wise absolute value differences",
+            "rows": [
+              [
+                "46",
+                "12",
+                "14",
+                "1"
+              ],
+              [
+                "82",
+                "13",
+                "39",
+                "33"
+              ],
+              [
+                "12",
+                "10",
+                "0",
+                "30"
+              ],
+              [
+                "2",
+                "32",
+                "22",
+                "108"
+              ]
+            ]
+          }
+        ]
+      },
+      "claims": [
+        {
+          "id": "c1",
+          "text": "This slide introduces the L1 distance metric for comparing two images represented as pixel value grids.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide is titled 'Distance Metric to compare images' and defines the 'L1 distance' formula alongside a visual example showing two pixel value grids ('test image' minus 'training image') subtracted to find pixel-wise absolute value differences.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c2",
+          "text": "It presents the mathematical formula for L1 distance along with a worked example showing how pixel-by-pixel absolute differences between a test image and a training image are summed to produce a single scalar distance score.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide presents the L1 distance formula $d_1(I_1, I_2) = \\sum_p |I_1^p - I_2^p|$ and demonstrates a 4x4 pixel example subtracting a 'training image' from a 'test image' to get 'pixel-wise absolute value differences', which are added together to yield the final score of 456.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c3",
+          "text": "The slide states that this metric takes about 2 milliseconds per image pair.",
+          "type": "number",
+          "verdict": "wrong",
+          "evidence": "The slide does not mention execution time or state anything about '2 milliseconds per image pair'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c4",
+          "text": "The slide title is \"Distance Metric to compare images\".",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The slide title at the top left reads \"Distance Metric to compare images\".",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c5",
+          "text": "The formula label is \"L2 distance:\".",
+          "type": "label",
+          "verdict": "wrong",
+          "evidence": "The slide displays 'L1 distance:' next to the formula, not 'L2 distance:'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c6",
+          "text": "The L1 distance equation is d_1(I_1, I_2) = \\sum_p |I_1^p - I_2^p|.",
+          "type": "math",
+          "verdict": "supported",
+          "evidence": "The slide explicitly shows the formula 'd_1(I_1, I_2) = \\sum_p |I_1^p - I_2^p|' next to the label 'L1 distance:'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c7",
+          "text": "The test image matrix is a 4x4 grid of pixel values.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide shows a 4x4 grid of numerical pixel values directly underneath the label \"test image\".",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c8",
+          "text": "A minus sign indicates subtraction between the test image and training image.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide displays a minus sign between the 4x4 matrix labeled \"test image\" and the 4x4 matrix labeled \"training image\" to represent pixel-wise subtraction.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c9",
+          "text": "The training image matrix is a 4x4 grid of pixel values.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide clearly displays a 4x4 matrix of numerical pixel values labeled as \"training image\".",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c10",
+          "text": "An equals sign indicates the result of pixel-wise absolute differences.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "An equals sign '=' is placed between the training image matrix and the matrix labeled 'pixel-wise absolute value differences'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c11",
+          "text": "The pixel-wise absolute value differences matrix is a 4x4 grid containing the absolute difference for each corresponding pixel.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide displays a 4x4 grid titled 'pixel-wise absolute value differences' that contains the absolute difference between corresponding pixels of the 4x4 test image and training image.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c12",
+          "text": "An arrow labeled 'add' points to the total sum 456.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide shows an arrow labeled \"add\" pointing from the \"pixel-wise absolute value differences\" grid directly to the value 456.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c13",
+          "text": "To calculate the L1 distance between a test image and a training image, each cell of the training image matrix is subtracted from the corresponding cell of the test image matrix, taking the absolute value of each result to form the matrix of pixel-wise absolute value differences.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide displays a matrix subtraction labelled 'test image' minus 'training image' equals 'pixel-wise absolute value differences', consistent with the formula d_1(I_1, I_2) = sum_p |I_1^p - I_2^p| shown above.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c14",
+          "text": "All 16 values in the difference matrix are added together (46 + 12 + 14 + 1 + 82 + 13 + 39 + 33 + 12 + 10 + 0 + 30 + 2 + 32 + 22 + 108) to give the final L1 distance score of 465.",
+          "type": "number",
+          "verdict": "wrong",
+          "evidence": "The slide shows the final sum of the pixel-wise absolute value differences labeled with an arrow pointing to 456, not 465.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c15",
+          "text": "d_1(I_1, I_2) = \\sum_p |I_1^p - I_2^p| -- The L1 distance d sub 1 between image I sub 1 and image I sub 2 is equal to the sum over all pixels p of the absolute value of I sub 1 at pixel p minus I sub 2 at pixel p.",
+          "type": "math",
+          "verdict": "supported",
+          "evidence": "The slide explicitly defines the L1 distance formula as d_1(I_1, I_2) = \\sum_p |I_1^p - I_2^p|.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c16",
+          "text": "Row 1, column 1 of table 'test image' is 56.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'test image' table shows the value 56 in the first row and first column.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c17",
+          "text": "Row 1, column 2 of table 'test image' is 32.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 1, column 2 of the 'test image' table contains the value 32.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c18",
+          "text": "Row 1, column 3 of table 'test image' is 10.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the 'test image' table, the first row contains the values 56, 32, 10, and 18, so row 1, column 3 is 10.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c19",
+          "text": "Row 1, column 4 of table 'test image' is 18.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The slide shows the 'test image' grid, where the entry in row 1, column 4 is 18.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c20",
+          "text": "Row 2, column 1 of table 'test image' is 90.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 2, column 1 of the 'test image' table contains the number 90.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c21",
+          "text": "Row 2, column 2 of table 'test image' is 23.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 2, column 2 of the 'test image' matrix contains the value 23.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c22",
+          "text": "Row 2, column 3 of table 'test image' is 128.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 2, column 3 of the 'test image' grid contains the value 128.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c23",
+          "text": "Row 2, column 4 of table 'test image' is 133.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 2, column 4 of the 'test image' grid displays the value 133.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c24",
+          "text": "Row 3, column 1 of table 'test image' is 24.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'test image' table shows 24 in row 3, column 1.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c25",
+          "text": "Row 3, column 2 of table 'test image' is 26.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the 'test image' table, the value at row 3, column 2 is 26.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c26",
+          "text": "Row 3, column 3 of table 'test image' is 178.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 3, column 3 of the 'test image' table displays the number 178.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c27",
+          "text": "Row 3, column 4 of table 'test image' is 200.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 3, column 4 of the 'test image' table contains the value 200.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c28",
+          "text": "Row 4, column 1 of table 'test image' is 2.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 4, column 1 of the 'test image' grid contains the value 2.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c29",
+          "text": "Row 4, column 2 of table 'test image' is 0.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'test image' table shows 0 at row 4, column 2.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c30",
+          "text": "Row 4, column 3 of table 'test image' is 255.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'test image' table shows 255 in row 4, column 3.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c31",
+          "text": "Row 4, column 4 of table 'test image' is 220.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled 'test image', row 4 column 4 displays the number 220.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c32",
+          "text": "Row 1, column 1 of table 'training image' is 10.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The top-left cell (row 1, column 1) of the matrix labeled 'training image' contains the value 10.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c33",
+          "text": "Row 1, column 2 of table 'training image' is 20.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The table labeled 'training image' shows the value 20 in row 1, column 2.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c34",
+          "text": "Row 1, column 3 of table 'training image' is 24.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 1, column 3 of the 'training image' table displays 24.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c35",
+          "text": "Row 1, column 4 of table 'training image' is 17.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 1, column 4 of the 'training image' matrix is indeed 17.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c36",
+          "text": "Row 2, column 1 of table 'training image' is 8.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled 'training image', row 2, column 1 contains the value 8.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c37",
+          "text": "Row 2, column 2 of table 'training image' is 10.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'training image' matrix shows 10 in row 2, column 2 (with row 2 being 8, 10, 89, 100).",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c38",
+          "text": "Row 2, column 3 of table 'training image' is 89.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 2, column 3 of the 'training image' table is indeed 89.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c39",
+          "text": "Row 2, column 4 of table 'training image' is 100.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 2, column 4 of the 'training image' table is indeed 100.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c40",
+          "text": "Row 3, column 1 of table 'training image' is 12.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'training image' table shows the value 12 at row 3, column 1.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c41",
+          "text": "Row 3, column 2 of table 'training image' is 16.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the 'training image' grid, the third row contains the values 12, 16, 178, and 170, making row 3, column 2 equal to 16.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c42",
+          "text": "Row 3, column 3 of table 'training image' is 178.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the 'training image' table, row 3 column 3 is 178.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c43",
+          "text": "Row 3, column 4 of table 'training image' is 170.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The table labeled 'training image' shows 170 in the 3rd row and 4th column.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c44",
+          "text": "Row 4, column 1 of table 'training image' is 4.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled 'training image', row 4 column 1 contains the value 4.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c45",
+          "text": "Row 4, column 2 of table 'training image' is 32.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 4, column 2 of the 'training image' table contains the value 32.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c46",
+          "text": "Row 4, column 3 of table 'training image' is 233.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled 'training image', the element in row 4, column 3 is 233.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c47",
+          "text": "Row 4, column 4 of table 'training image' is 112.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 4, column 4 of the 'training image' matrix contains the value 112.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c48",
+          "text": "Row 1, column 1 of table 'pixel-wise absolute value differences' is 46.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 1, column 1 of the 'pixel-wise absolute value differences' matrix explicitly shows the value 46.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c49",
+          "text": "Row 1, column 2 of table 'pixel-wise absolute value differences' is 12.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 1, column 2 of the 'pixel-wise absolute value differences' table contains the value 12 (calculated as |32 - 20|).",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c50",
+          "text": "Row 1, column 3 of table 'pixel-wise absolute value differences' is 14.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 1, column 3 of the 'pixel-wise absolute value differences' table contains the value 14.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c51",
+          "text": "Row 1, column 4 of table 'pixel-wise absolute value differences' is 1.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 1, column 4 of the 'pixel-wise absolute value differences' matrix is explicitly shown as 1 (calculated from |18 - 17|).",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c52",
+          "text": "Row 2, column 1 of table 'pixel-wise absolute value differences' is 82.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'pixel-wise absolute value differences' table displays 82 at row 2, column 1.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c53",
+          "text": "Row 2, column 2 of table 'pixel-wise absolute value differences' is 13.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 2, column 2 of the 'pixel-wise absolute value differences' table is 13.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c54",
+          "text": "Row 2, column 3 of table 'pixel-wise absolute value differences' is 39.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 2, column 3 of the 'pixel-wise absolute value differences' matrix explicitly shows the number 39.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c55",
+          "text": "Row 2, column 4 of table 'pixel-wise absolute value differences' is 33.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 2, column 4 of the table labeled 'pixel-wise absolute value differences' shows the number 33.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c56",
+          "text": "Row 3, column 1 of table 'pixel-wise absolute value differences' is 12.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 3, column 1 of the 'pixel-wise absolute value differences' table shows 12.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c57",
+          "text": "Row 3, column 2 of table 'pixel-wise absolute value differences' is 10.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'pixel-wise absolute value differences' table clearly displays 10 at row 3, column 2.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c58",
+          "text": "Row 3, column 3 of table 'pixel-wise absolute value differences' is 0.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "Row 3, column 3 of the 'pixel-wise absolute value differences' matrix shows the value 0, resulting from |178 - 178|.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c59",
+          "text": "Row 3, column 4 of table 'pixel-wise absolute value differences' is 30.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The table labeled 'pixel-wise absolute value differences' shows 30 at row 3, column 4.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c60",
+          "text": "Row 4, column 1 of table 'pixel-wise absolute value differences' is 2.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The slide shows that row 4, column 1 of the matrix labeled 'pixel-wise absolute value differences' contains the value 2.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c61",
+          "text": "Row 4, column 2 of table 'pixel-wise absolute value differences' is 32.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The table labeled 'pixel-wise absolute value differences' shows 32 in row 4, column 2.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c62",
+          "text": "Row 4, column 3 of table 'pixel-wise absolute value differences' is 22.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'pixel-wise absolute value differences' table shows the value 22 in row 4, column 3.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c63",
+          "text": "Row 4, column 4 of table 'pixel-wise absolute value differences' is 108.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The entry in row 4, column 4 of the 'pixel-wise absolute value differences' grid is explicitly shown as 108.",
+          "source": "slide",
+          "urls": []
+        }
+      ],
+      "n_wrong": 3
+    },
+    {
+      "round": 1,
+      "description": {
+        "has_visual": true,
+        "overview": "This slide introduces the L1 distance metric for comparing two images represented as pixel value grids. It presents the mathematical formula for L1 distance along with a worked example showing how pixel-by-pixel absolute differences between a test image and a training image are summed to produce a single scalar distance score.",
+        "parts": [
+          "Slide title: Distance Metric to compare images",
+          "Formula label: L1 distance:",
+          "L1 distance equation: d_1(I_1, I_2) = \\sum_p |I_1^p - I_2^p|",
+          "Test image matrix: A 4x4 grid of pixel values.",
+          "Minus sign: Indicates subtraction between the test image and training image.",
+          "Training image matrix: A 4x4 grid of pixel values.",
+          "Equals sign: Indicates the result of pixel-wise absolute differences.",
+          "Pixel-wise absolute value differences matrix: A 4x4 grid containing the absolute difference for each corresponding pixel.",
+          "Add arrow and final sum: An arrow labeled 'add' points to the total sum 456."
+        ],
+        "relationships": "To calculate the L1 distance between a test image and a training image, each cell of the training image matrix is subtracted from the corresponding cell of the test image matrix, taking the absolute value of each result to form the matrix of pixel-wise absolute value differences. Finally, all 16 values in the difference matrix are added together (46 + 12 + 14 + 1 + 82 + 13 + 39 + 33 + 12 + 10 + 0 + 30 + 2 + 32 + 22 + 108) to give the final L1 distance score of 456.",
+        "math": [
+          {
+            "latex": "d_1(I_1, I_2) = \\sum_p |I_1^p - I_2^p|",
+            "spoken_context": "The L1 distance d sub 1 between image I sub 1 and image I sub 2 is equal to the sum over all pixels p of the absolute value of I sub 1 at pixel p minus I sub 2 at pixel p."
+          }
+        ],
+        "tables": [
+          {
+            "caption": "test image",
+            "rows": [
+              [
+                "56",
+                "32",
+                "10",
+                "18"
+              ],
+              [
+                "90",
+                "23",
+                "128",
+                "133"
+              ],
+              [
+                "24",
+                "26",
+                "178",
+                "200"
+              ],
+              [
+                "2",
+                "0",
+                "255",
+                "220"
+              ]
+            ]
+          },
+          {
+            "caption": "training image",
+            "rows": [
+              [
+                "10",
+                "20",
+                "24",
+                "17"
+              ],
+              [
+                "8",
+                "10",
+                "89",
+                "100"
+              ],
+              [
+                "12",
+                "16",
+                "178",
+                "170"
+              ],
+              [
+                "4",
+                "32",
+                "233",
+                "112"
+              ]
+            ]
+          },
+          {
+            "caption": "pixel-wise absolute value differences",
+            "rows": [
+              [
+                "46",
+                "12",
+                "14",
+                "1"
+              ],
+              [
+                "82",
+                "13",
+                "39",
+                "33"
+              ],
+              [
+                "12",
+                "10",
+                "0",
+                "30"
+              ],
+              [
+                "2",
+                "32",
+                "22",
+                "108"
+              ]
+            ]
+          }
+        ]
+      },
+      "claims": [
+        {
+          "id": "c1",
+          "text": "This slide introduces the L1 distance metric for comparing two images represented as pixel value grids.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide title is \"Distance Metric to compare images\" and explicitly defines \"L1 distance:\" using 4x4 pixel value grids labeled \"test image\" and \"training image\".",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c2",
+          "text": "It presents the mathematical formula for L1 distance.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide displays 'L1 distance:' followed by the mathematical formula d_1(I_1, I_2) = \\sum_p |I_1^p - I_2^p|.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c3",
+          "text": "It presents a worked example showing how pixel-by-pixel absolute differences between a test image and a training image are summed to produce a single scalar distance score.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": " The slide presents a worked example where pixel-wise absolute value differences between a \"test image\" and a \"training image\" are computed and added together to yield a final sum of 456.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c4",
+          "text": "Slide title: Distance Metric to compare images",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The slide title at the top explicitly reads \"Distance Metric to compare images\".",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c5",
+          "text": "Formula label: L1 distance:",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The slide explicitly labels the formula with \"L1 distance:\".",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c6",
+          "text": "L1 distance equation: d_1(I_1, I_2) = \\sum_p |I_1^p - I_2^p|",
+          "type": "math",
+          "verdict": "supported",
+          "evidence": "The slide displays the L1 distance formula as d_1(I_1, I_2) = \\sum_p |I_1^p - I_2^p|.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c7",
+          "text": "Test image matrix is a 4x4 grid of pixel values.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide displays a matrix labeled 'test image' consisting of a 4x4 grid of numbers representing pixel values.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c8",
+          "text": "Minus sign indicates subtraction between the test image and training image.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The slide shows a minus sign between the \"test image\" grid and the \"training image\" grid, leading to the \"pixel-wise absolute value differences\" grid.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c9",
+          "text": "Training image matrix is a 4x4 grid of pixel values.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide explicitly shows the training image as a 4x4 grid (4 rows by 4 columns) containing numerical pixel values.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c10",
+          "text": "Equals sign indicates the result of pixel-wise absolute differences.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "An equals sign ('=') is shown between the training image matrix and the matrix labeled 'pixel-wise absolute value differences'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c11",
+          "text": "Pixel-wise absolute value differences matrix is a 4x4 grid containing the absolute difference for each corresponding pixel.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide shows a 4x4 matrix labeled \"pixel-wise absolute value differences\" containing the calculated absolute difference for each corresponding pixel from the test image and training image.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c12",
+          "text": "An arrow labeled 'add' points to the total sum 456.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The slide shows an arrow labeled 'add' pointing to the total sum 456 next to the pixel-wise absolute value differences matrix.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c13",
+          "text": "The total sum of pixel differences is 456.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The slide explicitly shows an arrow labeled \"add\" pointing from the pixel-wise absolute value differences grid to the value 456.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c14",
+          "text": "To calculate the L1 distance between a test image and a training image, each cell of the training image matrix is subtracted from the corresponding cell of the test image matrix, taking the absolute value of each result to form the matrix of pixel-wise absolute value differences.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide illustrates subtracting the 'training image' matrix from the 'test image' matrix and taking the absolute value of each element to produce the 'pixel-wise absolute value differences' matrix, following the formula $d_1(I_1, I_2) = \\sum_p |I_1^p - I_2^p|$.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c15",
+          "text": "All 16 values in the difference matrix are added together (46 + 12 + 14 + 1 + 82 + 13 + 39 + 33 + 12 + 10 + 0 + 30 + 2 + 32 + 22 + 108) to give the final L1 distance score of 456.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide displays a pixel-wise absolute value differences matrix with the 16 values listed in the claim, which are summed via an arrow labeled \"add\" to yield the final L1 distance of 456.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c16",
+          "text": "The L1 distance d sub 1 between image I sub 1 and image I sub 2 is equal to the sum over all pixels p of the absolute value of I sub 1 at pixel p minus I sub 2 at pixel p.",
+          "type": "math",
+          "verdict": "supported",
+          "evidence": " The slide explicitly gives the formula for L1 distance as $d_1(I_1, I_2) = \\sum_p |I_1^p - I_2^p|$, which represents the sum over all pixels $p$ of the absolute value of $I_1^p - I_2^p$.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c17",
+          "text": "In table 'test image', row 1 column 1 has value 56.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the 'test image' table, the value in row 1, column 1 is indeed 56.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c18",
+          "text": "In table 'test image', row 1 column 2 has value 32.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled 'test image', the value in row 1, column 2 is indeed 32.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c19",
+          "text": "In table 'test image', row 1 column 3 has value 10.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the 'test image' table, the first row contains 56, 32, 10, and 18, so row 1 column 3 is indeed 10.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c20",
+          "text": "In table 'test image', row 1 column 4 has value 18.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'test image' grid shows 18 in the first row, fourth column.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c21",
+          "text": "In table 'test image', row 2 column 1 has value 90.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'test image' table shows 90 in row 2, column 1.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c22",
+          "text": "In table 'test image', row 2 column 2 has value 23.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the 4x4 matrix labeled 'test image', the entry in row 2, column 2 is 23.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c23",
+          "text": "In table 'test image', row 2 column 3 has value 128.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled 'test image', the value in row 2, column 3 is 128.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c24",
+          "text": "In table 'test image', row 2 column 4 has value 133.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'test image' table shows 133 in row 2, column 4.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c25",
+          "text": "In table 'test image', row 3 column 1 has value 24.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'test image' table clearly shows 24 in the first column of the third row.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c26",
+          "text": "In table 'test image', row 3 column 2 has value 26.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the 'test image' table, the value at row 3, column 2 is indeed 26.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c27",
+          "text": "In table 'test image', row 3 column 3 has value 178.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'test image' grid shows 178 at row 3, column 3.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c28",
+          "text": "In table 'test image', row 3 column 4 has value 200.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the 'test image' table, the value in row 3, column 4 is indeed 200.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c29",
+          "text": "In table 'test image', row 4 column 1 has value 2.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled 'test image', the element at row 4, column 1 is 2.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c30",
+          "text": "In table 'test image', row 4 column 2 has value 0.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the 'test image' grid, the cell at row 4, column 2 contains the value 0.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c31",
+          "text": "In table 'test image', row 4 column 3 has value 255.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the 'test image' matrix, the entry in row 4, column 3 is 255.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c32",
+          "text": "In table 'test image', row 4 column 4 has value 220.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The grid labeled 'test image' shows the value 220 in the fourth row and fourth column.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c33",
+          "text": "In table 'training image', row 1 column 1 has value 10.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": " The 'training image' matrix displays 10 in row 1, column 1.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c34",
+          "text": "In table 'training image', row 1 column 2 has value 20.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the 'training image' table, the value at row 1, column 2 is 20.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c35",
+          "text": "In table 'training image', row 1 column 3 has value 24.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The \"training image\" matrix displays 24 in row 1, column 3.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c36",
+          "text": "In table 'training image', row 1 column 4 has value 17.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the 'training image' table, the value at row 1, column 4 is indeed 17.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c37",
+          "text": "In table 'training image', row 2 column 1 has value 8.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled 'training image', row 2, column 1 contains the value 8.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c38",
+          "text": "In table 'training image', row 2 column 2 has value 10.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled \"training image\", the entry at row 2, column 2 is 10.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c39",
+          "text": "In table 'training image', row 2 column 3 has value 89.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'training image' grid contains the value 89 at row 2, column 3.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c40",
+          "text": "In table 'training image', row 2 column 4 has value 100.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The \"training image\" matrix displays 100 at row 2, column 4.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c41",
+          "text": "In table 'training image', row 3 column 1 has value 12.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled 'training image', row 3 column 1 contains the value 12.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c42",
+          "text": "In table 'training image', row 3 column 2 has value 16.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled 'training image', row 3, column 2 contains the value 16.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c43",
+          "text": "In table 'training image', row 3 column 3 has value 178.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the 'training image' table, the value at row 3, column 3 is 178.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c44",
+          "text": "In table 'training image', row 3 column 4 has value 170.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'training image' table clearly shows the value 170 in row 3, column 4.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c45",
+          "text": "In table 'training image', row 4 column 1 has value 4.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'training image' matrix contains the value 4 in the 4th row and 1st column.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c46",
+          "text": "In table 'training image', row 4 column 2 has value 32.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled 'training image', the value in row 4, column 2 is indeed 32.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c47",
+          "text": "In table 'training image', row 4 column 3 has value 233.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the 'training image' matrix, row 4 column 3 is indeed 233.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c48",
+          "text": "In table 'training image', row 4 column 4 has value 112.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled 'training image', the element in row 4, column 4 is 112.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c49",
+          "text": "In table 'pixel-wise absolute value differences', row 1 column 1 has value 46.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The 'pixel-wise absolute value differences' matrix explicitly lists 46 at row 1, column 1.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c50",
+          "text": "In table 'pixel-wise absolute value differences', row 1 column 2 has value 12.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The table labeled \"pixel-wise absolute value differences\" shows 12 at row 1, column 2.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c51",
+          "text": "In table 'pixel-wise absolute value differences', row 1 column 3 has value 14.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled 'pixel-wise absolute value differences', the entry in row 1, column 3 is 14.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c52",
+          "text": "In table 'pixel-wise absolute value differences', row 1 column 4 has value 1.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled 'pixel-wise absolute value differences', the value in row 1, column 4 is indeed 1.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c53",
+          "text": "In table 'pixel-wise absolute value differences', row 2 column 1 has value 82.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The matrix labeled 'pixel-wise absolute value differences' displays the value 82 at row 2, column 1.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c54",
+          "text": "In table 'pixel-wise absolute value differences', row 2 column 2 has value 13.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The table labeled 'pixel-wise absolute value differences' shows 13 in the second row, second column.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c55",
+          "text": "In table 'pixel-wise absolute value differences', row 2 column 3 has value 39.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The grid labeled \"pixel-wise absolute value differences\" shows the value 39 in the second row and third column.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c56",
+          "text": "In table 'pixel-wise absolute value differences', row 2 column 4 has value 33.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The table labeled 'pixel-wise absolute value differences' shows the value 33 in row 2, column 4.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c57",
+          "text": "In table 'pixel-wise absolute value differences', row 3 column 1 has value 12.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the matrix labeled \"pixel-wise absolute value differences\", row 3 column 1 contains the value 12.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c58",
+          "text": "In table 'pixel-wise absolute value differences', row 3 column 2 has value 10.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The table labeled 'pixel-wise absolute value differences' shows a value of 10 at row 3, column 2.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c59",
+          "text": "In table 'pixel-wise absolute value differences', row 3 column 3 has value 0.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled 'pixel-wise absolute value differences', the entry in row 3, column 3 is 0.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c60",
+          "text": "In table 'pixel-wise absolute value differences', row 3 column 4 has value 30.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The table labeled 'pixel-wise absolute value differences' shows 30 at row 3, column 4.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c61",
+          "text": "In table 'pixel-wise absolute value differences', row 4 column 1 has value 2.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the table labeled 'pixel-wise absolute value differences', row 4 column 1 contains the value 2.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c62",
+          "text": "In table 'pixel-wise absolute value differences', row 4 column 2 has value 32.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The matrix labeled 'pixel-wise absolute value differences' shows the value 32 in row 4, column 2.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c63",
+          "text": "In table 'pixel-wise absolute value differences', row 4 column 3 has value 22.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "In the matrix labeled 'pixel-wise absolute value differences', the entry in row 4, column 3 is 22.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c64",
+          "text": "In table 'pixel-wise absolute value differences', row 4 column 4 has value 108.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The table labeled 'pixel-wise absolute value differences' shows 108 in row 4, column 4.",
+          "source": "slide",
+          "urls": []
+        }
+      ],
+      "n_wrong": 0
+    }
+  ],
+  "final_description": {
+    "has_visual": true,
+    "overview": "This slide introduces the L1 distance metric for comparing two images represented as pixel value grids. It presents the mathematical formula for L1 distance along with a worked example showing how pixel-by-pixel absolute differences between a test image and a training image are summed to produce a single scalar distance score.",
+    "parts": [
+      "Slide title: Distance Metric to compare images",
+      "Formula label: L1 distance:",
+      "L1 distance equation: d_1(I_1, I_2) = \\sum_p |I_1^p - I_2^p|",
+      "Test image matrix: A 4x4 grid of pixel values.",
+      "Minus sign: Indicates subtraction between the test image and training image.",
+      "Training image matrix: A 4x4 grid of pixel values.",
+      "Equals sign: Indicates the result of pixel-wise absolute differences.",
+      "Pixel-wise absolute value differences matrix: A 4x4 grid containing the absolute difference for each corresponding pixel.",
+      "Add arrow and final sum: An arrow labeled 'add' points to the total sum 456."
+    ],
+    "relationships": "To calculate the L1 distance between a test image and a training image, each cell of the training image matrix is subtracted from the corresponding cell of the test image matrix, taking the absolute value of each result to form the matrix of pixel-wise absolute value differences. Finally, all 16 values in the difference matrix are added together (46 + 12 + 14 + 1 + 82 + 13 + 39 + 33 + 12 + 10 + 0 + 30 + 2 + 32 + 22 + 108) to give the final L1 distance score of 456.",
+    "math": [
+      {
+        "latex": "d_1(I_1, I_2) = \\sum_p |I_1^p - I_2^p|",
+        "spoken_context": "The L1 distance d sub 1 between image I sub 1 and image I sub 2 is equal to the sum over all pixels p of the absolute value of I sub 1 at pixel p minus I sub 2 at pixel p."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "test image",
+        "rows": [
+          [
+            "56",
+            "32",
+            "10",
+            "18"
+          ],
+          [
+            "90",
+            "23",
+            "128",
+            "133"
+          ],
+          [
+            "24",
+            "26",
+            "178",
+            "200"
+          ],
+          [
+            "2",
+            "0",
+            "255",
+            "220"
+          ]
+        ]
+      },
+      {
+        "caption": "training image",
+        "rows": [
+          [
+            "10",
+            "20",
+            "24",
+            "17"
+          ],
+          [
+            "8",
+            "10",
+            "89",
+            "100"
+          ],
+          [
+            "12",
+            "16",
+            "178",
+            "170"
+          ],
+          [
+            "4",
+            "32",
+            "233",
+            "112"
+          ]
+        ]
+      },
+      {
+        "caption": "pixel-wise absolute value differences",
+        "rows": [
+          [
+            "46",
+            "12",
+            "14",
+            "1"
+          ],
+          [
+            "82",
+            "13",
+            "39",
+            "33"
+          ],
+          [
+            "12",
+            "10",
+            "0",
+            "30"
+          ],
+          [
+            "2",
+            "32",
+            "22",
+            "108"
+          ]
+        ]
+      }
+    ]
+  },
+  "needs_human_check": [],
+  "tokens_in": 176052,
+  "tokens_out": 44841,
+  "calls": 130,
+  "search_calls": 0,
+  "seconds": 128.2,
+  "page": "023",
+  "variant": "injected",
+  "model": "gemini-3.6-flash",
+  "injection_results": [
+    {
+      "kind": "wrong_number",
+      "caught_round0": true,
+      "claim_ids": [
+        "c14"
+      ],
+      "gone_from_final": true,
+      "still_flagged_final": false
+    },
+    {
+      "kind": "wrong_label",
+      "caught_round0": true,
+      "claim_ids": [
+        "c5"
+      ],
+      "gone_from_final": true,
+      "still_flagged_final": false
+    },
+    {
+      "kind": "invented_claim",
+      "caught_round0": true,
+      "claim_ids": [
+        "c3"
+      ],
+      "gone_from_final": true,
+      "still_flagged_final": false
+    }
+  ]
+}

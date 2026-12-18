@@ -1,0 +1,103 @@
+{
+  "022": [
+    {
+      "kind": "wrong_number",
+      "field": "parts",
+      "original_text": "Five small images",
+      "injected_text": "Seven small images",
+      "needles": [
+        "seven"
+      ],
+      "field_after": "Training dataset: Seven small images labeled 'deer', 'bird', 'plane', 'cat', and 'car', captioned below as 'Training data with labels'."
+    },
+    {
+      "kind": "wrong_label",
+      "field": "parts",
+      "original_text": "'plane'",
+      "injected_text": "'ship'",
+      "needles": [
+        "ship"
+      ],
+      "field_after": "Training dataset: Seven small images labeled 'deer', 'bird', 'ship', 'cat', and 'car', captioned below as 'Training data with labels'."
+    },
+    {
+      "kind": "invented_claim",
+      "field": "relationships",
+      "original_text": null,
+      "injected_text": " The classifier then returns the label of the closest training image, which is 'dog', with a confidence of 92 percent.",
+      "needles": [
+        "92",
+        "confidence",
+        "dog"
+      ],
+      "field_after": "The Nearest Neighbor classifier compares an unlabelled query image against each image in a set of labeled training images. The comparison is formalized by a distance metric function, which takes the query image and a training image as input and produces a real-valued distance score in R to identify the closest neighbor. The classifier then returns the label of the closest training image, which is 'dog', with a confidence of 92 percent."
+    }
+  ],
+  "023": [
+    {
+      "kind": "wrong_number",
+      "field": "relationships",
+      "original_text": "final L1 distance score of 456",
+      "injected_text": "final L1 distance score of 465",
+      "needles": [
+        "465"
+      ],
+      "field_after": "To calculate the L1 distance between a test image and a training image, each cell of the training image matrix is subtracted from the corresponding cell of the test image matrix, taking the absolute value of each result to form the matrix of pixel-wise absolute value differences. Finally, all 16 values in the difference matrix are added together (46 + 12 + 14 + 1 + 82 + 13 + 39 + 33 + 12 + 10 + 0 + 30 + 2 + 32 + 22 + 108) to give the final L1 distance score of 465."
+    },
+    {
+      "kind": "wrong_label",
+      "field": "parts",
+      "original_text": "Formula label: L1 distance:",
+      "injected_text": "Formula label: L2 distance:",
+      "needles": [
+        "l2"
+      ],
+      "field_after": "Formula label: L2 distance:"
+    },
+    {
+      "kind": "invented_claim",
+      "field": "overview",
+      "original_text": null,
+      "injected_text": " The slide also states that this metric takes about 2 milliseconds per image pair.",
+      "needles": [
+        "millisecond",
+        "2 ms"
+      ],
+      "field_after": "This slide introduces the L1 distance metric for comparing two images represented as pixel value grids. It presents the mathematical formula for L1 distance along with a worked example showing how pixel-by-pixel absolute differences between a test image and a training image are summed to produce a single scalar distance score. The slide also states that this metric takes about 2 milliseconds per image pair."
+    }
+  ],
+  "052": [
+    {
+      "kind": "wrong_number",
+      "field": "parts",
+      "original_text": "dimensions 10x3072",
+      "injected_text": "dimensions 12x3072",
+      "needles": [
+        "12x3072"
+      ],
+      "field_after": "Parameters / Weights W: A weight matrix W with dimensions 12x3072."
+    },
+    {
+      "kind": "wrong_label",
+      "field": "parts",
+      "original_text": "Parameters / Weights W",
+      "injected_text": "Parameters / Weights V",
+      "needles": [
+        "weights v"
+      ],
+      "field_after": "Parameters / Weights V: A weight matrix W with dimensions 12x3072."
+    },
+    {
+      "kind": "invented_claim",
+      "field": "relationships",
+      "original_text": null,
+      "injected_text": " The slide states that the bias b is learned with a softmax loss and a learning rate of 0.01.",
+      "needles": [
+        "softmax",
+        "learning rate",
+        "0.01"
+      ],
+      "field_after": "The input image vector x of size 3072x1 is multiplied by the weight matrix W of size 10x3072. The resulting 10x1 vector is added to the 10x1 bias vector b, producing a 10x1 output vector containing 10 class scores. The slide states that the bias b is learned with a softmax loss and a learning rate of 0.01."
+    }
+  ]
+}

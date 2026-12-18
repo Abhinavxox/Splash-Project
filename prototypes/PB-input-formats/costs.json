@@ -1,0 +1,123 @@
+{
+ "duration_s": 477.47,
+ "pages": {
+  "figure_page_avg": {
+   "input": 3149.0,
+   "output": 747.3333333333334,
+   "usd_intro": 0.0051642500000000004,
+   "usd_std": 0.010328500000000001
+  },
+  "paper_3_pages_total": {
+   "input": 9447.0,
+   "output": 2242.0,
+   "usd_intro": 0.01549275,
+   "usd_std": 0.0309855
+  }
+ },
+ "video": {
+  "A frames+captions (6 frames, think low)": {
+   "input": 7916,
+   "output": 1161,
+   "seconds": 16.6,
+   "in_per_min": 994.7431252225269,
+   "out_per_min": 145.8939828680336,
+   "usd_video_intro": 0.01029075,
+   "usd_per_min_intro": 0.001293159779672021,
+   "usd_hour_intro": 0.07758958678032127,
+   "usd_hour_std": 0.15517917356064254,
+   "in_hour": 59684.58751335162,
+   "out_hour": 8753.638972082015
+  },
+  "B file, config media_res low, think low": {
+   "input": 31603,
+   "output": 986,
+   "seconds": 9.9,
+   "in_per_min": 3971.3070978281353,
+   "out_per_min": 123.90307244434204,
+   "usd_video_intro": 0.02739975,
+   "usd_per_min_intro": 0.0034431168450373842,
+   "usd_hour_intro": 0.20658701070224306,
+   "usd_hour_std": 0.4131740214044861,
+   "in_hour": 238278.42586968813,
+   "out_hour": 7434.184346660522
+  },
+  "B file, config media_res default, think low": {
+   "input": 31603,
+   "output": 1327,
+   "seconds": 12.8,
+   "in_per_min": 3971.3070978281353,
+   "out_per_min": 166.753932184221,
+   "usd_video_intro": 0.028678500000000003,
+   "usd_per_min_intro": 0.0036038075690619305,
+   "usd_hour_intro": 0.21622845414371583,
+   "usd_hour_std": 0.43245690828743166,
+   "in_hour": 238278.42586968813,
+   "out_hour": 10005.23593105326
+  },
+  "B file, media_res low, think default": {
+   "input": 31603,
+   "output": 3406,
+   "seconds": 15.4,
+   "in_per_min": 3971.3070978281353,
+   "out_per_min": 428.0059480176765,
+   "usd_video_intro": 0.03647475,
+   "usd_per_min_intro": 0.004583502628437389,
+   "usd_hour_intro": 0.2750101577062433,
+   "usd_hour_std": 0.5500203154124866,
+   "in_hour": 238278.42586968813,
+   "out_hour": 25680.356881060587
+  },
+  "B file, media_res default, think default": {
+   "input": 31603,
+   "output": 4318,
+   "seconds": 20.7,
+   "in_per_min": 3971.3070978281353,
+   "out_per_min": 542.610006911429,
+   "usd_video_intro": 0.03989475,
+   "usd_per_min_intro": 0.0050132678492889595,
+   "usd_hour_intro": 0.3007960709573376,
+   "usd_hour_std": 0.6015921419146752,
+   "in_hour": 238278.42586968813,
+   "out_hour": 32556.600414685738
+  },
+  "B file, per-part media_res LOW, think low": {
+   "input": 31603,
+   "output": 1023,
+   "seconds": 10.0,
+   "in_per_min": 3971.3070978281353,
+   "out_per_min": 128.5525792196368,
+   "usd_video_intro": 0.0275385,
+   "usd_per_min_intro": 0.0034605524954447395,
+   "usd_hour_intro": 0.2076331497266844,
+   "usd_hour_std": 0.4152662994533688,
+   "in_hour": 238278.42586968813,
+   "out_hour": 7713.15475317821
+  },
+  "B file, per-part media_res HIGH, think low": {
+   "input": 126049,
+   "output": 1455,
+   "seconds": 19.9,
+   "in_per_min": 15839.61295997654,
+   "out_per_min": 182.83871237983536,
+   "usd_video_intro": 0.099993,
+   "usd_per_min_intro": 0.012565354891406788,
+   "usd_hour_intro": 0.7539212934844073,
+   "usd_hour_std": 1.5078425869688146,
+   "in_hour": 950376.7775985925,
+   "out_hour": 10970.322742790122
+  },
+  "B YouTube URL, think low": {
+   "input": 43543,
+   "output": 940,
+   "seconds": 11.4,
+   "in_per_min": 5471.715500450289,
+   "out_per_min": 118.12260456154313,
+   "usd_video_intro": 0.03618225,
+   "usd_per_min_intro": 0.004546746392443504,
+   "usd_hour_intro": 0.27280478354661025,
+   "usd_hour_std": 0.5456095670932205,
+   "in_hour": 328302.93002701737,
+   "out_hour": 7087.356273692587
+  }
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "duration_s": 477.47,
+ "scene_cuts_found": 37,
+ "scene_clusters": 17,
+ "detect_seconds": 1.5,
+ "frames": [
+  {
+   "overview": "A frame during a video transition showing a piece of paper curling up into a spiral shape against a plain black background.",
+   "parts": [
+    "A curved, distorted sheet of light yellow paper with printed black text",
+    "A solid black background"
+   ],
+   "relationships": "The sheet of paper is centered in the frame, swirling into a dynamic 3D peel/curl transition animation.",
+   "adds_to_captions": "The slide is currently illegible due to a 3D page-curl video transition effect.",
+   "t": 1.3,
+   "frame": "frame-1-0001s.jpg",
+   "captions": "describes a scene between a person and their AI assistant. The script has what the person asks the AI, but the AI's response has been torn off. Suppose you also have this powerful magical machine that can take",
+   "tokens": 1295,
+   "out_tokens": 102
+  },
+  {
+   "overview": "A frame featuring text at the top and a 3D rectangular stack of grey cards below, set against a solid black background.",
+   "parts": [
+    "Top text line: 'It was the best of times it was the worst'",
+    "Bottom graphic: A 3D array or stack of grey rectangular plates extending back in perspective, with the front plate displaying a grid of small white horseshoe-like or circle symbols containing tiny internal details."
+   ],
+   "relationships": "The text phrase appears centrally aligned above the 3D stack of plates.",
+   "adds_to_captions": "The frame visually displays the text string 'It was the best of times it was the worst' above a 3D block composed of layered grey plates filled with small circular icon patterns, representing input data or model weights.",
+   "t": 148.9,
+   "frame": "frame-2-0148s.jpg",
+   "captions": "Instead, they begin at random, meaning the model just outputs gibberish, but they're repeatedly refined based on many example pieces of text. One of these training examples could be just a handful of words, or it could be thousands, but in either case, the way this works is to pass in all but the last word from that example into the model and compare the prediction that it makes with the true last word from the example.",
+   "tokens": 1340,
+   "out_tokens": 160
+  },
+  {
+   "overview": "An illustration showing six user icons on the left interacting with code screens, facing a large 3D block composed of stacked layers of parameter dials on the right.",
+   "parts": [
+    "Six grey human bust icons arranged in a 3 by 2 grid on the left, each with a laptop screen displaying code text.",
+    "A large 3D rectangular block on the right consisting of multiple parallel grey slabs stacked horizontally.",
+    "The front face of the 3D block contains a dense grid of circular gauge dials with pointers, representing neural network parameters."
+   ],
+   "relationships": "The user icons on the left represent human workers reviewing outputs, while the stacked block of parameter dials on the right represents the AI model undergoing adjustment.",
+   "adds_to_captions": "Visualizes the concept of reinforcement learning with human feedback by contrasting human evaluators working on code screens with the complex parameter block of the neural network model.",
+   "t": 244.3,
+   "frame": "frame-3-0244s.jpg",
+   "captions": "internet is very different from the goal of being a good AI assistant. To address this, chatbots undergo another type of training, just as important, called reinforcement learning with human feedback. Workers flag unhelpful or problematic predictions, and their corrections further change the model's parameters, making them more likely to give predictions that users prefer. Looking back at the pre-training, though, this staggering amount of",
+   "tokens": 1331,
+   "out_tokens": 186
+  },
+  {
+   "overview": "A 3D visualization illustrating the Attention mechanism operating over a sequence of word token embeddings.",
+   "parts": [
+    "Word tokens displayed horizontally across the top: 'Down', 'by', 'the', 'river', 'bank', '...', 'until', 'they', 'jumped', 'into', 'the', and a final highlighted query box marked with '???'.",
+    "Large word title in the upper middle reading 'Attention'.",
+    "A large semi-transparent 3D rectangular box containing a row of 11 column vectors (matrices of numerical values), each positioned directly below one of the corresponding word tokens."
+   ],
+   "relationships": "Vertical lines connect each token box along the top row to its corresponding column vector inside the large 'Attention' box below, showing how token representations map into embedding vectors for context-aware processing.",
+   "adds_to_captions": "It visually maps the sequence of tokens ('Down by the river bank ... until they jumped into the ???') directly above an array of 11 multi-element column vectors inside a semi-transparent block labeled 'Attention', illustrating how each token's vector representation undergoes contextual transformation simultaneously.",
+   "t": 327.266667,
+   "frame": "frame-4-0327s.jpg",
+   "captions": "This operation gives all of these lists of numbers a chance to talk to one another and refine the meanings they encode based on the context around, all done in parallel. For example, the numbers encoding the word bank might be changed based on the context surrounding it to somehow encode the more specific notion of a riverbank. Transformers typically also include a second type of operation known",
+   "tokens": 1324,
+   "out_tokens": 258
+  },
+  {
+   "overview": "A 3D grid consisting of tiny gauge or clock-like icons arranged in a cubical lattice against a black background. Above the lattice, one specific gauge icon is highlighted and magnified in a callout square.",
+   "parts": [
+    "3D lattice structure made up of repeating small circular gauge icons with needles",
+    "Magnified inset box above the lattice showing a highlighted gauge icon with a needle pointing down and to the right"
+   ],
+   "relationships": "Two lines extend upward from one specific node in the 3D lattice structure to form a magnified inset box displaying an enlarged gauge icon.",
+   "adds_to_captions": "Visualizes a large network or parameter space as a 3D block of identical gauge dials, pointing out a single dial to represent inspecting individual parameters within a complex system.",
+   "t": 397.233333,
+   "frame": "frame-5-0397s.jpg",
+   "captions": "Although researchers design the framework for how each of these steps work, it's important to understand that the specific behavior is an emergent phenomenon based on how those hundreds of billions of parameters are tuned during training. This makes it incredibly challenging to determine why the model makes the exact predictions that it does. What you can see is that when you use large language model predictions to autocomplete",
+   "tokens": 1325,
+   "out_tokens": 158
+  },
+  {
+   "overview": "A black slide divided horizontally into two sections by a dotted line. The top section is titled 'Where to dig deeper', flanked by pi symbols with eyes, but currently contains no additional content. The lower section is titled 'Special thanks to these Patreon supporters' above a solid white horizontal line, under which the beginning of a list of names appears at the very bottom.",
+   "parts": [
+    "Title: 'Where to dig deeper' at top center, flanked by small cartoon pi symbols.",
+    "Section divider: A horizontal dotted line across the middle of the frame.",
+    "Subtitle: 'Special thanks to these Patreon supporters' centered below the dotted line.",
+    "Lower divider: A solid horizontal line under the Patreon title.",
+    "Patreon list (bottom row, partial): '.chance', 'Aaron Binns', 'Adam Cedrone', 'Adam D\u0159\u00ednek', 'Aeroeng15', 'Alan Stein', 'Alex Hackman', 'Alexander230'."
+   ],
+   "relationships": "The slide serves as a closing frame, setting aside space for further reading/resources under 'Where to dig deeper' and displaying credits to supporters in the bottom section.",
+   "adds_to_captions": "The frame visually structures the conclusion into a 'Where to dig deeper' heading and a Patreon acknowledgments section listing supporter names alphabetically at the bottom.",
+   "t": 457.5,
+   "frame": "frame-6-0457s.jpg",
+   "captions": "months ago about this topic for the company TNG in Munich. Sometimes I actually prefer the content I make as a casual talk rather than a produced video, but I leave it up to you which one of these feels like the better follow-on.",
+   "tokens": 1301,
+   "out_tokens": 297
+  }
+ ]
+}

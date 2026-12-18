@@ -1,0 +1,282 @@
+[
+ {
+  "sections": [
+   {
+    "start": "00:00",
+    "visual_description": "Title slide with white text on a black background reading: 'Large Language Models for the curious beginner'.",
+    "adds_to_speech": "Establishes the main topic and intended audience of the lecture series."
+   },
+   {
+    "start": "00:03",
+    "visual_description": "An animated scroll unfolds revealing prompt text labeled 'Human:' asking: 'Can you explain the history of transistors and how they're relevant to computers? What is a transistor, and how exactly is it used to perform computations?'. Below it is a label 'AI assistant:'.",
+    "adds_to_speech": "Shows the standard prompt format of a conversation between a Human and an AI assistant."
+   },
+   {
+    "start": "00:14",
+    "visual_description": "On the right side of the screen, a 3D rectangular box composed of multiple stacked grey layers appears. Above it, text reads 'To be or not to _' pointing down into the box with an arrow. Below the box, an arrow points down to the word 'be'.",
+    "adds_to_speech": "Introduces the core mechanism of language prediction: taking a prompt and outputting the most likely next word."
+   },
+   {
+    "start": "00:22",
+    "visual_description": "The scroll text on the left passes into the front of the 3D multi-layered block. Words output one by one from the bottom of the block to fill in the AI assistant's response on the left scroll.",
+    "adds_to_speech": "Illustrates how an LLM processes prompt text recursively to generate sequential word outputs."
+   },
+   {
+    "start": "00:37",
+    "visual_description": "The grey box is titled 'Large Language Model'. Inside each transparent layer, hundreds of small dial-like circles are arranged in grid patterns.",
+    "adds_to_speech": "Visually introduces the interior structure of an LLM as vast grids of tunable parameter dials across multiple layers."
+   },
+   {
+    "start": "00:48",
+    "visual_description": "With the prompt 'Paris is a city in ___', an arrow points right from the model to a probability bar chart listing words: France (17%), and (15%), the (9%), Logan (7%), which (4%), Henry (3%), etc.",
+    "adds_to_speech": "Shows that LLM outputs are probability distributions over possible next tokens rather than a single fixed answer."
+   },
+   {
+    "start": "01:28",
+    "visual_description": "Vast amounts of diverse text snippets float across the black screen surrounding the model box, including famous quotes, scientific facts, code, and casual conversations.",
+    "adds_to_speech": "Visualizes the massive, uncurated internet dataset used during the pretraining stage."
+   },
+   {
+    "start": "01:50",
+    "visual_description": "A zoomed-in callout highlights one specific dial (parameter) on a layer of the model. Below, as text passes through, various dial configurations alter the output probability bar chart on the right.",
+    "adds_to_speech": "Demonstrates how adjusting individual numerical weights directly changes the output probability distribution."
+   },
+   {
+    "start": "03:45",
+    "visual_description": "Divided into two steps: Step 1 Pretraining shows text passing through dials into a simple bot icon speaking gibberish/repetitive text. Step 2 RLHF (Reinforcement Learning with Human Feedback) shows a human user rating outputs with red 'X' and green checkmark icons to refine responses.",
+    "adds_to_speech": "Distinguishes the raw web-completion phase (Pretraining) from the human preference alignment phase (RLHF)."
+   },
+   {
+    "start": "04:37",
+    "visual_description": "Displays the paper 'Attention Is All You Need' by Google Research. Beside it, two architectures are compared: sequential word processing ('Previous Models') vs. fully interconnected token attention links ('Transformers').",
+    "adds_to_speech": "Highlights the 2017 Transformer architecture breakthrough that enabled parallel processing of tokens."
+   }
+  ],
+  "_run": {
+   "label": "video_B_file_res-low_think-low",
+   "model": "gemini-3.6-flash",
+   "thinking_level": "low",
+   "media_resolution": "MEDIA_RESOLUTION_LOW",
+   "seconds": 9.9,
+   "input": 31603,
+   "output": 986,
+   "thoughts": 0,
+   "input_by_modality": {
+    "TEXT": 121,
+    "VIDEO": 31482
+   },
+   "usd_intro": 0.0274,
+   "usd_standard": 0.0548
+  }
+ },
+ {
+  "sections": [
+   {
+    "start": "00:00",
+    "visual_description": "Title screen reading 'Large Language Models for the curious beginner'. A paper scroll unrolls containing a text prompt starting with 'Human: Can you explain the history of transistors...'. Beside it, a stack of grey 3D blocks representing a model processes the input text 'To be or not to ___' and predicts the output word 'be'. Next, text predicts token-by-token for a full response.",
+    "adds_to_speech": "Shows how the LLM functions as a text-completion engine, converting prompts into sequential token outputs."
+   },
+   {
+    "start": "00:37",
+    "visual_description": "A 3D rectangular box labelled 'Large Language Model' contains internal grid layers filled with circular dial indicators. An arrow inputs 'Paris is a city in ___' into the model, generating an arrow pointing to the output 'France'. Next to the output, a probability distribution list appears showing words with percentage bars: 'France 17%', 'and 15%', 'the 9%', 'Logan 7%', and so on.",
+    "adds_to_speech": "Illustrates that LLM output generation is probabilistic rather than deterministic, assigning percentage chances to next candidate tokens."
+   },
+   {
+    "start": "00:52",
+    "visual_description": "A conversation prompt appears on the left: 'What follows is a conversation between a user and a helpful, very knowledgeable AI assistant. User: Give me some ideas for what to do when visiting Santiago. AI Assistant:'. As the prompt passes through the Large Language Model block, the response 'Sure, there are plenty of things to do in Santiago! One option could be to take a walking tour of the city's historic center' is generated token by token, showing top candidate probability distributions alongside each step.",
+    "adds_to_speech": "Demonstrates step-by-step autoregressive generation of a complete AI assistant response using next-token predictions."
+   },
+   {
+    "start": "01:28",
+    "visual_description": "Extensive text snippets zoom around the 3D 'Large Language Model' box, including quote fragments like 'Call me Ishmael', 'The mitochondria is the powerhouse of the cell', and historical sentences. The model's grid of internal dials is shown up close, highlighted by a gauge dial labeled 'Parameter / Weight' fluctuating while next-word probability lists shift dynamic percentages.",
+    "adds_to_speech": "Visualizes the massive scale of pretraining text data and how internal parameters/weights shape output probabilities."
+   },
+   {
+    "start": "02:23",
+    "visual_description": "A single grid of parameter dials receives text passages on the left arrow, such as excerpts from A Tale of Two Cities, and outputs target next words on the right arrow. An animation demonstrates training: predicting next tokens, highlighting errors in probability, and adjusting internal dial values (weights) step-by-step across thousands of examples simultaneously.",
+    "adds_to_speech": "Explains the pretraining process where parameter dials are tuned by predicting the next word across huge text corpora."
+   },
+   {
+    "start": "03:20",
+    "visual_description": "Text displays '1 Billion computations per Second' above mathematical addition equations updating rapidly in a box. Below, a timeline expands exponentially from 1 Second to 1 Minute, 1 Hour, 1 Day, 1 Month, 1 Year, 100 Years, 10,000 Years, 1,000,000 Years, up to 100,000,000 Years.",
+    "adds_to_speech": "Provides a visual scale comparison showing how long massive training computations would take on a single machine versus parallel processing."
+   },
+   {
+    "start": "03:45",
+    "visual_description": "Two training phases are presented: 'Step 1: Pretraining', showing text entering tunable parameters to complete text (with a robot icon outputting incoherent/raw text), followed by 'Step 2: RLHF' (Reinforcement Learning with Human Feedback), showing a human reviewer rating computer assistant responses with checks and red X icons, updating model parameters across multiple reviewer workstations.",
+    "adds_to_speech": "Distinguishes base pretraining from RLHF alignment using human preference ratings."
+   },
+   {
+    "start": "04:22",
+    "visual_description": "A diagram shows 'GPU' hardware executing parallel connections between inputs and outputs. A comparison of models appears: 'Before 2017' sequential recurrence vs 'Transformers' (from the paper 'Attention Is All You Need' by Google researchers) displaying fully connected attention web diagrams across all words simultaneously.",
+    "adds_to_speech": "Highlights the architectural breakthrough of Transformers allowing parallel GPU processing over sequential models."
+   },
+   {
+    "start": "04:50",
+    "visual_description": "The sentence 'Down by the river bank... until they jumped into the' is converted into vertical numerical vector columns. A 3D layer labelled 'Attention' processes these vectors, drawing curved connecting arcs between contextual words like 'river' and 'bank', showing how word meanings shift dynamically based on surrounding context.",
+    "adds_to_speech": "Explains how the Attention mechanism updates vector embeddings based on word relationships across a sentence."
+   },
+   {
+    "start": "05:37",
+    "visual_description": "A 3D model architecture diagram displays alternating stacked blocks of 'Attention' layers (vector matrices with connecting arcs) and 'Feedforward' layers (interconnected neural network nodes). Vector streams travel through many repetitions of these stacked layers to project final top-token probabilities for the blank space.",
+    "adds_to_speech": "Gives a full structural visualization of an LLM pipeline combining repeated Attention and Feedforward blocks."
+   }
+  ],
+  "_run": {
+   "label": "video_B_file_res-default_think-low",
+   "model": "gemini-3.6-flash",
+   "thinking_level": "low",
+   "media_resolution": "default(unset)",
+   "seconds": 12.8,
+   "input": 31603,
+   "output": 1327,
+   "thoughts": 0,
+   "input_by_modality": {
+    "VIDEO": 31482,
+    "TEXT": 121
+   },
+   "usd_intro": 0.028679,
+   "usd_standard": 0.057357
+  }
+ },
+ {
+  "sections": [
+   {
+    "start": "00:00",
+    "visual_description": "Title slide on a black screen reading: Large Language Models for the curious beginner.",
+    "adds_to_speech": "Displays the main title of the video lecture."
+   },
+   {
+    "start": "00:03",
+    "visual_description": "A parchment scroll unrolls displaying text: Human: Can you explain the history of transistors and how they're relevant to computers? What is a transistor, and how exactly is it used to perform computations? AI assistant:. Beside it, a stack of 3D rectangular layers represents a model. Input text 'To be or not to ___' enters from above, and the word 'be' exits from the bottom arrow.",
+    "adds_to_speech": "Demonstrates the fundamental operation of a language model: predicting the single next word in a sequence given an input prompt."
+   },
+   {
+    "start": "00:40",
+    "visual_description": "The input text 'Paris is a city in ____' points into a block labeled 'Large Language Model'. An arrow to the right shows a list of candidate next words with percentage bars: France (17%), and (15%), the (9%), Logan (7%), which (4%), and others.",
+    "adds_to_speech": "Shows that the model produces a probability distribution over possible next words rather than just a single deterministic word."
+   },
+   {
+    "start": "01:05",
+    "visual_description": "A multi-line prompt framing an AI assistant conversation is fed into the model. Step by step, candidate word probability distributions appear on the right as words are sequentially selected to build out the response: 'Sure, there are plenty of things to do in Santiago! One option could be to take a walking tour of the city's historic center'.",
+    "adds_to_speech": "Illustrates how an AI assistant response is generated autoregressively, one word at a time based on updated context and top probability predictions."
+   },
+   {
+    "start": "01:48",
+    "visual_description": "The internal structure of the Large Language Model is revealed as a 3D grid of layers containing thousands of individual circular dials, labeled 'Parameter / Weight'. A gauge above zooms in on a single dial.",
+    "adds_to_speech": "Visually defines parameters or weights as adjustable internal dials across multiple layers that determine output probabilities."
+   },
+   {
+    "start": "02:34",
+    "visual_description": "A text snippet 'It was the best of times it was the worst' is shown with 'worst' boxed in yellow. As the model predicts 'age' (87%) instead of 'worst' (10%), internal parameter dials light up and rotate, lowering the probability for 'age' and raising 'worst' to 70%.",
+    "adds_to_speech": "Visualizes the training process, where prediction errors trigger parameter adjustments to align predicted next words with training text."
+   },
+   {
+    "start": "03:45",
+    "visual_description": "Slide titled 'Training' splits into two phases: 'Step 1: Pretraining' showing text ingestion into parameter dials returning raw text completions, and 'Step 2: RLHF' (Reinforcement Learning with Human Feedback) showing human annotators evaluating model responses to turn raw completion into a helpful assistant.",
+    "adds_to_speech": "Distinguishes between base pretraining on massive web text and human feedback fine-tuning (RLHF) required for AI assistant alignment."
+   },
+   {
+    "start": "04:31",
+    "visual_description": "A comparison between pre-2017 sequential models and 2017 'Transformer' architecture (crediting the paper 'Attention Is All You Need' by Google researchers). Previous models processed text word-by-word left to right, whereas Transformers process all words simultaneously with connecting lines indicating attention between every word pair.",
+    "adds_to_speech": "Highlights the key innovation of Transformers: parallel processing of all tokens in context via attention mechanisms instead of sequential processing."
+   },
+   {
+    "start": "05:11",
+    "visual_description": "Animation showing word vectors entering an 'Attention' block inside a 3D layer stack. Curved lines connect words (e.g., 'river' and 'bank') to show context updating vector values. A 3D vector plot demonstrates how context shifts the word vector for 'bank' from a financial institution towards a river bank.",
+    "adds_to_speech": "Explains how attention updates word representations by pulling context from surrounding words before passing through Feedforward neural network layers across many repeated blocks."
+   },
+   {
+    "start": "06:14",
+    "visual_description": "The final vector output from repeated Transformer layers maps onto a probability list of next words (water 51%, river 19%, lake 7%, grass 7%, etc.) completing the sentence 'Down by the river bank ... until they jumped into the _____'.",
+    "adds_to_speech": "Shows the full end-to-end pipeline from contextual vector updates across repeated Transformer layers to final output word probabilities."
+   }
+  ],
+  "_run": {
+   "label": "video_B_file_res-low_think-default",
+   "model": "gemini-3.6-flash",
+   "thinking_level": "default(unset)",
+   "media_resolution": "MEDIA_RESOLUTION_LOW",
+   "seconds": 15.4,
+   "input": 31603,
+   "output": 1183,
+   "thoughts": 2223,
+   "input_by_modality": {
+    "VIDEO": 31482,
+    "TEXT": 121
+   },
+   "usd_intro": 0.036475,
+   "usd_standard": 0.07295
+  }
+ },
+ {
+  "sections": [
+   {
+    "start": "00:00",
+    "visual_description": "Title slide reads 'Large Language Models for the curious beginner'. A paper scroll unrolls containing a prompt labeled 'Human:' asking about transistor history and function, followed by 'AI assistant:'. Next, a 3D block representing a language model receives an input arrow 'To be or not to ____' and outputs 'be', before generating a complete text response to the transistor prompt word-by-word.",
+    "adds_to_speech": "Visualizes how a large language model acts as an iterative next-word prediction engine to build full responses."
+   },
+   {
+    "start": "00:37",
+    "visual_description": "The 3D block is labeled 'Large Language Model'. An input 'Paris is a city in ____' produces a ranked output probability list led by 'France' at 17%. Next, a structured conversation prompt asking for Santiago travel ideas feeds into the model, generating words one at a time ('Sure, there are plenty of things to do in Santiago!') while displaying candidate token probability bars at each step.",
+    "adds_to_speech": "Shows the underlying probability distribution for each candidate token generated by the model during output."
+   },
+   {
+    "start": "01:28",
+    "visual_description": "A dense cloud of text quotes from literature and science swirls into the 3D model block. Zooming inside reveals layers of dial-like gauges (meters). As input text ('It was the best of times it was the ____') passes through, the dials adjust, outputting next-token probabilities. Above the block, the titles 'Parameter' and 'Parameter / Weight' appear, followed by a zoom-out showing millions of small illuminated dials.",
+    "adds_to_speech": "Illustrates model parameters (weights) visually as physical adjustable dials organized in 3D layers inside the neural network."
+   },
+   {
+    "start": "02:18",
+    "visual_description": "The label 'Initially random' appears above a dial layer set to random values. Text snippets pass through, producing random outputs. The view zooms out to a grid of hundreds of simultaneous processing tiles operating in parallel.",
+    "adds_to_speech": "Demonstrates how an untrained model with random weights must be trained across massive text datasets."
+   },
+   {
+    "start": "03:20",
+    "visual_description": "The title '1 Billion computations per Second' is shown above rapidly updating arithmetic calculations. Below, a timeline scale expands exponentially from 1 Second through Minute, Hour, Day, Month, Year, 100 Years, 10,000 Years, up to 100,000,000 Years.",
+    "adds_to_speech": "Provides a visual scale for the astronomical amount of compute time required without parallel processing hardware."
+   },
+   {
+    "start": "03:45",
+    "visual_description": "Title slide reads 'Training'. 'Step 1: Pretraining' shows text feeding into parameter dials, with a robot icon producing unaligned/inappropriate text marked in red. 'Step 2: RLHF' (Reinforcement Learning with Human Feedback) shows a person at a laptop rating assistant responses, updating the 3D model parameters.",
+    "adds_to_speech": "Differentiates pre-training (learning language structure from raw text) from RLHF (refining outputs using human preference data)."
+   },
+   {
+    "start": "04:16",
+    "visual_description": "A GPU graphic shows data splitting into parallel streams across hardware cores. Under 'Before 2017', words are processed sequentially. Under 'Transformers' (referencing Google's paper 'Attention Is All You Need'), a web of lines connects all words in a sequence simultaneously.",
+    "adds_to_speech": "Contrasts traditional sequential language models with Transformer architectures that process full contexts in parallel."
+   },
+   {
+    "start": "04:50",
+    "visual_description": "Detailed walk-through of Transformer components using the sentence 'Down by the river bank ... until they jumped into the [ ??? ]'. Words convert to numerical column vectors (embeddings). In the 'Attention' block, arc diagrams connect words (e.g. 'river' to 'bank'). The vectors pass through a 'Feedforward' network of connected nodes, shifting vector directions on 3D coordinate axes over 'Many repetitions' of layers to output target word probabilities ('water' 51%).",
+    "adds_to_speech": "Explains how Attention updates context-dependent meanings (e.g., distinguishing a river bank from a money bank) and Feedforward layers process concepts in high-dimensional vector space."
+   },
+   {
+    "start": "06:29",
+    "visual_description": "The perspective zooms back out to the full 3D grid model generating text for the transistor user prompt. Logos display for 'CHM Computer History Museum' and '3Blue1Brown', followed by video footage of server hardware display cases inside the museum.",
+    "adds_to_speech": "Links abstract mathematical concepts directly to real physical hardware hosted at the Computer History Museum."
+   },
+   {
+    "start": "07:09",
+    "visual_description": "Pi mascot characters ask 'Can you explain what Attention does?'. Video thumbnails appear for 3Blue1Brown's 'Deep Learning Series' ('Neural Networks', 'How machines learn', 'Backpropagation', 'Inside an LLM', 'Where do facts live?') along with a recorded lecture presentation. A scrolling list of Patreon supporters is displayed under 'Where to dig deeper'.",
+    "adds_to_speech": "Provides navigational links to related lessons in the series and acknowledges project supporters."
+   }
+  ],
+  "_run": {
+   "label": "video_B_file_res-default_think-default",
+   "model": "gemini-3.6-flash",
+   "thinking_level": "default(unset)",
+   "media_resolution": "default(unset)",
+   "seconds": 20.7,
+   "input": 31603,
+   "output": 1298,
+   "thoughts": 3020,
+   "input_by_modality": {
+    "TEXT": 121,
+    "VIDEO": 31482
+   },
+   "usd_intro": 0.039895,
+   "usd_standard": 0.079789
+  }
+ }
+]

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Narration for slide 22</title>
+<style>
+body{font:18px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#111;background:#fff}
+h1{font-size:1.5rem}
+.controls{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+button,select{font:inherit;padding:.6rem 1.1rem;border:2px solid #111;border-radius:6px;background:#fff;color:#111;min-height:44px}
+button.primary{background:#111;color:#fff}
+:focus-visible{outline:4px solid #0b5fff;outline-offset:2px}
+ol{padding-left:1.5rem}
+li{padding:.4rem .6rem;margin:.2rem 0;border-left:6px solid transparent}
+li[aria-current="true"]{background:#fff3b0;border-left-color:#111;font-weight:600}
+.note{font-size:.9rem;color:#333}
+</style></head><body>
+<main>
+<h1>Slide 22 narration (optional)</h1>
+<p class="note">Your screen reader still reads the slide description. This audio is an extra. It never starts by itself.</p>
+<div class="controls" role="group" aria-label="Narration controls">
+<button id="play" class="primary" type="button">Play narration</button>
+<button id="prev" type="button">Previous line</button>
+<button id="next" type="button">Next line</button>
+<label for="speed">Speed</label>
+<select id="speed"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option><option value="2.5">2.5x</option><option value="3">3x</option></select>
+</div>
+<h2>Transcript</h2>
+<ol id="t"></ol>
+<audio id="a" preload="none"></audio>
+</main>
+<script>
+const M={"voice": "Sulafat", "model": "gemini-3.8-flash-tts", "style": "calm, warm, unhurried, patient tutor speaking slowly and clearly", "page": 22, "lines": [{"i": 0, "text": "This slide introduces the Nearest Neighbor classifier using examples of labeled training data and an unlabelled query image.", "file": "../cache/b6bfe63f2fcf87ca37a9ee57fb9def8c.wav", "seconds": 12.28, "words": 18}, {"i": 1, "text": "At the top sits the slide header titled First classifier: Nearest Neighbor.", "file": "../cache/d8113432fa57ec6e6c9b9a4584582919.wav", "seconds": 7.13, "words": 12}, {"i": 2, "text": "On the left, there is a set of five small images labeled deer, bird, plane, cat, and car, captioned as training data with labels.", "file": "../cache/dc75bea764c995a7ed345e2d28f3b53c.wav", "seconds": 16.51, "words": 24}, {"i": 3, "text": "On the right, there is a larger unlabelled image of a cat with a question mark above it, captioned as query data.", "file": "../cache/6edb8769d253006bc8c10abbb730c141.wav", "seconds": 9.31, "words": 22}, {"i": 4, "text": "Below these images, a distance metric represents a comparison between the query cat image and the training cat image.", "file": "../cache/e313ce3d8ac0655fc091aca8fd0b4946.wav", "seconds": 10.09, "words": 19}, {"i": 5, "text": "An arrow points from this image comparison to the real line symbol R.", "file": "../cache/c89057ce12aa7970f2f321426270dcc5.wav", "seconds": 7.65, "words": 13}, {"i": 6, "text": "Think of it like holding one card in your hand and pairing it up against each card in a stack to compare them.", "file": "../cache/106511de982557ecaf977516845f2836.wav", "seconds": 8.57, "words": 23}, {"i": 7, "text": "The distance metric function takes the query image and a training image as inputs and outputs a real number to measure dissimilarity.", "file": "../cache/29395f587b8bb0b10aaa46a1d2bc3ce3.wav", "seconds": 11.74, "words": 22}, {"i": 8, "text": "This process allows the Nearest Neighbor classifier to evaluate comparisons and identify the closest training sample for the unlabelled query data.", "file": "../cache/ca8abfdfed84d0ccb008b68fda595e02.wav", "seconds": 13.74, "words": 21}], "stats": {"calls": 9, "cached": 0, "chars": 1017, "text_tokens": 206, "audio_tokens": 2430, "gen_seconds": 34.28, "audio_seconds": 97.02}};
+const a=document.getElementById('a'),t=document.getElementById('t'),play=document.getElementById('play'),sp=document.getElementById('speed');
+let cur=0,playing=false;
+M.lines.forEach((l,i)=>{const li=document.createElement('li');li.textContent=l.text;li.dataset.i=i;li.onclick=()=>{cur=i;load();if(playing)a.play()};t.appendChild(li)});
+function mark(){[...t.children].forEach((li,i)=>{if(i===cur)li.setAttribute('aria-current','true');else li.removeAttribute('aria-current')})}
+function load(){a.src=M.lines[cur].file;a.playbackRate=+sp.value;mark()}
+function setPlay(p){playing=p;play.textContent=p?'Pause narration':(cur>0?'Resume narration':'Play narration')}
+play.onclick=()=>{if(playing){a.pause();setPlay(false)}else{if(!a.src)load();a.playbackRate=+sp.value;a.play();setPlay(true)}};
+document.getElementById('next').onclick=()=>{if(cur<M.lines.length-1){cur++;load();if(playing)a.play()}};
+document.getElementById('prev').onclick=()=>{if(cur>0){cur--;load();if(playing)a.play()}};
+sp.onchange=()=>{a.playbackRate=+sp.value};
+a.onended=()=>{if(cur<M.lines.length-1){cur++;load();a.play()}else{cur=0;setPlay(false);mark()}};
+mark();
+</script></body></html>

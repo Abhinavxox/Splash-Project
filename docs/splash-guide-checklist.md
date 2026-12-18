@@ -37,6 +37,7 @@ Update this table every time a week file is written. Status changes only when a 
 | Dec 18 | pending-design.md | P2-21, P2-22 | None | 8 requirements Lectern doesn't meet yet, listed for design |
 
 | Dec 18 | week-07.md | P4-10, P1-23, P1-17, P4-07, P4-11, P3-38 | None (Partial, strengthened) | Iterative method, web app + hosted back end, decisions with mechanism and evidence, problem statement draft, cost and load formulas; numbers and UML come in week 8 |
+| Dec 18 | week-08-09.md | P2-21, P2-22, P4-08, P1-23, P4-11, P1-06 | P2-21/22, P4-08 at risk → Partial | Four prototypes built and measured: PDF outputs, input formats, voice tutor, accuracy loop (9/9 injected errors caught, 0 false alarms); costs per page, per video hour, per lecture |
 
 **Since Dec 18: 1 item moved to Done (P3-02).**
 

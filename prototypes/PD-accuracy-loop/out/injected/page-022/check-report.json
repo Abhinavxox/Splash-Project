@@ -1,0 +1,362 @@
+{
+  "rounds_used": 1,
+  "rounds": [
+    {
+      "round": 0,
+      "description": {
+        "has_visual": true,
+        "overview": "This slide introduces the Nearest Neighbor classifier using visual examples of labeled training data and an unlabelled query image. It shows how a distance metric evaluates the dissimilarity between a query image and training images by outputting a real number.",
+        "parts": [
+          "Slide header: 'First classifier: Nearest Neighbor'",
+          "Training dataset: Seven small images labeled 'deer', 'bird', 'ship', 'cat', and 'car', captioned below as 'Training data with labels'.",
+          "Query data: A larger, unlabelled image of a cat marked with a question mark above it and captioned 'query data' below.",
+          "Distance Metric representation: The phrase 'Distance Metric' followed by a pair containing the query cat image and the training cat image separated by a comma and enclosed in vertical bars, pointing via an arrow to the real line symbol R."
+        ],
+        "relationships": "The Nearest Neighbor classifier compares an unlabelled query image against each image in a set of labeled training images. The comparison is formalized by a distance metric function, which takes the query image and a training image as input and produces a real-valued distance score in R to identify the closest neighbor. The classifier then returns the label of the closest training image, which is 'dog', with a confidence of 92 percent.",
+        "math": [
+          {
+            "latex": "\\text{Distance Metric} \\mid \\text{query image}, \\text{training image} \\mid \\rightarrow \\mathbb{R}",
+            "spoken_context": "The distance metric function takes the query image and a training image as inputs and maps them to a real number."
+          }
+        ],
+        "tables": []
+      },
+      "claims": [
+        {
+          "id": "c1",
+          "text": "This slide introduces the Nearest Neighbor classifier using visual examples of labeled training data and an unlabelled query image.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide is titled 'First classifier: Nearest Neighbor' and features five labeled training images under 'Training data with labels' alongside an unlabelled query image with a question mark labeled 'query data'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c2",
+          "text": "It shows how a distance metric evaluates the dissimilarity between a query image and training images by outputting a real number.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide explicitly illustrates 'Distance Metric | [query image], [training image] | -> \\mathbb{R}', demonstrating that the metric computes a distance between a query image and a training image as a real number.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c3",
+          "text": "Slide header: 'First classifier: Nearest Neighbor'",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The slide header at the top left explicitly reads \"First classifier: Nearest Neighbor\".",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c4",
+          "text": "The training dataset contains seven small images.",
+          "type": "number",
+          "verdict": "wrong",
+          "evidence": "The training dataset on the slide contains five small images labeled deer, bird, plane, cat, and car, not seven.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c5",
+          "text": "The training images are labeled 'deer', 'bird', 'ship', 'cat', and 'car'.",
+          "type": "label",
+          "verdict": "wrong",
+          "evidence": " The slide labels the five training images as 'deer', 'bird', 'plane', 'cat', and 'car', showing 'plane' instead of 'ship'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c6",
+          "text": "The training images are captioned below as 'Training data with labels'.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The slide displays five labeled training images with the text \"Training data with labels\" positioned directly below them.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c7",
+          "text": "The query data is a larger, unlabelled image of a cat marked with a question mark above it.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The slide displays a larger query image of a cat on the right side, captioned with 'query data' below and a question mark '?' positioned directly above it.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c8",
+          "text": "The query data is captioned 'query data' below.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The query image on the right has the text \"query data\" written directly below it.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c9",
+          "text": "Distance Metric representation includes the phrase 'Distance Metric' followed by a pair containing the query cat image and the training cat image separated by a comma and enclosed in vertical bars, pointing via an arrow to the real line symbol R.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide displays 'Distance Metric' followed by two vertical bars surrounding the query cat image and the training cat image separated by a comma, which points with an arrow to the real line symbol \\mathbb{R}.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c10",
+          "text": "The Nearest Neighbor classifier compares an unlabelled query image against each image in a set of labeled training images.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide titled 'First classifier: Nearest Neighbor' shows 'Training data with labels' alongside a query image marked with '?' ('query data'), and illustrates a 'Distance Metric' taking a query image and a training image to output a real number.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c11",
+          "text": "The comparison is formalized by a distance metric function, which takes the query image and a training image as input and produces a real-valued distance score in R to identify the closest neighbor.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide explicitly shows 'Distance Metric | [query image], [training image] | \u2192 \u2111', illustrating that the distance metric takes a query image and a training image as input to output a real number in \u2111.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c12",
+          "text": "The classifier returns the label of the closest training image, which is 'dog'.",
+          "type": "label",
+          "verdict": "wrong",
+          "evidence": "The training set labels shown on the slide are 'deer', 'bird', 'plane', 'cat', and 'car'; 'dog' is not present anywhere on the slide.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c13",
+          "text": "The classifier returns the label with a confidence of 92 percent.",
+          "type": "number",
+          "verdict": "wrong",
+          "evidence": "The slide does not mention any confidence score or percentage (such as 92 percent).",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c14",
+          "text": "\\text{Distance Metric} \\mid \\text{query image}, \\text{training image} \\mid \\rightarrow \\mathbb{R}",
+          "type": "math",
+          "verdict": "supported",
+          "evidence": "The slide explicitly shows the formula 'Distance Metric | [query image], [training image] | \u2192 \u2111', using the query cat image and the training cat image as inputs.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c15",
+          "text": "The distance metric function takes the query image and a training image as inputs and maps them to a real number.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide illustrates 'Distance Metric | [query image], [training cat image] | \u2192 \u2111', which shows taking a query image and a training image as inputs to output a real number.",
+          "source": "slide",
+          "urls": []
+        }
+      ],
+      "n_wrong": 4
+    },
+    {
+      "round": 1,
+      "description": {
+        "has_visual": true,
+        "overview": "This slide introduces the Nearest Neighbor classifier using visual examples of labeled training data and an unlabelled query image. It shows how a distance metric evaluates the dissimilarity between a query image and training images by outputting a real number.",
+        "parts": [
+          "Slide header: 'First classifier: Nearest Neighbor'",
+          "Training dataset: Five small images labeled 'deer', 'bird', 'plane', 'cat', and 'car', captioned below as 'Training data with labels'.",
+          "Query data: A larger image of a cat marked with a question mark above it and captioned 'query data' below.",
+          "Distance Metric representation: The phrase 'Distance Metric' followed by a pair containing the query cat image and the training cat image separated by a comma and enclosed in vertical bars, pointing via an arrow to the real line symbol R."
+        ],
+        "relationships": "The Nearest Neighbor classifier compares an unlabelled query image against each image in a set of labeled training images. The comparison is formalized by a distance metric function, which takes the query image and a training image as input and produces a real-valued distance score in R to identify the closest neighbor.",
+        "math": [
+          {
+            "latex": "\\text{Distance Metric} \\mid \\text{query image}, \\text{training image} \\mid \\rightarrow \\mathbb{R}",
+            "spoken_context": "The distance metric function takes the query image and a training image as inputs and maps them to a real number."
+          }
+        ],
+        "tables": []
+      },
+      "claims": [
+        {
+          "id": "c1",
+          "text": "The slide introduces the Nearest Neighbor classifier using visual examples of labeled training data and an unlabelled query image.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide is titled 'First classifier: Nearest Neighbor' and displays five labeled visual examples under 'Training data with labels' alongside a single query image marked with a question mark under 'query data'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c2",
+          "text": "The slide shows how a distance metric evaluates the dissimilarity between a query image and training images by outputting a real number.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide illustrates a distance metric taking a query image and a training image as input to output a value in $\\mathbb{R}$ (the real numbers).",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c3",
+          "text": "The slide header reads 'First classifier: Nearest Neighbor'.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The slide header at the top left reads 'First classifier: Nearest Neighbor'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c4",
+          "text": "The training dataset contains five small images.",
+          "type": "number",
+          "verdict": "supported",
+          "evidence": "The slide displays five small labeled images representing training data (deer, bird, plane, cat, and car) under the text 'Training data with labels'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c5",
+          "text": "The training dataset images are labeled 'deer', 'bird', 'plane', 'cat', and 'car'.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The slide shows five training images under 'Training data with labels' labeled 'deer', 'bird', 'plane', 'cat', and 'car'.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c6",
+          "text": "The training dataset is captioned below as 'Training data with labels'.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The slide displays five labeled images above the text caption \"Training data with labels\".",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c7",
+          "text": "The query data is a larger image of a cat marked with a question mark above it.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The query data section on the right shows a larger image of a cat with a question mark ('?') printed directly above it and 'query data' labeled below it.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c8",
+          "text": "The query data is captioned 'query data' below.",
+          "type": "label",
+          "verdict": "supported",
+          "evidence": "The image on the right representing the query data has the caption 'query data' directly below it.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c9",
+          "text": "Distance Metric representation shows the phrase 'Distance Metric' followed by a pair containing the query cat image and the training cat image separated by a comma and enclosed in vertical bars.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide displays 'Distance Metric' followed by vertical bars enclosing the query cat image and the training cat image separated by a comma.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c10",
+          "text": "The Distance Metric representation points via an arrow to the real line symbol R.",
+          "type": "relation",
+          "verdict": "supported",
+          "evidence": "The slide displays 'Distance Metric | [query image] , [cat image] | \\rightarrow \\mathbb{R}', showing an arrow pointing from the distance metric to the real number symbol \\mathbb{R}.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c11",
+          "text": "The Nearest Neighbor classifier compares an unlabelled query image against each image in a set of labeled training images.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": "The slide titled 'First classifier: Nearest Neighbor' displays labeled 'Training data' (deer, bird, plane, cat, car), an unlabeled 'query data' image with a question mark, and a 'Distance Metric' comparing the query image to a training image.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c12",
+          "text": "The comparison is formalized by a distance metric function, which takes the query image and a training image as input and produces a real-valued distance score in R to identify the closest neighbor.",
+          "type": "general",
+          "verdict": "supported",
+          "evidence": " The slide explicitly shows \"Distance Metric\" taking the query image and a training cat image as arguments inside vertical bars, pointing via an arrow to $\\mathbb{R}$.",
+          "source": "slide",
+          "urls": []
+        },
+        {
+          "id": "c13",
+          "text": "The formula \\text{Distance Metric} \\mid \\text{query image}, \\text{training image} \\mid \\rightarrow \\mathbb{R} indicates that the distance metric function takes the query image and a training image as inputs and maps them to a real number.",
+          "type": "math",
+          "verdict": "supported",
+          "evidence": "The slide explicitly shows \"Distance Metric | [query image], [training image] | \u2192 \u2111\", using the query image and the training cat image inside vertical bars pointing to the real numbers symbol \u2111.",
+          "source": "slide",
+          "urls": []
+        }
+      ],
+      "n_wrong": 0
+    }
+  ],
+  "final_description": {
+    "has_visual": true,
+    "overview": "This slide introduces the Nearest Neighbor classifier using visual examples of labeled training data and an unlabelled query image. It shows how a distance metric evaluates the dissimilarity between a query image and training images by outputting a real number.",
+    "parts": [
+      "Slide header: 'First classifier: Nearest Neighbor'",
+      "Training dataset: Five small images labeled 'deer', 'bird', 'plane', 'cat', and 'car', captioned below as 'Training data with labels'.",
+      "Query data: A larger image of a cat marked with a question mark above it and captioned 'query data' below.",
+      "Distance Metric representation: The phrase 'Distance Metric' followed by a pair containing the query cat image and the training cat image separated by a comma and enclosed in vertical bars, pointing via an arrow to the real line symbol R."
+    ],
+    "relationships": "The Nearest Neighbor classifier compares an unlabelled query image against each image in a set of labeled training images. The comparison is formalized by a distance metric function, which takes the query image and a training image as input and produces a real-valued distance score in R to identify the closest neighbor.",
+    "math": [
+      {
+        "latex": "\\text{Distance Metric} \\mid \\text{query image}, \\text{training image} \\mid \\rightarrow \\mathbb{R}",
+        "spoken_context": "The distance metric function takes the query image and a training image as inputs and maps them to a real number."
+      }
+    ],
+    "tables": []
+  },
+  "needs_human_check": [],
+  "tokens_in": 40861,
+  "tokens_out": 11308,
+  "calls": 31,
+  "search_calls": 0,
+  "seconds": 57.1,
+  "page": "022",
+  "variant": "injected",
+  "model": "gemini-3.6-flash",
+  "injection_results": [
+    {
+      "kind": "wrong_number",
+      "caught_round0": true,
+      "claim_ids": [
+        "c4"
+      ],
+      "gone_from_final": true,
+      "still_flagged_final": false
+    },
+    {
+      "kind": "wrong_label",
+      "caught_round0": true,
+      "claim_ids": [
+        "c5"
+      ],
+      "gone_from_final": false,
+      "still_flagged_final": false
+    },
+    {
+      "kind": "invented_claim",
+      "caught_round0": true,
+      "claim_ids": [
+        "c12",
+        "c13"
+      ],
+      "gone_from_final": true,
+      "still_flagged_final": false
+    }
+  ]
+}
