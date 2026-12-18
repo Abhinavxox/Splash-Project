@@ -7,6 +7,8 @@ Steps (docs/impact-criteria-and-release.md, section 2):
   1. Render each page to an image and read its text layer (pdftoppm, pdftotext).
   2. Describe each slide with a vision model (describe.py), cached per page.
   3. Build one accessible HTML page (build_html.py).
+  3b. With --check (default for live runs), check every description against its slide and flag
+      what a person must review (check.py). --no-check skips it.
   4. Append one row per run to runs.csv: time, pages, tokens, cost (M3, M4).
 
 --offline takes descriptions from a JSON file ({"slides": [{"page": N, ...}]})
@@ -24,7 +26,9 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 import build_html
+import check
 import describe
+import inputs
 
 HERE = pathlib.Path(__file__).parent
 
@@ -62,6 +66,9 @@ def main():
     ap.add_argument("--out", default=None, help="output folder (default: out/<pdf name>)")
     ap.add_argument("--pages", default=None, help="e.g. 1-5,9 (default: all)")
     ap.add_argument("--workers", type=int, default=8, help="slides described in parallel (default 8)")
+    ap.add_argument("--paper", action="store_true",
+                    help="research paper: describe only pages with figures, tables or equations (inputs.py)")
+    ap.add_argument("--no-check", action="store_true", help="skip the accuracy check (check.py)")
     ap.add_argument("--offline", default=None, help="descriptions JSON, skips the API (testing only)")
     args = ap.parse_args()
 
@@ -78,7 +85,13 @@ def main():
         backend, model, client = describe.load_backend()
         print(f"backend {backend}, model {model}", file=sys.stderr)
 
-    pages = parse_pages(args.pages, page_count(str(pdf)))
+    n_pages = page_count(str(pdf))
+    pages = parse_pages(args.pages, n_pages)
+    if args.paper and not args.pages:
+        pages, scores = inputs.select_paper_pages(str(pdf), n_pages)
+        print(f"paper: describing pages {pages} of {n_pages}", file=sys.stderr)
+        if not pages:
+            raise SystemExit("No page of this paper has a figure, table or equation to describe.")
     start = time.time()
     slides, errors = [], []
     tokens_in = tokens_out = 0
@@ -95,7 +108,8 @@ def main():
             d = {"has_visual": True, **d}
         else:
             try:
-                d, usage = describe.describe(client, image, text, out / "descriptions" / f"page-{p:03d}.json")
+                d, usage = describe.describe(client, image, text, out / "descriptions" / f"page-{p:03d}.json",
+                                           kind="paper" if args.paper else "slide")
             except describe.DescribeError as e:
                 err = str(e)
                 d = {"has_visual": False, "overview": f"This slide could not be described automatically ({err}).",
@@ -119,6 +133,17 @@ def main():
         [{"page": s["page"], "title": s["title"], "text": s["text"],
           "image": f"images/{pathlib.Path(s['image']).name}"} for s in slides], indent=2))
 
+    if offline is None and not args.no_check and describe.BACKEND == "gemini":
+        reports = check.run_checks(check.gemini_llm(client), out, log=lambda m: print(m, file=sys.stderr))
+        n_flag = sum(r["needs_human_check"] for r in reports.values())
+        print(f"checked {len(reports)} slides, {n_flag} need a person", file=sys.stderr)
+        for sl in slides:  # a fix round may have rewritten a description on disk
+            f = out / "descriptions" / f"page-{sl['page']:03d}.json"
+            if f.exists():
+                sl["description"] = json.loads(f.read_text())
+    if args.paper:
+        (out / "source.json").write_text(json.dumps({"kind": "paper", "pages_described": [s["page"] for s in slides],
+                                                      "pages_total": n_pages}, indent=2))
     html_path = out / f"{name}-accessible.html"
     display = name.split("_")[-1] if name.startswith("http") else name
     build_html.build(display.replace("_", " ").replace("-", " "), slides, html_path)

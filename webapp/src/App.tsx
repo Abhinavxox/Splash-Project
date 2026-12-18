@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { LectureView } from './components/LectureView'
 import { Help } from './components/Help'
 import { Library } from './components/Library'
+import { ReviewView } from './components/ReviewView'
 import { SettingsPanel } from './components/SettingsPanel'
 import { lectureHash, parseHash, type Route } from './routes'
 import { useSettings } from './settings'
@@ -17,7 +18,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const names = { library: 'Lectern', help: 'Help · Lectern', settings: 'Reading settings · Lectern' } as const
+    const names = { library: 'Lectern', help: 'Help · Lectern', settings: 'Reading settings · Lectern', review: 'Review · Lectern' } as const
     if (route.view !== 'lecture') document.title = names[route.view]
   }, [route])
 
@@ -31,6 +32,7 @@ export default function App() {
         <nav className="topnav" aria-label="Main">
           <ul>
             <li><a href="#/" aria-current={route.view === 'library' ? 'page' : undefined}>Lectures</a></li>
+            <li><a href="#/review" aria-current={route.view === 'review' ? 'page' : undefined}>Review</a></li>
             <li><a href="#/settings" aria-current={route.view === 'settings' ? 'page' : undefined}>Settings</a></li>
             <li><a href="#/help" aria-current={route.view === 'help' ? 'page' : undefined}>Help</a></li>
           </ul>
@@ -39,6 +41,7 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         {route.view === 'library' && <Library onOpen={(n) => nav(`#/lecture/${encodeURIComponent(n)}`)} />}
         {route.view === 'help' && <Help />}
+        {route.view === 'review' && <ReviewView name={route.name} page={route.page} />}
         {route.view === 'settings' && <SettingsPanel settings={settings} onChange={setSettings} />}
         {route.view === 'lecture' && (
           <LectureView key={route.name} name={route.name} page={route.page} mode={route.mode} settings={settings}

@@ -4,6 +4,38 @@ Name: **Lectern** (Dec 16, 2026; the team project is still SPLASH).
 
 Owner: Abhinav Pandey. Built Dec 16, 2026. Code: `webapp/` (React 19, TypeScript, Vite) and `prototype/server.py` (Python JSON API).
 
+## Week 10 update (Dec 18, 2026): the prototypes are now in the app
+
+| Added | What | Code |
+|---|---|---|
+| Accuracy check (from P-D) | After describing, each description is split into claims and each claim is judged against the slide by a separate model call; wrong claims get up to 2 rewrite rounds; what is still unconfirmed sets `needs_human_check`. Report per slide in `checks/page-NNN.json`. Badge: "Checked: n claims, all supported" or "Needs a person to check", report on demand | `prototype/check.py`, `webapp/.../CheckBadge.tsx` |
+| Listen (from P-C) | Optional narration: play/pause, previous/next line, speed 0.75x to 3x, transcript, never autoplays, no live region. Script rule fixed: only positions and facts stated in the description, no comparisons; every line is checked (word check, then model check) and rewritten; a line that still fails is dropped and the slide flagged. Speech `gemini-3.8-flash-tts`, cached by text | `prototype/narrate.py`, `ListenPanel.tsx` |
+| Research papers (from P-B) | Upload kind "Research paper": only pages with captions, equations or non-text ink are described. Fix: equations in body text now qualify a page, the paper prompt says they are math, and a numbered equation with no formula in the description flags the slide | `prototype/inputs.py`, `describe.EXTRA` |
+| YouTube (from P-B) | Paste an address: yt-dlp video and English captions, ffmpeg scene changes, up to 12 frames, each described with the captions around it; the result is a normal lecture ("At 4:37") | `prototype/inputs.py` |
+| SAS review (PD-1) | Review page lists slides that need a person (or all slides), shows why, lets staff edit overview, parts and relationships, and approve. Original text kept in `review/`. No login yet | `prototype/review.py`, `ReviewView.tsx` |
+| API | `POST .../check`, `.../narrate`, `.../review`, `GET /api/review`, `GET /api/config`, `POST /api/upload?kind=paper`, `POST /api/upload-url`; audio served with range requests | `prototype/server.py` |
+
+Vercel copy: precomputed checks, narration and review list for the example lecture; Ask is live; everything that needs poppler, ffmpeg or long model calls is off with a plain message. Details and AWS design: `docs/deployment-architecture.md`.
+
+### Week 10 tests
+
+| Level | Result |
+|---|---|
+| Python `python -m unittest discover -s tests` in `prototype/` (new: check, narrate, inputs, review, new endpoints; fake model, no network) | 80 / 80 (was 44) |
+| `npm test` (new: badge, Listen no-autoplay and speed, review view, upload kinds, demo mode, routes, axe) | 36 / 36 (was 12) |
+| `npm run lint`, `tsc -b`, `npm run build` | Clean |
+| axe-core in Chrome, WCAG 2.0/2.1 A and AA plus best practices, details opened: library, settings, help, review list, review editor, Explain, Ask, Listen, braille (demo build) | 0 violations on all 9; 0 on 5 screens in high contrast |
+| Live model, lecture2 slides 22, 23, 52 | 57 claims, all supported, 0 flagged; 25 narration lines, 0 wrong on first pass (the old prompt added position words); 326.7 s audio. Audio plays in Chrome |
+| Live YouTube (LPZh9BOjkQs, 3 frames) | Works end to end; frame at 4:37 was left flagged after 2 rewrite rounds (token labels), shown in `WEEK10-screens/05-...` |
+| Screen reader, blind or low vision users | **Not done** |
+
+### Week 10 limits
+- Review has no login or "who approved". On Vercel, edits stay in the browser.
+- The check uses the same model family that wrote the description; accuracy on a larger set is not measured (the test bed is another task).
+- The YouTube step needs captions to work well; yt-dlp was rate limited on captions once and the video was still used. Frames without captions were not tested. Paper upload was tested only on page selection (unit tests), not a live full paper run.
+- Narration voice and speed were never tried by a blind listener. Review edits do not edit formulas or tables.
+- Check and narration cost about $0.09 per slide together at the 2026 price; see the deployment document.
+
 ## Why a web app
 
 P1 and P2 worked from the command line, and P1's output was a static HTML file. A student cannot upload a lecture, keep a conversation about a slide, or get braille without a terminal. The app puts the same tested code (`describe.py`, `ask.py`, `braille.py`) behind one accessible interface. It does **not** change what the prototypes do, so the P1 and P2 test results still apply.
@@ -69,6 +101,6 @@ To avoid cognitive overload, the app never shows everything at once.
 
 ## Limits
 
-- Runs on one machine (127.0.0.1). Not hosted.
+- The full app runs on one machine (127.0.0.1). A read-mostly demo is hosted on Vercel.
 - Uploading a PDF calls the Gemini API and costs money; the price is not set yet (M4).
 - Automated accessibility checks find only part of the problems; a screen reader walk-through and real users are still needed.

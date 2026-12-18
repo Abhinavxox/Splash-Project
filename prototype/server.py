@@ -10,7 +10,13 @@ API (all JSON, 127.0.0.1 only):
   GET  /api/lectures/<name>                   slides: title, text, description, MathML, image URL
   POST /api/lectures/<name>/ask               {page, question, history:[{question, answer}]} -> {answer}
   POST /api/lectures/<name>/braille           {width} -> BRF, preview, tactile images, check
-  POST /api/upload?filename=x.pdf             body: the PDF bytes -> runs run.py, returns the lecture
+  POST /api/lectures/<name>/check             {page} -> accuracy check of that slide's description (model calls)
+  POST /api/lectures/<name>/narrate           {page} -> checked script + speech for that slide (model calls)
+  POST /api/lectures/<name>/review            {page, status?, description?} -> SAS review: edit, approve
+  GET  /api/review                            every slide with its check state, for the SAS review view
+  GET  /api/config                            {mode: "full"}; the Vercel copy says "demo"
+  POST /api/upload?filename=x.pdf&kind=pdf|paper   body: the PDF bytes -> runs run.py (with the accuracy check)
+  POST /api/upload-url                        {url} a YouTube address -> frames + captions -> lecture
   GET  /files/<name>/<path>                   images and braille files of a lecture
   GET  /                                      the React app (webapp/dist)
 
@@ -30,7 +36,11 @@ import urllib.parse
 import ask
 import braille
 import build_html
+import check
 import describe
+import inputs
+import narrate
+import review
 
 HERE = pathlib.Path(__file__).parent
 DIST = HERE.parent / "webapp" / "dist"
@@ -58,17 +68,53 @@ def list_lectures(out_root):
     for d in sorted(p for p in out_root.iterdir() if p.is_dir() and NAME_RE.match(p.name)):
         n = len(list((d / "descriptions").glob("page-*.json"))) if (d / "descriptions").is_dir() else 0
         if n:
+            states = [slide_state(d, int(f.stem.split("-")[1]), d.name) for f in sorted((d / "descriptions").glob("page-*.json"))]
             items.append({"name": d.name, "title": pretty(d), "slides": n,
-                          "braille": (d / "braille").is_dir()})
+                          "braille": (d / "braille").is_dir(), "kind": source_info(d).get("kind", "pdf"),
+                          "checked": sum(x["check"] is not None for x in states),
+                          "narrated": sum(x["narration"] is not None for x in states),
+                          "needs_review": sum(x["needs_review"] for x in states)})
     return items
 
 
+def source_info(d):
+    f = d / "source.json"
+    try:
+        return json.loads(f.read_text()) if f.exists() else {"kind": "pdf"}
+    except json.JSONDecodeError:
+        return {"kind": "pdf"}
+
+
 def pretty(d):
+    src = source_info(d)
+    if src.get("kind") == "youtube" and src.get("title"):
+        return src["title"]
     html = next(d.glob("*-accessible.html"), None)
     base = html.name.replace("-accessible.html", "") if html else d.name
     if base.startswith("http"):  # PDFs downloaded from a URL: keep the file name only
         base = base.split("__")[-1].removesuffix(".pdf")
     return base.replace("_", " ").replace("-", " ").strip()
+
+
+def slide_state(d, page, name):
+    """Check report, narration and review state of one slide, as the web app needs them."""
+    rep = check.load_report(d, page)
+    man = narrate.load_manifest(d, page)
+    rev = review.load(d, page)
+    desc_file = d / "descriptions" / f"page-{page:03d}.json"
+    stale = bool(man) and man.get("description_sha") != narrate.description_sha(json.loads(desc_file.read_text()))
+    reasons = list(rep["reasons"]) if rep and rep.get("needs_human_check") else []
+    if man and man.get("needs_human_check"):
+        reasons.append(f"{len(man['check']['dropped'])} narration line(s) could not be confirmed and were left out")
+    return {
+        "check": ({**check.summary(rep), "claims": [{k: c.get(k) for k in ("id", "text", "type", "verdict", "evidence", "source")}
+                                                  for c in rep["claims"]]} if rep else None),
+        "narration": narrate.public(man, name) if man and not stale else None,
+        "narration_stale": stale,
+        "review": rev,
+        "reasons": reasons,
+        "needs_review": bool(reasons) and rev["status"] != "approved",
+    }
 
 
 def lecture(out_root, name, mathml=build_html.latex_to_mathml):
@@ -88,8 +134,22 @@ def lecture(out_root, name, mathml=build_html.latex_to_mathml):
         info = manifest.get(page, {})
         slides.append({"page": page, "title": info.get("title") or f"Slide {page}",
                        "text": info.get("text", ""), "description": desc,
-                       "image": f"/files/{name}/images/page-{page:03d}.png"})
-    return {"name": name, "title": pretty(d), "slides": slides, "braille": braille_info(d, name)}
+                       "image": f"/files/{name}/images/page-{page:03d}.png", **slide_state(d, page, name)})
+    return {"name": name, "title": pretty(d), "slides": slides, "braille": braille_info(d, name),
+            "source": source_info(d)}
+
+
+def review_items(out_root):
+    """One row per slide of every lecture, for the SAS review view (the page filters and sorts)."""
+    rows = []
+    for l in list_lectures(out_root):
+        lec = lecture(out_root, l["name"], mathml=lambda _: None)
+        for s in lec["slides"]:
+            rows.append({"lecture": l["name"], "lecture_title": l["title"], "page": s["page"], "title": s["title"],
+                         "overview": s["description"]["overview"], "reasons": s["reasons"],
+                         "needs_review": s["needs_review"], "status": s["review"]["status"],
+                         "edited": s["review"]["edited"], "checked": s["check"] is not None})
+    return rows
 
 
 def braille_info(d, name):
@@ -105,13 +165,40 @@ def braille_info(d, name):
             "check": checks}
 
 
-def make_handler(out_root, client=None, backend=None, ask_call=None, runner=None):
+def make_handler(out_root, client=None, backend=None, ask_call=None, runner=None, llm=None, tts=None, video_runner=None):
     out_root = pathlib.Path(out_root).resolve()
+    speech = {}
+
+    def get_llm():
+        if llm is not None:
+            return llm
+        if backend != "gemini" or client is None:
+            raise ApiError(503, "Checking and narration need the Gemini backend, which is not set up.")
+        return check.gemini_llm(client)
+
+    def get_tts():
+        if tts is not None:
+            return tts
+        if "f" not in speech:
+            try:
+                speech["f"] = narrate.gemini_tts()
+            except (KeyError, SystemExit):
+                raise ApiError(503, "Speech is not set up: GEMINI_API_KEY is missing.")
+        return speech["f"]
+
+    def page_of(b, d):
+        try:
+            page = int(b.get("page"))
+        except (TypeError, ValueError):
+            raise ApiError(400, "Say which slide.")
+        if not (d / "descriptions" / f"page-{page:03d}.json").exists():
+            raise ApiError(404, f"Slide {page} has not been processed.")
+        return page
 
     class Handler(http.server.SimpleHTTPRequestHandler):
         extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
                           ".txt": "text/plain; charset=utf-8", ".brf": "text/plain; charset=us-ascii",
-                          ".js": "text/javascript", ".svg": "image/svg+xml"}
+                          ".js": "text/javascript", ".svg": "image/svg+xml", ".wav": "audio/wav"}
 
         def __init__(self, *a, **k):
             super().__init__(*a, directory=str(DIST), **k)
@@ -152,6 +239,27 @@ def make_handler(out_root, client=None, backend=None, ask_call=None, runner=None
                         raise ApiError(400, str(e))
                     ask.log(d, b.get("page"), b.get("question"), r)
                     return self._json(200, {"answer": r["answer"], "found_on_slide": r["found_on_slide"]})
+                if method == "POST" and len(parts) == 4 and parts[3] in ("check", "narrate", "review"):
+                    d = lecture_dir(out_root, parts[2])
+                    b = json.loads(self._body(200_000) or b"{}")
+                    page = page_of(b, d)
+                    try:
+                        if parts[3] == "check":
+                            if b.get("force") or not check.load_report(d, page):
+                                manifest = {x["page"]: x for x in json.loads((d / "slides.json").read_text())} if (d / "slides.json").exists() else {}
+                                desc = json.loads((d / "descriptions" / f"page-{page:03d}.json").read_text())
+                                rep = check.check_slide(get_llm(), d / "images" / f"page-{page:03d}.png", desc, manifest.get(page, {}).get("text", ""))
+                                if rep["changed"]:
+                                    (d / "descriptions" / f"page-{page:03d}.json").write_text(json.dumps(rep["final_description"], indent=2))
+                                check.report_path(d, page).parent.mkdir(exist_ok=True)
+                                check.report_path(d, page).write_text(json.dumps(rep, indent=2))
+                        elif parts[3] == "narrate":
+                            narrate.narrate_slide(get_llm(), get_tts(), d, page, force=bool(b.get("force")))
+                        else:
+                            review.save(d, page, status=b.get("status"), description=b.get("description"), note=b.get("note"))
+                    except (review.ReviewError, describe.DescribeError) as e:
+                        raise ApiError(400 if isinstance(e, review.ReviewError) else 502, str(e))
+                    return self._json(200, next(s for s in lecture(out_root, parts[2], mathml=lambda _: None)["slides"] if s["page"] == page))
                 if method == "POST" and len(parts) == 4 and parts[3] == "braille":
                     d = lecture_dir(out_root, parts[2])
                     b = json.loads(self._body() or b"{}")
@@ -163,6 +271,17 @@ def make_handler(out_root, client=None, backend=None, ask_call=None, runner=None
                     except braille.BrailleError as e:
                         raise ApiError(500, str(e))
                     return self._json(200, braille_info(d, parts[2]))
+            if method == "GET" and parts == ["api", "config"]:
+                return self._json(200, {"mode": "full"})
+            if method == "GET" and parts == ["api", "review"]:
+                return self._json(200, review_items(out_root))
+            if method == "POST" and parts == ["api", "upload-url"]:
+                b = json.loads(self._body() or b"{}")
+                try:
+                    name = (video_runner or run_video)(out_root, b.get("url"), client, backend)
+                except inputs.InputError as e:
+                    raise ApiError(400, str(e))
+                return self._json(200, {"name": name})
             if method == "POST" and parts == ["api", "upload"]:
                 q = urllib.parse.parse_qs(url.query)
                 fname = pathlib.Path(q.get("filename", ["lecture.pdf"])[0]).name
@@ -170,16 +289,31 @@ def make_handler(out_root, client=None, backend=None, ask_call=None, runner=None
                 data = self._body(MAX_UPLOAD)
                 if data[:4] != b"%PDF":
                     raise ApiError(400, "That file is not a PDF.")
-                name = (runner or run_pdf)(out_root, stem, data)
+                kind = q.get("kind", ["pdf"])[0]
+                if kind not in ("pdf", "paper"):
+                    raise ApiError(400, "Kind must be pdf or paper.")
+                name = (runner or run_pdf)(out_root, stem, data, kind)
                 return self._json(200, {"name": name})
             if method == "GET" and parts[0] == "files" and len(parts) >= 3:
                 d = lecture_dir(out_root, parts[1])
                 f = (d / "/".join(parts[2:])).resolve()
-                if d not in f.parents or not f.is_file() or f.suffix not in (".png", ".brf", ".txt", ".csv"):
+                if d not in f.parents or not f.is_file() or f.suffix not in (".png", ".brf", ".txt", ".csv", ".wav"):
                     raise ApiError(404, "Not found.")
                 ctype = self.extensions_map.get(f.suffix, "application/octet-stream")
                 data = f.read_bytes()
-                self.send_response(200)
+                status, total = 200, len(data)
+                rng = re.match(r"bytes=(\d*)-(\d*)$", self.headers.get("Range", ""))
+                if rng and f.suffix == ".wav" and (rng.group(1) or rng.group(2)):  # Safari needs ranges to play audio
+                    a = int(rng.group(1)) if rng.group(1) else max(total - int(rng.group(2)), 0)
+                    z = min(int(rng.group(2)), total - 1) if rng.group(1) and rng.group(2) else total - 1
+                    if a > z:
+                        raise ApiError(416, "Bad range.")
+                    data, status = data[a:z + 1], 206
+                self.send_response(status)
+                if status == 206:
+                    self.send_header("Content-Range", f"bytes {a}-{z}/{total}")
+                if f.suffix == ".wav":
+                    self.send_header("Accept-Ranges", "bytes")
                 self.send_header("Content-Type", ctype)
                 if f.suffix == ".brf":
                     self.send_header("Content-Disposition", f'attachment; filename="{f.name}"')
@@ -212,13 +346,30 @@ def make_handler(out_root, client=None, backend=None, ask_call=None, runner=None
     return Handler
 
 
-def run_pdf(out_root, stem, data):
+def run_video(out_root, url, client, backend):
+    """YouTube address -> lecture folder (frames + captions), then the accuracy check."""
+    _, vid = inputs.check_youtube_url(url)
+    if backend != "gemini" or client is None:
+        raise ApiError(503, "Video needs the Gemini backend, which is not set up.")
+    name = f"youtube-{vid}"
+    out = out_root / name
+    try:
+        inputs.video_to_lecture(url, out, client, log=lambda m: print(m, file=sys.stderr))
+        check.run_checks(check.gemini_llm(client), out)
+    except (describe.DescribeError, subprocess.SubprocessError, FileNotFoundError) as e:
+        raise ApiError(500, "Processing the video failed: " + (str(e).splitlines() or ["unknown error"])[-1])
+    return name
+
+
+def run_pdf(out_root, stem, data, kind="pdf"):
     """Run the release pipeline on an uploaded PDF. Returns the lecture folder name."""
     with tempfile.TemporaryDirectory() as tmp:
         pdf = pathlib.Path(tmp) / f"{stem}.pdf"
         pdf.write_bytes(data)
-        r = subprocess.run([sys.executable, str(HERE / "run.py"), str(pdf), "--out", str(out_root / stem)],
-                           capture_output=True, text=True, timeout=900)
+        cmd = [sys.executable, str(HERE / "run.py"), str(pdf), "--out", str(out_root / stem)]
+        if kind == "paper":
+            cmd.append("--paper")
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
         if r.returncode != 0:
             raise ApiError(500, "Processing failed: " + (r.stderr.strip().splitlines() or ["unknown error"])[-1])
     return stem

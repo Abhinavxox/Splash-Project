@@ -10,10 +10,19 @@ export function Help() {
           formulas and tables. Choose “Brief” in Settings to hear only the overview.</p></li>
         <li><h2>Ask</h2><p>Type a question about the slide you are on, then ask follow-ups. Answers use only what
           is on that slide. If the slide does not show something, it says so.</p></li>
+        <li><h2>Listen</h2><p>An optional spoken version of the slide, with a transcript. It never starts by itself.
+          Press Play, pause any time, and set the speed from 0.75x to 3x. It says only what the description says.</p></li>
         <li><h2>Braille</h2><p>Make a braille file (Unified English Braille, grade 2) for the whole lecture and
           download it for a braille display, the APH Monarch (32 cells), or an embosser.</p></li>
       </ol>
       <p><button onClick={() => { localStorage.removeItem(WELCOME_KEY); location.hash = '#/' }}>Show the welcome guide again</button></p>
+      <h2>The accuracy badge</h2>
+      <p>Under each slide title, the badge says whether the description was compared with the slide. “Checked: 16 claims,
+        all supported” means each fact was confirmed. “Needs a person to check” means something could not be confirmed.
+        Open “Show the check report” to see every claim.</p>
+      <h2>Review (for Student Accessibility Services staff)</h2>
+      <p>The Review page lists slides that need a person. Read the description, correct it, and approve it.
+        You can also add a lecture from a PDF, a research paper, or a YouTube address on the Lectures page.</p>
       <h2>Moving around with a screen reader</h2>
       <ul>
         <li>Press H to jump between headings. Each slide starts with a level 2 heading.</li>

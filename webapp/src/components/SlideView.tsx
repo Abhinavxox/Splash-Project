@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
 import type { Slide } from '../api'
+import { CheckBadge } from './CheckBadge'
 import type { Settings } from '../settings'
 
-interface Props { slide: Slide; settings: Settings; focusOnShow: boolean }
+interface Props { slide: Slide; settings: Settings; focusOnShow: boolean; lecture?: string; onSlide?: (s: Slide) => void }
 
-export function SlideView({ slide, settings, focusOnShow }: Props) {
+export function SlideView({ slide, settings, focusOnShow, lecture = '', onSlide }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const d = slide.description
   const full = settings.detail === 'full'
@@ -20,6 +21,8 @@ export function SlideView({ slide, settings, focusOnShow }: Props) {
       <h2 id={`slide-${slide.page}`} tabIndex={-1} ref={heading}>
         <span className="num">Slide {slide.page}</span> {slide.title}
       </h2>
+
+      {lecture && <CheckBadge lecture={lecture} slide={slide} onSlide={onSlide} />}
 
       <section aria-labelledby={`ov-${slide.page}`} className="card">
         <h3 id={`ov-${slide.page}`}>Overview</h3>

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { api, type Lecture, type Turn } from '../api'
+import { api, type Lecture, type Slide, type Turn } from '../api'
 import { lectureHash, type Mode } from '../routes'
 import type { Settings } from '../settings'
 import { AskPanel } from './AskPanel'
 import { BraillePanel } from './BraillePanel'
+import { ListenPanel } from './ListenPanel'
 import { SlideView } from './SlideView'
 
 interface Props {
@@ -18,6 +19,7 @@ interface Props {
 const MODES: { id: Mode; label: string }[] = [
   { id: 'explain', label: 'Explain' },
   { id: 'ask', label: 'Ask' },
+  { id: 'listen', label: 'Listen' },
   { id: 'braille', label: 'Braille' },
 ]
 
@@ -27,6 +29,7 @@ export function LectureView({ name, page, mode, settings, onNavigate, onBack }: 
   const [moved, setMoved] = useState(false)
   const [conversations, setConversations] = useState<Record<number, Turn[]>>({})
   const askHeading = useRef<HTMLHeadingElement>(null)
+  const listenArea = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     api.lecture(name).then(setLecture).catch((e) => setError(e.message))
@@ -37,10 +40,12 @@ export function LectureView({ name, page, mode, settings, onNavigate, onBack }: 
   }, [lecture])
 
   const slides = lecture?.slides ?? []
+  const updateSlide = (s: Slide) => setLecture((l) => l && { ...l, slides: l.slides.map((x) => (x.page === s.page ? s : x)) })
   const current = slides.find((s) => s.page === page) ?? slides[0]
 
   useEffect(() => {
     if (moved && mode === 'ask') askHeading.current?.focus()
+    if (moved && mode === 'listen') listenArea.current?.querySelector('h2')?.focus()
   }, [moved, mode, current?.page])
 
   if (error) return <p className="error" role="alert">{error}</p>
@@ -79,6 +84,7 @@ export function LectureView({ name, page, mode, settings, onNavigate, onBack }: 
                   <a href={lectureHash(name, s.page, slideMode)} aria-current={current.page === s.page ? 'page' : undefined}
                     onClick={(e) => { e.preventDefault(); go(s.page, slideMode) }}>
                     <span className="num">{s.page}</span> {s.title}
+                    {s.needs_review && <span className="badge"> · needs a person</span>}
                     {(conversations[s.page]?.length ?? 0) > 0 && (
                       <span className="badge"> · {conversations[s.page].length} asked</span>
                     )}
@@ -94,7 +100,7 @@ export function LectureView({ name, page, mode, settings, onNavigate, onBack }: 
 
           {mode === 'explain' && (
             <>
-              <SlideView slide={current} settings={settings} focusOnShow={moved} />
+              <SlideView slide={current} settings={settings} focusOnShow={moved} lecture={name} onSlide={updateSlide} />
               <p className="cta">
                 <a className="button secondary" href={lectureHash(name, current.page, 'ask')} onClick={(e) => { e.preventDefault(); go(current.page, 'ask') }}>
                   Ask a question about slide {current.page}
@@ -113,6 +119,10 @@ export function LectureView({ name, page, mode, settings, onNavigate, onBack }: 
                 turns={conversations[current.page] ?? []}
                 onTurns={(t) => setConversations((c) => ({ ...c, [current.page]: t }))} />
             </article>
+          )}
+
+          {mode === 'listen' && (
+            <div ref={listenArea}><ListenPanel key={current.page} lecture={name} slide={current} onSlide={updateSlide} /></div>
           )}
 
           {mode !== 'braille' && (

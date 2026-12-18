@@ -14,6 +14,30 @@
       "destination": "/api/disabled"
     },
     {
+      "source": "/api/lectures/:name/check",
+      "destination": "/api/disabled"
+    },
+    {
+      "source": "/api/lectures/:name/narrate",
+      "destination": "/api/disabled"
+    },
+    {
+      "source": "/api/lectures/:name/review",
+      "destination": "/api/disabled"
+    },
+    {
+      "source": "/api/upload-url",
+      "destination": "/api/disabled"
+    },
+    {
+      "source": "/api/config",
+      "destination": "/data/config.json"
+    },
+    {
+      "source": "/api/review",
+      "destination": "/data/review.json"
+    },
+    {
       "source": "/api/upload",
       "destination": "/api/disabled"
     },
