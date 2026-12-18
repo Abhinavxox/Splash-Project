@@ -1,0 +1,234 @@
+"""Accuracy check for slide descriptions (week 10, from prototypes/PD-accuracy-loop).
+
+Runs after a slide is described. A separate model call splits the description into claims and
+judges each claim against the slide image, so the writer does not grade its own work.
+Wrong claims trigger a rewrite (at most MAX_ROUNDS). Whatever is still not supported after the
+last round is flagged needs_human_check for SAS staff.
+
+Result, per slide: OUT_DIR/checks/page-NNN.json. The description file is rewritten only when
+a fix round changed it; the text before the fix stays in the report (description_before).
+
+All model calls go through one function, llm(system, text, schema=None, image=None, search=False),
+which returns (reply, usage). reply is a dict when a schema is given, else text. Tests pass a fake;
+gemini_llm() is the real one.
+"""
+import copy
+import datetime
+import json
+import pathlib
+import re
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import describe
+
+MAX_ROUNDS = 2
+WORKERS = 6
+
+CLAIM_SCHEMA = {"type": "object", "properties": {"claims": {"type": "array", "items": {"type": "object", "properties": {
+    "id": {"type": "string"}, "text": {"type": "string"},
+    "type": {"type": "string", "enum": ["number", "label", "relation", "math", "general"]}},
+    "required": ["id", "text", "type"]}}}, "required": ["claims"]}
+VERDICT_SCHEMA = {"type": "object", "properties": {
+    "verdict": {"type": "string", "enum": ["supported", "wrong", "not_checkable"]},
+    "evidence": {"type": "string"}}, "required": ["verdict", "evidence"]}
+
+EXTRACT_SYS = """You split a description of a lecture slide into atomic claims. One claim = one fact that can be true or false on its own (one number, one label, one relationship, one formula, one general statement). Copy the wording of the description; do not add, judge or fix anything. type: number (a quantity, dimension, count, value), label (a title, caption, or name written on the slide), relation (what connects to / points to / is inside / is computed from what), math (a formula or the meaning of a formula), general (a statement about the world or about a concept that is not read directly off the slide). Number ids c1, c2, ... Cover the whole description, including every table cell value as part of a table claim."""
+
+CHECK_SYS = """You are an independent fact checker for a lecture-slide description that a blind student will rely on. You see the slide image and ONE claim from the description. You did not write the description. Judge the claim against the slide image only.
+Checklist: (1) numbers match the slide exactly; (2) labels and titles match the text on the slide exactly; (3) relationships (what connects to / points to / is computed from what) are as drawn; (4) math is correct (recompute sums and products yourself, formula matches); (5) nothing is invented: the claim must not state anything absent from the slide; (6) a colour word that carries no meaning on the slide is meaningless, but a claim that only reports a colour that is visibly true is not wrong.
+Verdict: supported = the slide shows it; wrong = the slide contradicts it OR the claim states something that is not on the slide (invented); not_checkable = the slide neither shows nor contradicts it (for example a general fact about the world). Evidence: one or two sentences quoting what the slide shows."""
+
+WEB_SYS = """You verify ONE general (non-slide) statement from a lecture-slide description using Google Search. Give verdict supported (search results confirm it), wrong (search results contradict it) or not_checkable (cannot confirm). Reply as JSON only: {"verdict": "...", "evidence": "..."}."""
+
+REWRITE_SYS = describe.PROMPT + """
+
+You are now CORRECTING an existing description. You get the slide image, the current description (JSON) and a list of claims an independent checker found wrong, with evidence. Produce the corrected description in the same JSON structure. Rules: use only what the slide shows; fix each wrong claim to match the slide; delete anything that is not on the slide; keep everything that was correct unchanged; do not add new content; do not add colour words, objects or details that the current description does not already contain unless the checker's evidence states them."""
+
+# Numbered equation lines such as "(2)" at the end of a line, or "Eqn. (1)" in running text.
+EQUATION_RE = re.compile(r"\(\d+\)\s*$|\bEqn?s?\.?\s*\(\d+\)|\bEquation\s+\d+", re.M)
+
+
+def description_text(d):
+    out = [f"Overview: {d.get('overview', '')}"]
+    out += [f"Part: {p}" for p in d.get("parts", [])]
+    out.append(f"Relationships: {d.get('relationships', '')}")
+    out += [f"Math: {m['latex']} -- {m['spoken_context']}" for m in d.get("math", [])]
+    for t in d.get("tables", []):
+        out.append(f"Table '{t['caption']}': " + " | ".join(",".join(r) for r in t["rows"]))
+    return "\n".join(out)
+
+
+def gemini_llm(client, model=None):
+    """The real model call, with retries on transient errors."""
+    from google.genai import types
+    model = model or describe.MODELS["gemini"]
+
+    def llm(system, text, schema=None, image=None, search=False):
+        parts = ([types.Part.from_bytes(data=image, mime_type="image/png")] if image else []) + [text]
+        cfg = dict(system_instruction=system)
+        if schema:
+            cfg.update(response_mime_type="application/json", response_json_schema=schema)
+        if search:
+            cfg.update(tools=[types.Tool(google_search=types.GoogleSearch())])
+        last = ""
+        for attempt in range(3):
+            try:
+                r = client.models.generate_content(model=model, contents=parts,
+                                                   config=types.GenerateContentConfig(**cfg))
+                if r.text:
+                    u = r.usage_metadata
+                    usage = {"input_tokens": (u.prompt_token_count or 0) if u else 0,
+                             "output_tokens": ((u.candidates_token_count or 0) + (getattr(u, "thoughts_token_count", 0) or 0)) if u else 0,
+                             "search_calls": 1 if search else 0, "urls": _urls(r) if search else []}
+                    return (json.loads(r.text) if schema else r.text), usage
+            except Exception as e:  # transient API errors: wait and retry
+                last = str(e)[:200]
+                time.sleep(2 * (attempt + 1))
+        raise describe.DescribeError("model call failed: " + (last or "empty reply"))
+    return llm
+
+
+def _urls(r):
+    try:
+        return [{"title": c.web.title, "uri": c.web.uri} for c in r.candidates[0].grounding_metadata.grounding_chunks or []]
+    except Exception:
+        return []
+
+
+class Usage:
+    def __init__(self):
+        self.calls = self.tin = self.tout = self.search = 0
+
+    def add(self, u):
+        self.calls += 1
+        self.tin += u.get("input_tokens", 0)
+        self.tout += u.get("output_tokens", 0)
+        self.search += u.get("search_calls", 0)
+
+    def dict(self):
+        return {"calls": self.calls, "input_tokens": self.tin, "output_tokens": self.tout, "search_calls": self.search}
+
+
+def _call(llm, usage, *a, **k):
+    reply, u = llm(*a, **k)
+    usage.add(u)
+    return reply, u
+
+
+def extract_claims(llm, usage, desc):
+    reply, _ = _call(llm, usage, EXTRACT_SYS, f"Description:\n{description_text(desc)}", CLAIM_SCHEMA)
+    return reply["claims"]
+
+
+def check_claim(llm, usage, image, claim):
+    v, _ = _call(llm, usage, CHECK_SYS, f"Claim ({claim['type']}): {claim['text']}", VERDICT_SCHEMA, image=image)
+    v = {**v, "source": "slide", "urls": []}
+    if claim["type"] == "general" and v["verdict"] == "not_checkable":  # source first; the web only for general facts
+        text, u = _call(llm, usage, WEB_SYS, f"Statement: {claim['text']}", search=True)
+        m = re.search(r"\{.*\}", text, re.S)
+        try:
+            wv = json.loads(m.group(0))
+        except Exception:
+            wv = {"verdict": "not_checkable", "evidence": "The web reply could not be read."}
+        v = {"verdict": wv.get("verdict", "not_checkable"), "evidence": wv.get("evidence", ""),
+             "source": "web", "urls": u.get("urls", [])}
+    return v
+
+
+def check_claims(llm, usage, image, desc):
+    claims = extract_claims(llm, usage, desc)
+    with ThreadPoolExecutor(WORKERS) as ex:
+        verdicts = list(ex.map(lambda c: check_claim(llm, usage, image, c), claims))
+    return [{**c, **v} for c, v in zip(claims, verdicts)]
+
+
+def rewrite(llm, usage, image, desc, wrong):
+    lst = "\n".join(f"- {c['text']}  (checker: {c['evidence']})" for c in wrong)
+    reply, _ = _call(llm, usage, REWRITE_SYS, f"Current description JSON:\n{json.dumps(desc)}\n\nWrong claims:\n{lst}",
+                     describe.SCHEMA, image=image)
+    return reply
+
+
+def summarize(claims):
+    n = len(claims)
+    sup = sum(c["verdict"] == "supported" for c in claims)
+    wrong = sum(c["verdict"] == "wrong" for c in claims)
+    return {"n_claims": n, "n_supported": sup, "n_wrong": wrong, "n_unsure": n - sup - wrong}
+
+
+def check_slide(llm, image_path, desc, slide_text="", max_rounds=MAX_ROUNDS):
+    """Check one description. Returns the report (see module doc); the fixed description is in
+    report["final_description"] and differs from the input only if a fix round ran."""
+    image = pathlib.Path(image_path).read_bytes()
+    usage, t0 = Usage(), time.time()
+    cur, rounds = copy.deepcopy(desc), []
+    for rnd in range(max_rounds + 1):
+        claims = check_claims(llm, usage, image, cur)
+        wrong = [c for c in claims if c["verdict"] == "wrong"]
+        rounds.append({"round": rnd, "n_wrong": len(wrong), "wrong": [c["text"] for c in wrong]})
+        if not wrong or rnd == max_rounds:
+            break
+        cur = rewrite(llm, usage, image, cur, wrong)
+    flagged = [c for c in claims if c["verdict"] != "supported"]
+    reasons = []
+    if flagged:
+        reasons.append(f"{len(flagged)} claim(s) the check could not confirm from the slide")
+    # Known miss from week 9: equations written in body text were left out. Catch it, do not trust the model.
+    if EQUATION_RE.search(slide_text or "") and not cur.get("math"):
+        reasons.append("the slide text has numbered equations but the description has no formulas")
+    return {
+        "checked_at": datetime.datetime.now().isoformat(timespec="seconds"),
+        "rounds_used": len(rounds) - 1, "rounds": rounds,
+        "claims": claims, **summarize(claims),
+        "needs_human_check": bool(reasons), "reasons": reasons,
+        "changed": cur != desc, "description_before": desc if cur != desc else None,
+        "final_description": cur,
+        "usage": usage.dict(), "seconds": round(time.time() - t0, 1),
+    }
+
+
+def report_path(out_dir, page):
+    return pathlib.Path(out_dir) / "checks" / f"page-{page:03d}.json"
+
+
+def load_report(out_dir, page):
+    f = report_path(out_dir, page)
+    return json.loads(f.read_text()) if f.exists() else None
+
+
+def run_checks(llm, out_dir, pages=None, force=False, workers=3, log=None):
+    """Check every described slide of a lecture folder that has no report yet. Returns {page: report}."""
+    out = pathlib.Path(out_dir)
+    manifest = {}
+    if (out / "slides.json").exists():
+        manifest = {s["page"]: s for s in json.loads((out / "slides.json").read_text())}
+    todo = []
+    for f in sorted((out / "descriptions").glob("page-*.json")):
+        p = int(f.stem.split("-")[1])
+        if (pages is None or p in pages) and (force or not report_path(out, p).exists()):
+            todo.append(p)
+
+    def one(p):
+        df = out / "descriptions" / f"page-{p:03d}.json"
+        desc = json.loads(df.read_text())
+        rep = check_slide(llm, out / "images" / f"page-{p:03d}.png", desc, manifest.get(p, {}).get("text", ""))
+        if rep["changed"]:
+            df.write_text(json.dumps(rep["final_description"], indent=2))
+        report_path(out, p).parent.mkdir(parents=True, exist_ok=True)
+        report_path(out, p).write_text(json.dumps(rep, indent=2))
+        if log:
+            log(f"page {p} checked: {rep['n_supported']}/{rep['n_claims']} supported"
+                + (", needs a person" if rep["needs_human_check"] else ""))
+        return p, rep
+
+    with ThreadPoolExecutor(workers) as ex:
+        return dict(ex.map(one, todo))
+
+
+def summary(report):
+    """The short form shown in the slide list and the badge."""
+    if not report:
+        return None
+    keys = ("n_claims", "n_supported", "n_wrong", "n_unsure", "needs_human_check", "reasons", "rounds_used", "changed")
+    return {k: report.get(k) for k in keys}

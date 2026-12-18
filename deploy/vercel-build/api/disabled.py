@@ -2,8 +2,9 @@
 import json
 from http.server import BaseHTTPRequestHandler
 
-MSG = ("This works only on the laptop version of Lectern: it needs liblouis, poppler and pandoc, "
-       "which this website does not have. The braille file and slides already made are available here.")
+MSG = ("This works only on the laptop version of Lectern: it needs liblouis, poppler, pandoc, ffmpeg and "
+       "long-running model calls, which this website does not have. The braille file, checks and narration "
+       "already made are available here.")
 
 
 class handler(BaseHTTPRequestHandler):

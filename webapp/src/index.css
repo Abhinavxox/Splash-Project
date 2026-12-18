@@ -160,3 +160,35 @@ th { font-weight: 600; color: var(--muted); }
 .examples ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .4rem; align-items: flex-start; }
 .chip { background: transparent; color: var(--ink); border: 1px solid var(--line); text-align: left; font-size: .95rem; min-height: 2.4rem; }
 .chip:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+
+/* Week 10: accuracy badge, Listen, Review, upload kinds */
+.check-badge { border-left: 3px solid var(--line); padding: .1rem 0 .1rem 1rem; margin: 0 0 1.25rem; }
+.check-badge.ok { border-left-color: var(--accent); }
+.check-badge.warn { border-left-color: var(--bad); }
+.check-badge p { margin: .2rem 0; }
+.check-badge.warn .check-line { color: var(--bad); }
+.reasons { margin: .2rem 0; padding-left: 1.2rem; color: var(--muted); }
+.claims { padding-left: 1.4rem; margin: .5rem 0; }
+.claims li { margin: .5rem 0; }
+.claims p { margin: .1rem 0; }
+.evidence { color: var(--muted); font-size: .9rem; }
+.verdict { font-weight: 700; }
+.verdict.wrong { color: var(--bad); }
+.transcript { padding-left: 1.4rem; }
+.transcript li { margin: .5rem 0; padding-left: .4rem; border-left: 3px solid transparent; }
+.transcript li[aria-current="true"] { border-left-color: var(--ink); font-weight: 600; }
+.player { border-top: 1px solid var(--line); }
+.player .row { margin-top: .6rem; }
+.review h1 { margin-bottom: .5rem; }
+.review-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.review-list > li { border-bottom: 1px solid var(--line); padding: .7rem 0; }
+.review-list .t { font-weight: 600; }
+.review-list .m { color: var(--muted); font-size: .9rem; }
+.empty { color: var(--muted); }
+.editor { margin-top: 2.5rem; border-top: 2px solid var(--ink); padding-top: .5rem; max-width: 42rem; }
+.edit-form { display: grid; gap: .5rem; }
+.edit-form textarea { font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--muted); border-radius: 6px; padding: .5rem .6rem; width: 100%; }
+.kinds { border: 0; padding: 0; margin: 0 0 .8rem; display: flex; gap: .4rem 1.5rem; flex-wrap: wrap; }
+.kinds legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
+.radio, .check-inline { font-weight: 400; display: inline-flex; gap: .4rem; align-items: center; min-height: 2.4rem; }
+.radio input, .check-inline input { width: 1.2rem; height: 1.2rem; }

@@ -41,6 +41,20 @@ Rules:
 - tables: every grid of values, row by row.
 - If the slide is text only with no meaningful visual, set has_visual to false and leave parts, relationships, math and tables empty."""
 
+# Extra rules for other inputs (week 10, from prototypes/PB-input-formats). "slide" adds nothing.
+EXTRA = {
+    "slide": "",
+    "paper": """
+
+This page comes from a research paper, not a slide.
+- Equations count as math even when they sit inside running text or are numbered on their own line (for example "Eqn. (1)"). Put every equation in math as LaTeX with one plain sentence of context, even when the rest of the page is only text.
+- Set has_visual to true if the page has a figure, a table or an equation. Set it to false only if the page has none of them.
+- For a figure, read the caption, axis labels, legend and every labelled value exactly; do not invent values you cannot read.""",
+    "video": """
+
+This image is one frame of a lecture video, and the text layer holds the captions spoken around that moment. Describe only what is visible and what the captions do not already say. Set has_visual to false if the frame only shows a speaker or a title with no teaching content.""",
+}
+
 SCHEMA = {
     "type": "object",
     "properties": {
@@ -107,7 +121,7 @@ def load_backend():
     raise SystemExit(f"unknown SPLASH_BACKEND {BACKEND!r}; use gemini or claude")
 
 
-def _gemini(client, image, slide_text):
+def _gemini(client, image, slide_text, kind="slide"):
     from google.genai import errors, types
     try:
         r = client.models.generate_content(
@@ -115,7 +129,7 @@ def _gemini(client, image, slide_text):
             contents=[types.Part.from_bytes(data=image, mime_type="image/png"),
                       f"Text layer of this slide (may be empty or incomplete):\n{slide_text}"],
             config=types.GenerateContentConfig(
-                system_instruction=PROMPT,
+                system_instruction=PROMPT + EXTRA[kind],
                 response_mime_type="application/json",
                 response_json_schema=SCHEMA,
             ),
@@ -130,7 +144,7 @@ def _gemini(client, image, slide_text):
     return r.text, {"input_tokens": u.prompt_token_count or 0, "output_tokens": out_tokens}
 
 
-def _claude(client, image, slide_text):
+def _claude(client, image, slide_text, kind="slide"):
     import base64
     import anthropic
     try:
@@ -141,7 +155,7 @@ def _claude(client, image, slide_text):
             # On a policy decline, the API retries on a fallback model in the same call.
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
-            system=PROMPT,
+            system=PROMPT + EXTRA[kind],
             messages=[{"role": "user", "content": [
                 {"type": "image", "source": {"type": "base64", "media_type": "image/png",
                                              "data": base64.standard_b64encode(image).decode()}},
@@ -162,14 +176,15 @@ def _claude(client, image, slide_text):
     return text, {"input_tokens": response.usage.input_tokens, "output_tokens": response.usage.output_tokens}
 
 
-def describe(client, image_path, slide_text, cache_path):
-    """Return (description dict, usage dict). Uses the cache when present."""
+def describe(client, image_path, slide_text, cache_path, kind="slide"):
+    """Return (description dict, usage dict). Uses the cache when present.
+    kind: "slide" (default), "paper" or "video" (frame plus captions); see EXTRA."""
     cache_path = pathlib.Path(cache_path)
     if cache_path.exists():
         return json.loads(cache_path.read_text()), {"input_tokens": 0, "output_tokens": 0}
     image = pathlib.Path(image_path).read_bytes()
     call = _gemini if BACKEND == "gemini" else _claude
-    text, usage = call(client, image, slide_text)
+    text, usage = call(client, image, slide_text, kind)
     try:
         result = json.loads(text)
     except json.JSONDecodeError as e:
