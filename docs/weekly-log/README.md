@@ -9,7 +9,7 @@ One file per production week, rebuilt with the team from evidence. How to work o
 | 4 | Oct 8–14 | | week-04.md | Draft |
 | 5 | | Expert review | week-05.md | Draft |
 | 6 | | | week-06.md | Draft |
-| 7 | | | week-07.md | To review |
+| 7 | | | week-07.md | Draft |
 | 5 | Oct 15–21 | Reading week | | |
 | 6 | Oct 22–28 | Expert Review 2 (Oct 28) | | |
 | 7 | Oct 29–Nov 4 | | | |
