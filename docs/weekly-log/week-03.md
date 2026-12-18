@@ -26,16 +26,17 @@ In week 3 the team started on a new idea, proposed by Abhinav: what problems do 
 ## Checklist mapping (what week 3 should have covered)
 | Checklist item | Requirement | Covered by what you said? | Status |
 |---|---|---|---|
-| P3-01/P3-02 | Team of 4, mixity and parity | Partly: team was formed | Partial: no record of members or dates |
+| P3-01 | Team of 4 | Yes | Done (member briefs) |
+| P3-02 | Mixity and parity (gender, junior/senior) where possible | **Not mentioned** | Missing: say who, and why it was or wasn't possible |
 | P3-03 | One team leader | Yes: Abhinav | Done |
 | P3-04 | Team composition justified by project needs | Partly: 2 team players + 1 coordinator/vice lead | Missing a file (team charter) |
 | P3-05/P3-06 | Roles, governance, working agreements, decision process | No: "assigned as the project progressed" | Missing |
 | P1-15 | Start from the problem, not the product | Yes: "what issues do blind students face" | Done in later docs; week 3 trace missing |
 | P1-16/P1-17 | Problem documented: what, who, where, why, how we know | Not yet (that was week 4+) | Partial |
-| P3-45 to P3-49 | ER1 (Oct 9): present state, LOs visible, expert questions, blind spots, decide trajectory | **Not mentioned** | Unknown |
-| P3-52 | ER1 team progress report | **Not mentioned** | Unknown |
+| P3-46, P3-47 | ER1 (Oct 9): present the state of the problem and evidence; show which Learning Outcomes are visible | **Not mentioned** | Partial / Missing |
+| P3-52 | ER1 team progress report | **Not mentioned**. `docs/Progress Report 01.md` exists but is dated Oct 25 | Partial: confirm what was submitted on Oct 9 |
 | P3-58 to P3-61 | ER1 reflective report, one per member | **Not mentioned** | Missing in repo |
-| P3-14+ (rubrics) | Team quality criteria | Not mentioned | Missing |
+| P3-11 to P3-15 (rubrics) | Team quality criteria | Not mentioned | Missing |
 
 **Is week 3 done? No.** Missing: (1) any dated trace of the idea; (2) team charter with roles and why each member; (3) what was submitted for ER1, both the progress report and the four reflections; (4) each member's view.
 
