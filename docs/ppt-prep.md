@@ -1,0 +1,17 @@
+# Presentation prep (running notes)
+
+Deck: https://claude.ai/artifact/A7Tsri53bwrARTtcuMvyGB. Slide-by-slide plan: `defense-deck-plan.md`. This file collects, week by week, what is worth saying on a slide and what proves it. Only items with a file in the Evidence column go on a slide.
+
+| Week | Point to make | Slide (id) | Evidence | Ready? |
+|---|---|---|---|---|
+| 1–2 | We started on another idea; feedback showed no real problem, so we changed | history | decisions-log.md Oct 7 | Yes (one line) |
+| 3 | The idea came from the lead: what problems do blind students face? | history | Needs a dated trace | No |
+| 3 | Team: lead + two team players + coordinator / vice lead; roles added as the project grew | (new) team | Needs team-charter.md | No |
+| 4 | Deep dive: Monarch, AI read-aloud tools, dependence on SAS | problem / sysmap | assistive-tech-and-scope.md (sources to add) | Partly |
+| 4 | Hypotheses W4-H1 to H4 before building anything | method | week-04.md; hypotheses-final.md (to write) | No |
+| 4 | Scope we saw and didn't take (video, exams, instructor training…) | whynot | assistive-tech-and-scope.md §2 | Partly |
+| 4 | Changed goal: not saving instructors time (that is a training problem), but student access | history | Needs the date and evidence of the change | No |
+
+## Slides to add or change
+- A **team** slide: roles, why each person, how roles changed. Needs team-charter.md.
+- On **history**: add "week 4 hypotheses" and "instructor time → student access".
