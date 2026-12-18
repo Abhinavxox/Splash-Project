@@ -11,6 +11,19 @@ Built Dec 18, 2026 from `docs/course/splash-guide.html`. Four reviewers each che
 - Git shows 57 commits by Abhinav, 1 by Shrijana and 0 by Aakriti and Khemraj. Each person must commit their own work.
 - The defense date conflicts: the final plan says Dec 2, the demo plan says Dec 21. Record who agreed to the move.
 
+## Progress from the weekly log
+
+Update this table every time a week file is written. Status changes only when a file proves the item. A reconstructed statement can add context, but it doesn't change the status.
+
+| Date | Week file | Items touched | Status change | Why |
+|---|---|---|---|---|
+| Dec 18 | week-01-02.md | P3-03 (team leader), P3-04 (team composition) | None | Team formation is stated by the lead; no charter or dated record yet |
+| Dec 18 | week-03.md | P1-15, P1-16 (start from problem, real users) | None | The idea's start is stated; no dated trace from week 3 yet |
+| Dec 18 | week-04.md | P1-06 (uncertainty), P1-17 (well-defined problem), P4-16 (assumptions grounded in evidence), P3-41 (information behind decisions) | None | Hypotheses W4-H1 to H4 are now written down, but reconstructed. To move to Done, they need dated notes from that week and a final status for each in `docs/hypotheses-final.md` |
+| Dec 18 | week-03/04 | P3-04, P3-05 (roles) | None | Lead recruited 2 team players and 1 coordinator/vice lead; other roles were assigned later. Needs `docs/team-charter.md` with names and dates |
+
+**Since Dec 18: 0 items moved to Done.**
+
 ## To-do by owner
 
 ### Abhinav (45)

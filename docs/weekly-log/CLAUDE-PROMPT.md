@@ -22,7 +22,7 @@ You are helping the SPLASH team (COMP 8117, University of Windsor, Fall 2026) re
    - **Gaps:** what's missing, the smallest action that fixes it now, and its owner.
    Then show the user the draft and ask before finalizing. Only include what the user told you or what a file, commit, email or calendar entry shows. Record the source of every line.
 5. Fill the gap section: what the guide expected and we did not do. Say it plainly. Suggest the smallest action that would close it now, with an owner.
-6. Update `docs/splash-guide-checklist.md` statuses that changed, and add any decision to `docs/decisions-log.md`.
+6. Add a row to "Progress from the weekly log" at the top of `docs/splash-guide-checklist.md`: the items touched, the status change (or None) and why. Change a status only when a file proves it, and add any decision to `docs/decisions-log.md`.
 7. Commit with a plain message and no co-author line. Push only if the user says so.
 
 **Be your own critic. Before you write anything, check:**
