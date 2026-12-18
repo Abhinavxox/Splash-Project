@@ -11,6 +11,8 @@ Built Dec 18, 2026 from `docs/course/splash-guide.html`. Four reviewers each che
 - Git shows 57 commits by Abhinav, 1 by Shrijana and 0 by Aakriti and Khemraj. Each person must commit their own work.
 - The defense date conflicts: the final plan says Dec 2, the demo plan says Dec 21. Record who agreed to the move.
 
+**Open questions (what should be clear and isn't):** see `weekly-log/open-questions.md` (27 items, top 5 first).
+
 ## Progress from the weekly log
 
 Update this table every time a week file is written. Status changes only when a file proves the item. A reconstructed statement can add context, but it doesn't change the status.
