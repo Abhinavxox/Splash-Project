@@ -10,7 +10,7 @@ Written Dec 18, 2026, from general knowledge, to support the week 4 research. **
 | Refreshable braille displays | HumanWare Brailliant, Focus, Orbit Reader | One line of braille cells, driven by the screen reader | Same as the screen reader: only text it is given | |
 | Multi-line braille tablets | **APH Monarch** (APH + HumanWare) | Several lines of braille plus tactile graphics; reads BRF, eBraille, PDF, images | Graphics show as raised shapes, but labels and meaning still need a person or a description | |
 | Braille notetakers | BrailleNote Touch | Braille keyboard and display with apps for notes and documents | Note taking, not access to visuals | |
-| Braille embossers and translation | Index, ViewPlus embossers; Duxbury, liblouis | Print braille on paper; translate text to braille | Needs text first; math needs Nemeth or UEB technical | |
+| Braille embossers and translation | Index, ViewPlus embossers; Duxbury, liblouis | Print standard braille documents on paper (students use these printouts, per lead Dec 18); translate text to braille | Needs text first; math needs Nemeth or UEB technical | |
 | Tactile graphics | Swell paper, PIAF, 3D printing | Raised diagrams | Made by hand by specialists; slow; labels must be braille | |
 | AI and camera apps | Be My Eyes / Be My AI, Seeing AI, Envision, Google Lookout | Describe photos and read printed text with a camera or file | Tuned for everyday photos; not checked for technical diagrams or values | |
 | Human help apps | Be My Eyes volunteers, Aira | A sighted person describes through video | Depends on a person; privacy | |
