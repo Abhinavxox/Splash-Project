@@ -16,6 +16,8 @@ interface Props {
   onBack: () => void
 }
 
+const ICONS: Record<Mode, string> = {'explain': '<path d="M4 5h16M4 10h16M4 15h10"/>', 'ask': '<path d="M5 5h14v10H10l-4 4v-4H5z"/>', 'listen': '<path d="M4 14v-4h3l5-4v12l-5-4zM16 9a4 4 0 0 1 0 6"/>', 'braille': '<circle cx="8" cy="6" r="1.5"/><circle cx="16" cy="6" r="1.5"/><circle cx="8" cy="12" r="1.5"/><circle cx="16" cy="18" r="1.5"/>'}
+
 const MODES: { id: Mode; label: string }[] = [
   { id: 'explain', label: 'Explain' },
   { id: 'ask', label: 'Ask' },
@@ -49,7 +51,7 @@ export function LectureView({ name, page, mode, settings, onNavigate, onBack }: 
   }, [moved, mode, current?.page])
 
   if (error) return <p className="error" role="alert">{error}</p>
-  if (!lecture || !current) return <p role="status">Loading lecture…</p>
+  if (!lecture || !current) return <p className="state loading" role="status">Loading lecture…</p>
 
   const idx = slides.indexOf(current)
   const go = (p: number | null, m: Mode) => { setMoved(true); onNavigate(p, m) }
@@ -66,6 +68,7 @@ export function LectureView({ name, page, mode, settings, onNavigate, onBack }: 
               <li key={m.id}>
                 <a href={lectureHash(name, current.page, m.id)} aria-current={mode === m.id ? 'page' : undefined}
                   onClick={(e) => { e.preventDefault(); go(current.page, m.id) }}>
+                  <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: ICONS[m.id] }} />
                   {m.label}
                 </a>
               </li>
