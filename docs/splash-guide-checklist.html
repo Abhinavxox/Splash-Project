@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>SPLASH guide checklist</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="/dev/null" />
+<style>body{font:10.5pt/1.5 system-ui,sans-serif;max-width:none;margin:1.5rem;color:#1a1a1a}table{border-collapse:collapse;font-size:8.5pt;width:100%}td,th{border:1px solid #ddd;padding:4px 6px;vertical-align:top}th{background:#f3f2ee}h2{border-top:2px solid #222;padding-top:.5rem}</style></head>
+<body>
+<header id="title-block-header">
+<h1 class="title">SPLASH guide checklist</h1>
+</header>
+<h1 id="splash-guide-checklist-every-requirement-with-our-status">SPLASH
+guide checklist: every requirement, with our status</h1>
+<p>Built Dec 18, 2026 from <code>docs/course/splash-guide.html</code>.
+Four reviewers each checked one part of the guide, line by line, against
+this repo. Statuses are strict: <strong>Done</strong> only if a file
+shows it.</p>
+<p><strong>154 items: 18 Done · 90 Partial · 46 Missing.</strong> Guide
+line numbers are approximate. Rows marked Partial or Missing are the
+to-do list.</p>
+<p><strong>Notes from the review:</strong></p>
+<ul>
+<li>The working release has only run on public slides (CS231n, Georgia
+Tech). The guide asks for real data, so at least one UWindsor lecture is
+needed.</li>
+<li>M2 (blind or low vision participants) has 0 participants. Without
+it, defense point 5 ("removes the problem") has no observed
+evidence.</li>
+<li>The cost register, team rubric, competency map, scaling strategy and
+all 16 reflective reports are missing or blank templates.</li>
+<li>Git shows 57 commits by Abhinav, 1 by Shrijana and 0 by Aakriti and
+Khemraj. Each person must commit their own work.</li>
+<li>The defense date conflicts: the final plan says Dec 2, the demo plan
+says Dec 21. Record who agreed to the move.</li>
+</ul>
+<h2 id="to-do-by-owner">To-do by owner</h2>
+<h3 id="abhinav-45">Abhinav (45)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />P1-03 (Partial): Make engineering
+reasoning and supporting evidence visible → Several evidence rows still
+"To get" in system-analysis.md; deck values still in
+[brackets]</label></li>
+<li><label><input type="checkbox" />P1-10 (Partial): Identify resources,
+evaluate cost and availability, monitor use, justify against value →
+Hours logged (docs/daily-log.md header only), rate decision, API spend;
+docs/cost-tracking.md absent</label></li>
+<li><label><input type="checkbox" />P1-20 (Partial): Understand the
+system before deciding what to build (web/app/model may be one element)
+→ Why intervention at student end rather than instructor/SAS end, and
+what was given up (audit C3)</label></li>
+<li><label><input type="checkbox" />P1-22 (Partial): Locate mechanism
+where problem is produced, not just the symptom → Explicit mechanism
+statement ("slide author never encodes meaning; SAS per request") is in
+the audit gap list, supported by scan data only; instructor view
+missing</label></li>
+<li><label><input type="checkbox" />P1-23 (Partial): Define where
+computation alters the mechanism and what evidence shows it worked →
+Evidence of working not collected (M1 scoring, M2 sessions; results/
+absent)</label></li>
+<li><label><input type="checkbox" />P1-25 (Partial): Trace problem
+through value chain and causal structure to an intervention point
+computing can act on → Explicit value-chain text (resources, information
+transformations, where value is blocked); no instructor/SAS evidence for
+upstream links</label></li>
+<li><label><input type="checkbox" />P2-01 (Partial): Treat computing as
+modelling/computation to support decisions, not just building UI/DB → No
+explicit statement of what is modelled, computed, automated and
+why</label></li>
+<li><label><input type="checkbox" />P2-02 (Partial): Walk the chain
+Observe, Model, Represent, Compute, Intervene, Measure effect → Write
+the six-step mapping as a file or slide; "measure effect" step has no
+user data (M2 = 0 participants)</label></li>
+<li><label><input type="checkbox" />P2-03 (Partial): Decide what to
+model, which info is relevant, what to compute, what to automate → One
+short justification of each choice incl. what was NOT automated (e.g. no
+Nemeth, no fine-tuning)</label></li>
+<li><label><input type="checkbox" />P2-14 (Partial): Do not hand off the
+hard part to another organisation; manage resource limits explicitly →
+Core step is Gemini; need to show our own contribution with M1 numbers;
+resource limits not quantified</label></li>
+<li><label><input type="checkbox" />P2-21 (Partial): Define "working
+release": operationally complete in claimed scope, exercisable under
+real conditions → Website is read-mostly with pre-built JSON
+(deploy/README.md), so the live URL does not meet release item 1 (any
+PDF upload); laptop path does. Claim must name which one</label></li>
+<li><label><input type="checkbox" />P2-22 (Partial): Scope may be narrow
+but demonstrated behaviour must be real; reduce scope rather than
+promise → Strip future-tense claims (braille checked by a reader,
+Brightspace plug-in) from deck/docs</label></li>
+<li><label><input type="checkbox" />P2-23 (Partial): Final claims rely
+on real data/integrations/conditions, not prototype or promise → NOT yet
+run on UWindsor course slides; research/test-set/ does not exist;
+20-slide M1 set (&gt;=10 UWindsor) not built; no screen-reader
+(VoiceOver/NVDA) walk-through; no real student use</label></li>
+<li><label><input type="checkbox" />P3-02 (Missing): Mixity and parity
+where possible (gender, junior/senior) → One line on composition
+(gender/seniority) in charter</label></li>
+<li><label><input type="checkbox" />P3-04 (Missing): Team composition
+justified by project needs (expertise, roles, workload, coordination,
+constraints) → Paragraph: who brings which skill and why 4
+people</label></li>
+<li><label><input type="checkbox" />P3-05 (Partial): Roles defined →
+Roles existed only from Nov 25; say so; fold into charter</label></li>
+<li><label><input type="checkbox" />P3-06 (Missing): Internal governance
+and working agreements → Short team charter (how we decide, what if a
+task slips)</label></li>
+<li><label><input type="checkbox" />P3-09 (Partial): Documentation
+strategy → daily-log.md is empty (header only); no stated
+strategy</label></li>
+<li><label><input type="checkbox" />P3-10 (Partial): Coordination
+mechanisms (technical responsibilities, communication) → No minutes
+recorded; charter missing</label></li>
+<li><label><input type="checkbox" />P3-31 (Missing): Competency:
+Organize large-scale teams: which artifact(s)/LO show it → Add to
+competency-evidence.md with LO code and reasoning (no mapping
+exists)</label></li>
+<li><label><input type="checkbox" />P3-34 (Partial): Competency: Adapt
+knowledge to new contexts: which artifact(s)/LO show it → Add to
+competency-evidence.md with LO code and reasoning (no mapping
+exists)</label></li>
+<li><label><input type="checkbox" />P3-37 (Partial): Competency:
+Distinguish engineering from development: which artifact(s)/LO show it →
+Add to competency-evidence.md with LO code and reasoning (no mapping
+exists)</label></li>
+<li><label><input type="checkbox" />P3-38 (Partial): Competency: Model
+formally: which artifact(s)/LO show it → Add to competency-evidence.md
+with LO code and reasoning (no mapping exists)</label></li>
+<li><label><input type="checkbox" />P3-43 (Partial): How approach
+evolved when environment contradicted assumptions → Tie each pivot to
+what was learned (gap-audit I3)</label></li>
+<li><label><input type="checkbox" />P3-44 (Partial): Team itself
+approaches teaching team, exposes uncertainties, seeks feedback →
+Feedback -&gt; action table (gap-audit L1)</label></li>
+<li><label><input type="checkbox" />P3-46 (Partial): Use 3 scheduled
+milestones: present current state of problem, project, evidence → Commit
+ER3; final closure</label></li>
+<li><label><input type="checkbox" />P3-49 (Partial): Decide whether
+trajectory should change → Document decision after each ER</label></li>
+<li><label><input type="checkbox" />P3-50 (Partial): Team-defined
+internal milestones (beyond the 3), met/missed recorded → Record
+outcomes</label></li>
+<li><label><input type="checkbox" />P3-51 (Missing): Additional expert
+reviews requested when useful → State honestly if none</label></li>
+<li><label><input type="checkbox" />P3-52 (Partial): Team Progress
+Report at ER1 → Cannot change submitted; note in final</label></li>
+<li><label><input type="checkbox" />P3-53 (Partial): Team Progress
+Report at ER2 → Same</label></li>
+<li><label><input type="checkbox" />P3-54 (Partial): Team Progress
+Report at ER3 → Finalize and commit; cover drift, residual risk, impact
+readiness</label></li>
+<li><label><input type="checkbox" />P3-57 (Partial): Progress report not
+advertising progress; inspectable → Keep honest tone</label></li>
+<li><label><input type="checkbox" />P3-58 (Missing): Individual
+reflective report: Abhinav, ER1 → Write docs/reflections/abhinav-er1.md
+from README template; copy Brightspace submission if one
+exists</label></li>
+<li><label><input type="checkbox" />P3-62 (Missing): Individual
+reflective report: Abhinav, ER2 → Write docs/reflections/abhinav-er2.md
+from README template; copy Brightspace submission if one
+exists</label></li>
+<li><label><input type="checkbox" />P3-66 (Missing): Individual
+reflective report: Abhinav, ER3 → Write docs/reflections/abhinav-er3.md
+from README template; copy Brightspace submission if one
+exists</label></li>
+<li><label><input type="checkbox" />P3-70 (Missing): Individual
+reflective report: Abhinav, Final → Write
+docs/reflections/abhinav-final.md from README template; copy Brightspace
+submission if one exists</label></li>
+<li><label><input type="checkbox" />P4-06 (Partial): Intervention point
+and scope follow from analysis of the larger system, not a predetermined
+idea → Gap audit lists C1-C4, E8 as open "evidence rows"; the file is
+written but evidence rows still open. Needs a link from each choice
+(student end, HTML, no tagged PDF) to a log entry</label></li>
+<li><label><input type="checkbox" />P4-07 (Partial): Computational
+intervention is feasible under intended conditions → Never run on
+UWindsor slides or a student's own device and screen reader. Privacy:
+real student files would go to Google; not cleared with SAS or the
+privacy office (<code>docs/ai-use-disclosure.md</code> section
+3)</label></li>
+<li><label><input type="checkbox" />P4-08 (Partial): Working release
+demonstrated in operation → Release items 1-5 of
+<code>impact-criteria-and-release.md</code> section 2 not evidenced as
+done: no <code>v1.0</code> tag verified, hand-written
+<code>slides.json</code> still in <code>prototype/</code>, upload only
+works on laptop (disabled on Vercel). Backup demo video not in repo.
+Demo has no VoiceOver rehearsal on record</label></li>
+<li><label><input type="checkbox" />P4-09 (Partial): Demo uses relevant
+data, integrations, users, dependencies, operating conditions behind the
+claims → Data is public CS231n slides, not UWindsor. No real user in the
+loop. Braille: no braille reader has checked it (deck plan slide 14).
+Limit demo claims to what was run</label></li>
+<li><label><input type="checkbox" />P4-11 (Missing): Explain how
+process, controls, trade-offs, resources, uncertainty, constraints
+shaped quality and outcomes → No hours, no rate decision, no API cost.
+M4 cost per lecture is "n/a" (<code>prototype/runs.csv</code>). No
+<code>docs/cost-tracking.md</code>, no hypotheses-final, no
+risks-and-limits file. Slide <code>costs</code> must not be shown with
+brackets</label></li>
+<li><label><input type="checkbox" />P4-19 (Partial): Product quality,
+15%, group: originality, operational completeness, fitness, documented
+impact, resolves problem in scope → Originality argument must show
+engineering around Gemini (layered prompt, accuracy tests, scope
+limits); documented impact is open (P4-12). Real-context fitness
+unproven</label></li>
+<li><label><input type="checkbox" />P4-23 (Partial): Calendar: ER1 Oct
+9, ER2 Oct 28, ER3 Nov 18, defense Dec 2-9; no late penalty → Final
+defense moved to Dec 21 per <code>docs/demo-dec21-plan.md</code>; no
+file records who approved that date. ER3 draft was untracked per gap
+audit. Confirm slot and update the run sheet in
+<code>docs/final-plan-to-defense.md</code></label></li>
+<li><label><input type="checkbox" />P4-25 (Missing): Disclose
+collaboration between teams → Write what collaboration occurred (e.g.
+other teams, classmates supplying PDFs) or "None". Nobody has stated
+it</label></li>
+</ul>
+<h3 id="aakriti-40">Aakriti (40)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />P1-01 (Partial): Investigate a real
+situation, decide where software can intervene, build an approach,
+gather evidence, observe consequences → Observed consequences missing:
+M2 has 0 participants</label></li>
+<li><label><input type="checkbox" />P1-05 (Partial): Determine where
+software creates change, formulate a response, and show by evidence it
+had the intended effect → Effect not shown with users: M2 results
+absent; research/study/ results not found</label></li>
+<li><label><input type="checkbox" />P1-11 (Partial): Document the
+problem, trace source through the larger system, declare scope, show
+intervention changes it → Intervention change not demonstrated (M2);
+student voice not summarized</label></li>
+<li><label><input type="checkbox" />P1-12 (Partial): Define impact,
+observable criteria, baseline, collect evidence, show change in real
+context → Evidence collection: M2 0 participants; results/summary.md
+absent. Fallback rule exists: claim M1, M3, M4, Q1 only</label></li>
+<li><label><input type="checkbox" />P1-14 (Partial): Show how the six
+responsibilities relate coherently (not six separate deliverables) → No
+traceability table (docs/traceability.md absent); docs/team-rubric.md
+absent</label></li>
+<li><label><input type="checkbox" />P1-16 (Partial): Real users in a
+real context; document it exists (plausibility not enough) → First-hand
+blind student voice: 2026-11-30 ACB and NABS replies exist as files but
+not yet summarized; no UWindsor scan
+(research/pdf-scan/uwindsor-results.md absent)</label></li>
+<li><label><input type="checkbox" />P1-17 (Partial): Make clear: what,
+who affected, where in system, what sustains it, how you know it is real
+→ "Why it happens" has assumption (instructor workload); needs one
+instructor view; student words</label></li>
+<li><label><input type="checkbox" />P1-23 (Partial): Define where
+computation alters the mechanism and what evidence shows it worked →
+Evidence of working not collected (M1 scoring, M2 sessions; results/
+absent)</label></li>
+<li><label><input type="checkbox" />P2-05 (Partial): Build a software
+intervention for real users/stakeholders on a real documented problem;
+define impact and criteria; evidence throughout → Confirm criteria were
+actually frozen (commit + decisions-log row); collect
+evidence</label></li>
+<li><label><input type="checkbox" />P2-06 (Missing): By defense show
+problem removed/reduced to threshold in the REAL target context, no
+hypothetical conditions, plus a credible scaling strategy → M2 sessions
+with blind/low-vision users or an honest "not met" statement per impact
+file sec 4; results-vs-threshold table; written scaling strategy (only
+plans/mentions in docs, no dedicated strategy file found)</label></li>
+<li><label><input type="checkbox" />P2-07 (Partial): Address a real,
+documented problem → First-hand blind student voice: Nov 30 ACB/NABS
+replies untracked and not summarised;
+research/interviews/2026-11-24-sas.md not confirmed to
+exist</label></li>
+<li><label><input type="checkbox" />P2-15 (Partial): Define success
+before claiming it, criteria able to challenge expectations → No file
+shows the freeze happened (decisions-log "Criteria frozen" row not
+verified); thresholds met/unmet vs results not recorded</label></li>
+<li><label><input type="checkbox" />P2-23 (Partial): Final claims rely
+on real data/integrations/conditions, not prototype or promise → NOT yet
+run on UWindsor course slides; research/test-set/ does not exist;
+20-slide M1 set (&gt;=10 UWindsor) not built; no screen-reader
+(VoiceOver/NVDA) walk-through; no real student use</label></li>
+<li><label><input type="checkbox" />P3-11 (Missing): Team defines own
+rubrics for evaluated dimensions → Write weak/acceptable/strong rubric
+for product, method, impact</label></li>
+<li><label><input type="checkbox" />P3-12 (Missing): Rubric explains why
+criteria appropriate → Rationale section in rubric file</label></li>
+<li><label><input type="checkbox" />P3-13 (Missing): Rubric states
+quality model it embodies → Quality model paragraph</label></li>
+<li><label><input type="checkbox" />P3-14 (Missing): Rubric states what
+evidence can test the criteria → Link each rubric dimension to
+evidence</label></li>
+<li><label><input type="checkbox" />P3-15 (Missing): Rubric states
+limitations and trade-offs of criteria → Limitations
+section</label></li>
+<li><label><input type="checkbox" />P3-16 (Partial): Validation criteria
+defined before result known → Verify freeze row in decisions-log; add
+process/code criteria</label></li>
+<li><label><input type="checkbox" />P3-17 (Partial): Judgment from
+evidence: claim, criteria, evidence, method, reasoning (not 'we think
+this is good') → Write results/summary.md against thresholds; M2 has 0
+participants</label></li>
+<li><label><input type="checkbox" />P3-18 (Missing): Confront team
+rubric with teaching-team rubric (compare quality models) → Comparison
+table</label></li>
+<li><label><input type="checkbox" />P3-19 (Missing): Identify agreements
+and disagreements; what each emphasizes or omits → Part of
+comparison</label></li>
+<li><label><input type="checkbox" />P3-20 (Missing): Justify retain /
+revise / reject for own criteria → Verdict per criterion</label></li>
+<li><label><input type="checkbox" />P3-21 (Partial): Evidence of
+competence: observable artifacts/decisions/measurements, each explained
+(not artifact existence alone) → Write competency evidence
+map</label></li>
+<li><label><input type="checkbox" />P3-23 (Partial): LOs for the 7
+assessed competencies (ASE A.1,B.1,C.1,D.1,F.1,G.1,I.1) visible across
+the project → Map each LO to artifact</label></li>
+<li><label><input type="checkbox" />P3-24 (Partial): Competency: Apply a
+scientific method: which artifact(s)/LO show it → Add to
+competency-evidence.md with LO code and reasoning (no mapping
+exists)</label></li>
+<li><label><input type="checkbox" />P3-45 (Partial): Do not treat lack
+of instructor objection as validation / team owns decisions → Do not
+cite instructor feedback as proof in report or slides</label></li>
+<li><label><input type="checkbox" />P3-47 (Missing): Show which
+LOs/competencies are observable at each milestone → Add LO table to
+ER3/final</label></li>
+<li><label><input type="checkbox" />P3-56 (Partial): Progress report
+traces evolution: scope, stakeholders, assumptions, requirements,
+architecture, resources, schedule, risks, experiments, evidence, costs,
+outcomes → Create planned files</label></li>
+<li><label><input type="checkbox" />P3-60 (Missing): Individual
+reflective report: Aakriti, ER1 → Write docs/reflections/aakriti-er1.md
+from README template; copy Brightspace submission if one
+exists</label></li>
+<li><label><input type="checkbox" />P3-64 (Missing): Individual
+reflective report: Aakriti, ER2 → Write docs/reflections/aakriti-er2.md
+from README template; copy Brightspace submission if one
+exists</label></li>
+<li><label><input type="checkbox" />P3-68 (Missing): Individual
+reflective report: Aakriti, ER3 → Write docs/reflections/aakriti-er3.md
+from README template; copy Brightspace submission if one
+exists</label></li>
+<li><label><input type="checkbox" />P3-72 (Missing): Individual
+reflective report: Aakriti, Final → Write
+docs/reflections/aakriti-final.md from README template; copy Brightspace
+submission if one exists</label></li>
+<li><label><input type="checkbox" />P4-03 (Partial): Problem is real:
+documented with evidence → The anonymized SAS summary
+<code>research/interviews/2026-11-24-sas.md</code> is not in the repo.
+Outreach counts (about 8 orgs, 10 individuals) have no sent-email log
+(<code>docs/demo-dec21-plan.md</code>). Survey response count not in
+repo</label></li>
+<li><label><input type="checkbox" />P4-05 (Missing): Evidence is from
+the ACTUAL target context (UWindsor, real blind students) → No UWindsor
+PDF scan (<code>research/pdf-scan/uwindsor-results.md</code> absent). No
+blind-student session; the only student voice is one email. Say so
+plainly (as <code>docs/demo-dec21-plan.md</code> advises)</label></li>
+<li><label><input type="checkbox" />P4-12 (Missing): Observed evidence
+the problem disappeared or hit the success threshold within scope → M2:
+0 participants, so NOT MET and must be stated as such. M1 not measured
+as defined (no 20-slide set, no independent key facts, no
+<code>results/m1-accuracy.md</code>). Proxy results: AI2D 90%, ChartQA
+88%, Ask 14/15 (one grader, second pending) are not M1</label></li>
+<li><label><input type="checkbox" />P4-13 (Partial): No reliance on
+hypothetical future performance → Future-tense claims (braille checked
+by a reader, SAS January study, Brightspace plug-in) must be worded as
+"not done". Check final deck wording</label></li>
+<li><label><input type="checkbox" />P4-14 (Partial): Impact is real by
+the criteria defined in advance → Only M3 has data (98 slides under 2
+min, met). M4 not measured (price not set). Q1 half done: axe 0
+violations (<code>prototypes/WEB-APP.md</code>), VoiceOver and NVDA
+walk-through "Not done". No <code>results/summary.md</code> (planned for
+Aakriti, absent). Do not round "not measured" up</label></li>
+<li><label><input type="checkbox" />P4-16 (Partial): Problem framing and
+assumptions grounded in evidence → Hypotheses H1-H11 final status not
+written (<code>docs/hypotheses-final.md</code> absent). Assumptions not
+each tied to a row</label></li>
+<li><label><input type="checkbox" />P4-17 (Partial): Engineering
+choices, validation criteria, quality judgments and conclusions grounded
+in evidence → No requirements traceability table
+(<code>docs/traceability.md</code> absent). No quality model. Some
+graders are the builders (AI-graded Ask test)</label></li>
+</ul>
+<h3 id="khemraj-39">Khemraj (39)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />P1-02 (Partial): Revise decisions
+when reality contradicts assumptions (visible, with evidence) →
+Decisions-log update to current date; feedback-to-action table (audit
+item L1) not confirmed</label></li>
+<li><label><input type="checkbox" />P1-06 (Partial): Show ability to act
+under engineering uncertainty; define and manage it, not wait for
+instructor → Hypotheses final status (H1-H11) and risks/limits not
+written (docs/hypotheses-final.md, docs/risks-and-limits.md
+absent)</label></li>
+<li><label><input type="checkbox" />P1-07 (Partial): Show you can reason
+as an engineer, not just build software → No single doc on why the
+spiral approach and not alternatives (audit A2)</label></li>
+<li><label><input type="checkbox" />P1-09 (Partial): Construct and
+justify an investigation method and engineering approach for the
+uncertainty → Justify against alternatives, tie to uncertainty, record
+how approach changed</label></li>
+<li><label><input type="checkbox" />P1-10 (Partial): Identify resources,
+evaluate cost and availability, monitor use, justify against value →
+Hours logged (docs/daily-log.md header only), rate decision, API spend;
+docs/cost-tracking.md absent</label></li>
+<li><label><input type="checkbox" />P1-13 (Partial): Define quality
+qualities, validation criteria, gather evidence, judge continuously → No
+VoiceOver/NVDA walkthrough; results/q1-quality.md absent; no quality
+model</label></li>
+<li><label><input type="checkbox" />P1-16 (Partial): Real users in a
+real context; document it exists (plausibility not enough) → First-hand
+blind student voice: 2026-11-30 ACB and NABS replies exist as files but
+not yet summarized; no UWindsor scan
+(research/pdf-scan/uwindsor-results.md absent)</label></li>
+<li><label><input type="checkbox" />P2-06 (Missing): By defense show
+problem removed/reduced to threshold in the REAL target context, no
+hypothetical conditions, plus a credible scaling strategy → M2 sessions
+with blind/low-vision users or an honest "not met" statement per impact
+file sec 4; results-vs-threshold table; written scaling strategy (only
+plans/mentions in docs, no dedicated strategy file found)</label></li>
+<li><label><input type="checkbox" />P2-07 (Partial): Address a real,
+documented problem → First-hand blind student voice: Nov 30 ACB/NABS
+replies untracked and not summarised;
+research/interviews/2026-11-24-sas.md not confirmed to
+exist</label></li>
+<li><label><input type="checkbox" />P2-18 (Partial): Justify engineering
+choices vs value; revise when cost not justified → Add "value vs cost"
+judgments (register H10-style: no fine-tuning, no Nemeth, no Brightspace
+plug-in; sunk GPU plan)</label></li>
+<li><label><input type="checkbox" />P2-19 (Missing): "Free" resources
+(time, licences) must be quantified, with who bears the cost → Fill in:
+free tools/licences list with who bears cost, volunteer and
+SAS/professor time, Claude subscription, Vercel/GitHub
+limits</label></li>
+<li><label><input type="checkbox" />P2-20 (Missing): Do not choose "more
+sophisticated" unless extra cost is justified by impact → Set Gemini
+price, compute cost per lecture (98 pages: 146,334 in / 149,065 out
+tokens on one run), compare model/approach choices</label></li>
+<li><label><input type="checkbox" />P2-23 (Partial): Final claims rely
+on real data/integrations/conditions, not prototype or promise → NOT yet
+run on UWindsor course slides; research/test-set/ does not exist;
+20-slide M1 set (&gt;=10 UWindsor) not built; no screen-reader
+(VoiceOver/NVDA) walk-through; no real student use</label></li>
+<li><label><input type="checkbox" />P2-26 (Partial): Limitations
+investigated, understood, managed and fed into later decisions → Link
+each pivot to what was learned; write honest limits (M2 not met if
+so)</label></li>
+<li><label><input type="checkbox" />P3-07 (Partial): Decision process →
+State the process in charter; keep log current</label></li>
+<li><label><input type="checkbox" />P3-08 (Partial): Timeline and
+lifecycle (team-defined) → No single 'why spiral, alternatives, how it
+changed' document (gap-audit A2)</label></li>
+<li><label><input type="checkbox" />P3-25 (Partial): Competency: Reason
+across disciplines: which artifact(s)/LO show it → Add to
+competency-evidence.md with LO code and reasoning (no mapping
+exists)</label></li>
+<li><label><input type="checkbox" />P3-26 (Partial): Competency:
+Arbitrate under constraints: which artifact(s)/LO show it → Add to
+competency-evidence.md with LO code and reasoning (no mapping
+exists)</label></li>
+<li><label><input type="checkbox" />P3-27 (Partial): Competency:
+Evaluate technical consequences: which artifact(s)/LO show it → Add to
+competency-evidence.md with LO code and reasoning (no mapping
+exists)</label></li>
+<li><label><input type="checkbox" />P3-30 (Partial): Competency: Advise
+in service of other fields: which artifact(s)/LO show it → Add to
+competency-evidence.md with LO code and reasoning (no mapping
+exists)</label></li>
+<li><label><input type="checkbox" />P3-32 (Partial): Competency: Justify
+through literature: which artifact(s)/LO show it → Add to
+competency-evidence.md with LO code and reasoning (no mapping
+exists)</label></li>
+<li><label><input type="checkbox" />P3-33 (Partial): Competency: Judge
+literature critically: which artifact(s)/LO show it → Add to
+competency-evidence.md with LO code and reasoning (no mapping
+exists)</label></li>
+<li><label><input type="checkbox" />P3-39 (Partial): Autonomy: explain
+what team did and why approach appropriate → Method justification
+section</label></li>
+<li><label><input type="checkbox" />P3-40 (Partial): Alternatives
+considered → Collect alternatives per major decision</label></li>
+<li><label><input type="checkbox" />P3-41 (Partial): Information that
+informed decisions → Link decisions to evidence IDs</label></li>
+<li><label><input type="checkbox" />P3-42 (Partial): Assumptions and
+risks accepted → Write risks-and-limits.md</label></li>
+<li><label><input type="checkbox" />P3-48 (Partial): Confront decisions
+with expert questions; identify blind spots → Record responses to each
+question</label></li>
+<li><label><input type="checkbox" />P3-61 (Missing): Individual
+reflective report: Khemraj, ER1 → Write docs/reflections/khemraj-er1.md
+from README template; copy Brightspace submission if one
+exists</label></li>
+<li><label><input type="checkbox" />P3-65 (Missing): Individual
+reflective report: Khemraj, ER2 → Write docs/reflections/khemraj-er2.md
+from README template; copy Brightspace submission if one
+exists</label></li>
+<li><label><input type="checkbox" />P3-69 (Missing): Individual
+reflective report: Khemraj, ER3 → Write docs/reflections/khemraj-er3.md
+from README template; copy Brightspace submission if one
+exists</label></li>
+<li><label><input type="checkbox" />P3-73 (Missing): Individual
+reflective report: Khemraj, Final → Write
+docs/reflections/khemraj-final.md from README template; copy Brightspace
+submission if one exists</label></li>
+<li><label><input type="checkbox" />P4-03 (Partial): Problem is real:
+documented with evidence → The anonymized SAS summary
+<code>research/interviews/2026-11-24-sas.md</code> is not in the repo.
+Outreach counts (about 8 orgs, 10 individuals) have no sent-email log
+(<code>docs/demo-dec21-plan.md</code>). Survey response count not in
+repo</label></li>
+<li><label><input type="checkbox" />P4-05 (Missing): Evidence is from
+the ACTUAL target context (UWindsor, real blind students) → No UWindsor
+PDF scan (<code>research/pdf-scan/uwindsor-results.md</code> absent). No
+blind-student session; the only student voice is one email. Say so
+plainly (as <code>docs/demo-dec21-plan.md</code> advises)</label></li>
+<li><label><input type="checkbox" />P4-10 (Partial): Method: choices
+deliberate, informed, traceable, adapted as evidence changed → Deck plan
+itself admits early-loop step-4 decisions were not written until Dec 16.
+No feedback to action table (ER1, ER2). <code>docs/daily-log.md</code>
+is header-only, so process traceability by person is thin. No single
+"why spiral, which alternatives" document (gap audit A2)</label></li>
+<li><label><input type="checkbox" />P4-11 (Missing): Explain how
+process, controls, trade-offs, resources, uncertainty, constraints
+shaped quality and outcomes → No hours, no rate decision, no API cost.
+M4 cost per lecture is "n/a" (<code>prototype/runs.csv</code>). No
+<code>docs/cost-tracking.md</code>, no hypotheses-final, no
+risks-and-limits file. Slide <code>costs</code> must not be shown with
+brackets</label></li>
+<li><label><input type="checkbox" />P4-14 (Partial): Impact is real by
+the criteria defined in advance → Only M3 has data (98 slides under 2
+min, met). M4 not measured (price not set). Q1 half done: axe 0
+violations (<code>prototypes/WEB-APP.md</code>), VoiceOver and NVDA
+walk-through "Not done". No <code>results/summary.md</code> (planned for
+Aakriti, absent). Do not round "not measured" up</label></li>
+<li><label><input type="checkbox" />P4-15 (Missing): Credible strategy
+to scale, with technical, organizational, human, data, regulatory,
+financial conditions → <code>docs/scaling-strategy.md</code> not
+written. Must cover SAS/CTL adoption, cost per term, privacy of student
+files sent to Gemini, AODA, model drift. Cost-to-scale needs M4
+(H11)</label></li>
+<li><label><input type="checkbox" />P4-16 (Partial): Problem framing and
+assumptions grounded in evidence → Hypotheses H1-H11 final status not
+written (<code>docs/hypotheses-final.md</code> absent). Assumptions not
+each tied to a row</label></li>
+<li><label><input type="checkbox" />P4-20 (Partial): Methodology
+quality, 15%, group: rigour, coherence, adaptability, traceability,
+justified resources → Resource justification empty (P4-11). Traceability
+weak before Nov 25 (gap audit E7). Team charter and team rubric
+absent</label></li>
+</ul>
+<h3 id="shrijana-17">Shrijana (17)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />P1-01 (Partial): Investigate a real
+situation, decide where software can intervene, build an approach,
+gather evidence, observe consequences → Observed consequences missing:
+M2 has 0 participants</label></li>
+<li><label><input type="checkbox" />P1-05 (Partial): Determine where
+software creates change, formulate a response, and show by evidence it
+had the intended effect → Effect not shown with users: M2 results
+absent; research/study/ results not found</label></li>
+<li><label><input type="checkbox" />P1-11 (Partial): Document the
+problem, trace source through the larger system, declare scope, show
+intervention changes it → Intervention change not demonstrated (M2);
+student voice not summarized</label></li>
+<li><label><input type="checkbox" />P1-12 (Partial): Define impact,
+observable criteria, baseline, collect evidence, show change in real
+context → Evidence collection: M2 0 participants; results/summary.md
+absent. Fallback rule exists: claim M1, M3, M4, Q1 only</label></li>
+<li><label><input type="checkbox" />P2-02 (Partial): Walk the chain
+Observe, Model, Represent, Compute, Intervene, Measure effect → Write
+the six-step mapping as a file or slide; "measure effect" step has no
+user data (M2 = 0 participants)</label></li>
+<li><label><input type="checkbox" />P2-06 (Missing): By defense show
+problem removed/reduced to threshold in the REAL target context, no
+hypothetical conditions, plus a credible scaling strategy → M2 sessions
+with blind/low-vision users or an honest "not met" statement per impact
+file sec 4; results-vs-threshold table; written scaling strategy (only
+plans/mentions in docs, no dedicated strategy file found)</label></li>
+<li><label><input type="checkbox" />P2-08 (Partial): Target real
+users/stakeholders in a real context → No real blind student has used
+Lectern</label></li>
+<li><label><input type="checkbox" />P2-24 (Missing): Engineering
+outcome: functioning software in a real context producing the defined
+effect → Run M2 sessions (target 5) or report honestly per impact file
+sec 4</label></li>
+<li><label><input type="checkbox" />P3-28 (Missing): Competency: Produce
+added value: which artifact(s)/LO show it → Add to
+competency-evidence.md with LO code and reasoning (no mapping
+exists)</label></li>
+<li><label><input type="checkbox" />P3-29 (Partial): Competency: Design
+human-centred systems: which artifact(s)/LO show it → Add to
+competency-evidence.md with LO code and reasoning (no mapping
+exists)</label></li>
+<li><label><input type="checkbox" />P3-36 (Partial): Competency:
+Demonstrate professionalism: which artifact(s)/LO show it → Add to
+competency-evidence.md with LO code and reasoning (no mapping
+exists)</label></li>
+<li><label><input type="checkbox" />P3-59 (Missing): Individual
+reflective report: Shrijana, ER1 → Write
+docs/reflections/shrijana-er1.md from README template; copy Brightspace
+submission if one exists</label></li>
+<li><label><input type="checkbox" />P3-63 (Missing): Individual
+reflective report: Shrijana, ER2 → Write
+docs/reflections/shrijana-er2.md from README template; copy Brightspace
+submission if one exists</label></li>
+<li><label><input type="checkbox" />P3-67 (Missing): Individual
+reflective report: Shrijana, ER3 → Write
+docs/reflections/shrijana-er3.md from README template; copy Brightspace
+submission if one exists</label></li>
+<li><label><input type="checkbox" />P3-71 (Missing): Individual
+reflective report: Shrijana, Final → Write
+docs/reflections/shrijana-final.md from README template; copy
+Brightspace submission if one exists</label></li>
+<li><label><input type="checkbox" />P4-05 (Missing): Evidence is from
+the ACTUAL target context (UWindsor, real blind students) → No UWindsor
+PDF scan (<code>research/pdf-scan/uwindsor-results.md</code> absent). No
+blind-student session; the only student voice is one email. Say so
+plainly (as <code>docs/demo-dec21-plan.md</code> advises)</label></li>
+<li><label><input type="checkbox" />P4-12 (Missing): Observed evidence
+the problem disappeared or hit the success threshold within scope → M2:
+0 participants, so NOT MET and must be stated as such. M1 not measured
+as defined (no 20-slide set, no independent key facts, no
+<code>results/m1-accuracy.md</code>). Proxy results: AI2D 90%, ChartQA
+88%, Ask 14/15 (one grader, second pending) are not M1</label></li>
+</ul>
+<h3 id="everyone-each-person-does-their-own-12">Everyone (each person
+does their own) (12)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />P2-17 (Missing): Identify resources
+consumed, quantify cost and availability, monitor throughout → Pick
+hourly rate with source; reconstruct hours per person per week (mark
+reconstructed); fill register Steps 2-6</label></li>
+<li><label><input type="checkbox" />P2-25 (Missing): Learning outcome:
+each student demonstrates competence (reasoning, decisions, reflection)
+→ Each member writes reflection; evidence map LO to artifact; each
+member commits under own account</label></li>
+<li><label><input type="checkbox" />P3-22 (Missing): Each competency
+claim names LO, artifact, reasoning → Person x competency x LO x
+artifact x reasoning table</label></li>
+<li><label><input type="checkbox" />P3-35 (Partial): Competency: Learn
+autonomously: which artifact(s)/LO show it → Add to
+competency-evidence.md with LO code and reasoning (no mapping
+exists)</label></li>
+<li><label><input type="checkbox" />P3-55 (Missing): Final milestone
+team report (docs/Final Report.md) → Write on 7 defense
+points</label></li>
+<li><label><input type="checkbox" />P3-74 (Partial): Reflections show
+beliefs, evidence, alternatives, choice, expectation vs outcome, change
+(not diary/contribution summary) → Content not written</label></li>
+<li><label><input type="checkbox" />P4-01 (Partial): Defense = demo of
+working release + evidence-based argument linking problem, intervention,
+process, observed effect, impact → Argument chain is planned, but the
+observed-effect and impact links have no data (see P4-10, P4-12). Final
+report (<code>docs/Final Report.md</code>) does not exist. Slot is Dec
+21 per <code>docs/demo-dec21-plan.md</code>; the run sheet still assumes
+Dec 2 and 20 min, so timing is unconfirmed</label></li>
+<li><label><input type="checkbox" />P4-18 (Partial): Evaluation is
+end-of-semester, evidence and individual work made observable →
+Contribution evidence is weak: <code>docs/daily-log.md</code> header
+only (no back-fill), repo history shows commits mostly by one member
+(per gap audit: 54 vs 1; git is not present in the repo copy so not
+re-verified here). Paper notes by member not in
+<code>research/papers/</code></label></li>
+<li><label><input type="checkbox" />P4-21 (Missing): Reflection, 10%,
+individual: reflective reports (assumptions, evidence, alternatives,
+expected vs observed, learning) → Zero reflective reports for any of the
+four members. ER1 and ER2 reports also not in repo. Abhinav's file in
+<code>investigation-dossier/</code> is for another project (gap audit
+M)</label></li>
+<li><label><input type="checkbox" />P4-22 (Missing): Competency Floor:
+Learning Outcomes made observable in each person's work → Competency
+evidence map absent (person x competency x artifact x LO). Team rubric
+and comparison with the course 15/15/10 rubric absent
+(<code>docs/team-rubric.md</code>; slide <code>rubric</code> is planned
+"to write" and to be cut if not real)</label></li>
+<li><label><input type="checkbox" />P4-24 (Partial): Disclose generative
+AI: tool, purpose, verification → Section 4 per-member table: only
+Abhinav's row filled and marked "to confirm"; Shrijana, Aakriti, Khemraj
+rows empty. Report-drafting row marked "to confirm per report". Each
+member must confirm their own row</label></li>
+<li><label><input type="checkbox" />P4-26 (Partial): Originality and
+accountability for every claim, decision, artifact → Each member should
+be able to explain any file they claim; no record of that check. Final
+deck claims need the same file-check</label></li>
+</ul>
+<h3 id="team-3">Team (3)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />P2-04 (Partial): Software is the
+vehicle for engineering reasoning, programming not the learning goal →
+Defense framing connecting decisions to reasoning, not code
+volume</label></li>
+<li><label><input type="checkbox" />P2-12 (Partial): Operate under
+limited time/resources, apply SE practice across lifecycle → Resource
+side is empty (see P2-17..P2-20); audit says SE practice weak before Nov
+25 and ownership not visible (54 vs 1 commits)</label></li>
+<li><label><input type="checkbox" />P2-27 (Partial): Frame project as
+learning vehicle: processes, decisions, constraints, uncertainty,
+resource choices matter more than finished product → Narrative in
+defense tying decisions/uncertainty to learning; members confirm
+disclosure rows</label></li>
+</ul>
+<h1 id="full-checklist">Full checklist</h1>
+<h2 id="part-1-problem-system-roles-guide-lines-239440">Part 1: Problem,
+system, roles (guide lines 239–440)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Guide line</th>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence file(s)</th>
+<th>Still needed</th>
+<th>Owner</th>
+<th>Shows in defense?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1-01</td>
+<td>~245 Before you start</td>
+<td>Investigate a real situation, decide where software can intervene,
+build an approach, gather evidence, observe consequences</td>
+<td>Partial</td>
+<td>docs/system-analysis.md; docs/impact-criteria-and-release.md;
+research/evidence-register.md</td>
+<td>Observed consequences missing: M2 has 0 participants</td>
+<td>Team (Aakriti, Shrijana for M2)</td>
+<td>Slide: Problem / Results</td>
+</tr>
+<tr>
+<td>P1-02</td>
+<td>~248 Before you start</td>
+<td>Revise decisions when reality contradicts assumptions (visible, with
+evidence)</td>
+<td>Partial</td>
+<td>docs/decisions-log.md; docs/feedback/</td>
+<td>Decisions-log update to current date; feedback-to-action table
+(audit item L1) not confirmed</td>
+<td>Khemraj</td>
+<td>Slide: Project history</td>
+</tr>
+<tr>
+<td>P1-03</td>
+<td>~250 Before you start</td>
+<td>Make engineering reasoning and supporting evidence visible</td>
+<td>Partial</td>
+<td>docs/splash-guide-gap-audit.md; docs/defense-deck-plan.md (slide to
+evidence-file map)</td>
+<td>Several evidence rows still "To get" in system-analysis.md; deck
+values still in [brackets]</td>
+<td>Team (Abhinav deck)</td>
+<td>All slides</td>
+</tr>
+<tr>
+<td>P1-04</td>
+<td>~255 What SPLASH Is</td>
+<td>Carry out a complete project on a real problem, with no predefined
+solution or prescribed lifecycle</td>
+<td>Done</td>
+<td>docs/Expert Review 03.md; docs/system-analysis.md section 1;
+prototypes/README.md</td>
+<td>None</td>
+<td>Team</td>
+<td>Slide: Project history</td>
+</tr>
+<tr>
+<td>P1-05</td>
+<td>~261 What SPLASH Is</td>
+<td>Determine where software creates change, formulate a response, and
+show by evidence it had the intended effect</td>
+<td>Partial</td>
+<td>docs/impact-criteria-and-release.md (criteria, baseline, thresholds
+M1-M4, Q1); prototypes/P1-explain-and-ask/TEST-REPORT.md</td>
+<td>Effect not shown with users: M2 results absent; research/study/
+results not found</td>
+<td>Shrijana (M2), Aakriti (results table)</td>
+<td>Slide: Removes the problem</td>
+</tr>
+<tr>
+<td>P1-06</td>
+<td>~262 What SPLASH Is</td>
+<td>Show ability to act under engineering uncertainty; define and manage
+it, not wait for instructor</td>
+<td>Partial</td>
+<td>docs/system-analysis.md (labels Evidence / To get / Assumption);
+docs/defense-stress-test.md; research/research-questions.md</td>
+<td>Hypotheses final status (H1-H11) and risks/limits not written
+(docs/hypotheses-final.md, docs/risks-and-limits.md absent)</td>
+<td>Khemraj</td>
+<td>Slide: Method / Limits</td>
+</tr>
+<tr>
+<td>P1-07</td>
+<td>~270 SPLASH Principle</td>
+<td>Show you can reason as an engineer, not just build software</td>
+<td>Partial</td>
+<td>docs/design-rationale.md; docs/decisions-log.md</td>
+<td>No single doc on why the spiral approach and not alternatives (audit
+A2)</td>
+<td>Khemraj (method)</td>
+<td>Slide: Method</td>
+</tr>
+<tr>
+<td>P1-08</td>
+<td>~283 Responsibility 1</td>
+<td>Build: define, implement, integrate, operate a working product
+scoped to the problem</td>
+<td>Done</td>
+<td>prototypes/P1-explain-and-ask/ (DESIGN.md, TEST-REPORT.md);
+prototypes/WEB-APP.md; live Vercel site per audit A1</td>
+<td>Tagged v1.0 release and any-PDF upload path; demo backup video
+(docs/defense/ not found)</td>
+<td>Abhinav</td>
+<td>Slide: Live demo</td>
+</tr>
+<tr>
+<td>P1-09</td>
+<td>~287 Responsibility 2</td>
+<td>Construct and justify an investigation method and engineering
+approach for the uncertainty</td>
+<td>Partial</td>
+<td>docs/prototype-engineering-approach.md; prototypes/README.md;
+docs/design-rationale.md; research/research-questions.md</td>
+<td>Justify against alternatives, tie to uncertainty, record how
+approach changed</td>
+<td>Khemraj</td>
+<td>Slide: Method, quality, resources</td>
+</tr>
+<tr>
+<td>P1-10</td>
+<td>~291 Responsibility 3</td>
+<td>Identify resources, evaluate cost and availability, monitor use,
+justify against value</td>
+<td>Partial</td>
+<td>docs/resource-and-cost-register.md (template); prototypes/ run CSVs
+per audit</td>
+<td>Hours logged (docs/daily-log.md header only), rate decision, API
+spend; docs/cost-tracking.md absent</td>
+<td>Khemraj (cost sheet), Abhinav (run log)</td>
+<td>Slide: Resources/cost</td>
+</tr>
+<tr>
+<td>P1-11</td>
+<td>~295 Responsibility 4</td>
+<td>Document the problem, trace source through the larger system,
+declare scope, show intervention changes it</td>
+<td>Partial</td>
+<td>docs/system-analysis.md sections 1-2;
+research/pdf-scan/scan-results.csv;
+research/interviews/2026-11-24-sas-advisor-transcript.txt</td>
+<td>Intervention change not demonstrated (M2); student voice not
+summarized</td>
+<td>Aakriti (problem), Shrijana (M2)</td>
+<td>Slide: Problem is real / Removes problem</td>
+</tr>
+<tr>
+<td>P1-12</td>
+<td>~299 Responsibility 5</td>
+<td>Define impact, observable criteria, baseline, collect evidence, show
+change in real context</td>
+<td>Partial</td>
+<td>docs/impact-criteria-and-release.md section 3 (criteria and baseline
+defined)</td>
+<td>Evidence collection: M2 0 participants; results/summary.md absent.
+Fallback rule exists: claim M1, M3, M4, Q1 only</td>
+<td>Aakriti (criteria, results), Shrijana (M2)</td>
+<td>Slide: Removes the problem</td>
+</tr>
+<tr>
+<td>P1-13</td>
+<td>~303 Responsibility 6</td>
+<td>Define quality qualities, validation criteria, gather evidence,
+judge continuously</td>
+<td>Partial</td>
+<td>docs/impact-criteria-and-release.md (Q1);
+prototypes/P1-explain-and-ask/TEST-REPORT.md (axe-core, tests)</td>
+<td>No VoiceOver/NVDA walkthrough; results/q1-quality.md absent; no
+quality model</td>
+<td>Khemraj</td>
+<td>Slide: Quality</td>
+</tr>
+<tr>
+<td>P1-14</td>
+<td>~311 Interdependent</td>
+<td>Show how the six responsibilities relate coherently (not six
+separate deliverables)</td>
+<td>Partial</td>
+<td>docs/final-plan-to-defense.md (seven-point defense map);
+docs/project-pack.html</td>
+<td>No traceability table (docs/traceability.md absent);
+docs/team-rubric.md absent</td>
+<td>Aakriti</td>
+<td>Slide: Traceability / overview</td>
+</tr>
+<tr>
+<td>P1-15</td>
+<td>~320 Start from Problem</td>
+<td>Start from problem, not product; establish what, who, where, why
+computation fits</td>
+<td>Done</td>
+<td>docs/system-analysis.md section 1; docs/Expert Review 03.md;
+docs/defense-deck-plan.md slide 3</td>
+<td>None</td>
+<td>Aakriti</td>
+<td>Slide: For whom and what goes wrong</td>
+</tr>
+<tr>
+<td>P1-16</td>
+<td>~328 Define problem</td>
+<td>Real users in a real context; document it exists (plausibility not
+enough)</td>
+<td>Partial</td>
+<td>research/evidence-register.md (68 lines); research/pdf-scan/; SAS
+transcript</td>
+<td>First-hand blind student voice: 2026-11-30 ACB and NABS replies
+exist as files but not yet summarized; no UWindsor scan
+(research/pdf-scan/uwindsor-results.md absent)</td>
+<td>Aakriti, Khemraj (UWindsor scan)</td>
+<td>Slide: Problem is real</td>
+</tr>
+<tr>
+<td>P1-17</td>
+<td>~333 Well-defined problem</td>
+<td>Make clear: what, who affected, where in system, what sustains it,
+how you know it is real</td>
+<td>Partial</td>
+<td>docs/system-analysis.md section 1 (all five questions answered)</td>
+<td>"Why it happens" has assumption (instructor workload); needs one
+instructor view; student words</td>
+<td>Aakriti</td>
+<td>Slide: For whom and what goes wrong</td>
+</tr>
+<tr>
+<td>P1-18</td>
+<td>~342 Evidence sources</td>
+<td>Use defensible evidence (observations, interviews, data, literature,
+institutional docs)</td>
+<td>Done</td>
+<td>research/evidence-register.md;
+research/interviews/2026-11-24-sas-advisor-transcript.txt;
+research/pdf-scan/scan-results.csv; research/references.md</td>
+<td>Optional: summarize SAS interview
+(research/interviews/2026-11-24-sas.md not seen)</td>
+<td>Khemraj</td>
+<td>Slide: Problem is real</td>
+</tr>
+<tr>
+<td>P1-19</td>
+<td>~353 Software in larger system</td>
+<td>Treat software as one component among people, orgs, policy, data,
+services; unit larger than codebase</td>
+<td>Done</td>
+<td>docs/system-analysis.md section 2 (system map: instructor,
+Brightspace, SAS, student, screen reader) and section 5 (UML)</td>
+<td>None</td>
+<td>Abhinav</td>
+<td>Slide: Where the meaning is lost</td>
+</tr>
+<tr>
+<td>P1-20</td>
+<td>~363 Software inside system</td>
+<td>Understand the system before deciding what to build (web/app/model
+may be one element)</td>
+<td>Partial</td>
+<td>docs/system-analysis.md sections 2, 4; docs/decisions-log.md
+(student-first)</td>
+<td>Why intervention at student end rather than instructor/SAS end, and
+what was given up (audit C3)</td>
+<td>Abhinav</td>
+<td>Slide: System map / roles</td>
+</tr>
+<tr>
+<td>P1-21</td>
+<td>~370 Step 1 Observe</td>
+<td>Identify actors, processes, dependencies, constraints, information
+flows, observable effects</td>
+<td>Done</td>
+<td>docs/system-analysis.md section 2; docs/system-analysis.html</td>
+<td>Needs SAS and instructor evidence rows filled (marked To get)</td>
+<td>Abhinav</td>
+<td>Slide: sysmap</td>
+</tr>
+<tr>
+<td>P1-22</td>
+<td>~374 Step 2 Locate</td>
+<td>Locate mechanism where problem is produced, not just the
+symptom</td>
+<td>Partial</td>
+<td>docs/system-analysis.md sections 1, 2, 4 (meaning lost at source;
+tagging fixes structure not meaning)</td>
+<td>Explicit mechanism statement ("slide author never encodes meaning;
+SAS per request") is in the audit gap list, supported by scan data only;
+instructor view missing</td>
+<td>Abhinav</td>
+<td>Slide: sysmap</td>
+</tr>
+<tr>
+<td>P1-23</td>
+<td>~378 Step 3 Design</td>
+<td>Define where computation alters the mechanism and what evidence
+shows it worked</td>
+<td>Partial</td>
+<td>docs/system-analysis.md section 1 (prototype vs real use case);
+docs/impact-criteria-and-release.md section 3</td>
+<td>Evidence of working not collected (M1 scoring, M2 sessions; results/
+absent)</td>
+<td>Abhinav (design), Aakriti (results)</td>
+<td>Slide: Intervention fits</td>
+</tr>
+<tr>
+<td>P1-24</td>
+<td>~388 Follow the Problem</td>
+<td>Question assumption that affected person is the direct user</td>
+<td>Done</td>
+<td>docs/system-analysis.md section 3; docs/decisions-log.md</td>
+<td>None</td>
+<td>Abhinav</td>
+<td>Slide: roles</td>
+</tr>
+<tr>
+<td>P1-25</td>
+<td>~397 Follow the Problem</td>
+<td>Trace problem through value chain and causal structure to an
+intervention point computing can act on</td>
+<td>Partial</td>
+<td>docs/system-analysis.md section 2 (system map);
+docs/defense-deck-plan.md slide 5</td>
+<td>Explicit value-chain text (resources, information transformations,
+where value is blocked); no instructor/SAS evidence for upstream
+links</td>
+<td>Abhinav</td>
+<td>Slide: sysmap</td>
+</tr>
+<tr>
+<td>P1-26</td>
+<td>~405 Four Roles</td>
+<td>Name four possibly different roles: experiencer, owner, changer,
+direct user</td>
+<td>Done</td>
+<td>docs/system-analysis.md section 3 (table of four roles);
+docs/defense-deck-plan.md slide 6</td>
+<td>None. SAS review as scaling option not built (stated)</td>
+<td>Abhinav</td>
+<td>Slide: roles</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-2-mission-impact-costs-working-release-441670">Part 2:
+Mission, impact, costs, working release (441–670)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Guide line</th>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence</th>
+<th>Still needed</th>
+<th>Owner</th>
+<th>Shows in defense?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P2-01</td>
+<td>~442-460</td>
+<td>Treat computing as modelling/computation to support decisions, not
+just building UI/DB</td>
+<td>Partial</td>
+<td>docs/system-analysis.md (sec 1-4: system map, why hard);
+docs/design-rationale.md</td>
+<td>No explicit statement of what is modelled, computed, automated and
+why</td>
+<td>Abhinav</td>
+<td>Slide: method / intervention</td>
+</tr>
+<tr>
+<td>P2-02</td>
+<td>~452-458</td>
+<td>Walk the chain Observe, Model, Represent, Compute, Intervene,
+Measure effect</td>
+<td>Partial</td>
+<td>docs/splash-guide-gap-audit.md D1 (mapping proposed: layered
+description = model, JSON/MathML = representation, Gemini = compute);
+system-analysis.md has no chain section</td>
+<td>Write the six-step mapping as a file or slide; "measure effect" step
+has no user data (M2 = 0 participants)</td>
+<td>Abhinav (map) + Shrijana (measure step)</td>
+<td>Slide: Lectern as the chain</td>
+</tr>
+<tr>
+<td>P2-03</td>
+<td>~459-466</td>
+<td>Decide what to model, which info is relevant, what to compute, what
+to automate</td>
+<td>Partial</td>
+<td>prototype/ (schema, make_accessible.py);
+docs/design-rationale.md</td>
+<td>One short justification of each choice incl. what was NOT automated
+(e.g. no Nemeth, no fine-tuning)</td>
+<td>Abhinav</td>
+<td>Slide: intervention</td>
+</tr>
+<tr>
+<td>P2-04</td>
+<td>~467-470</td>
+<td>Software is the vehicle for engineering reasoning, programming not
+the learning goal</td>
+<td>Partial</td>
+<td>docs/decisions-log.md (70 lines of decisions);
+prototypes/README.md</td>
+<td>Defense framing connecting decisions to reasoning, not code
+volume</td>
+<td>Team</td>
+<td>Slide: method; narration</td>
+</tr>
+<tr>
+<td>P2-05</td>
+<td>~478-486</td>
+<td>Build a software intervention for real users/stakeholders on a real
+documented problem; define impact and criteria; evidence throughout</td>
+<td>Partial</td>
+<td>docs/impact-criteria-and-release.md (criteria M1-Q1, written Nov 25,
+status DRAFT); research/evidence-register.md (cited in audit, not
+re-opened by me)</td>
+<td>Confirm criteria were actually frozen (commit + decisions-log row);
+collect evidence</td>
+<td>Aakriti</td>
+<td>Slide: problem + criteria</td>
+</tr>
+<tr>
+<td>P2-06</td>
+<td>~481-486</td>
+<td>By defense show problem removed/reduced to threshold in the REAL
+target context, no hypothetical conditions, plus a credible scaling
+strategy</td>
+<td>Missing</td>
+<td>M2 has 0 participants (gap audit F6/I1); results/summary.md and
+results/m1-accuracy.md do not exist; results/ only has eval, p1-ask,
+p2-braille, sim</td>
+<td>M2 sessions with blind/low-vision users or an honest "not met"
+statement per impact file sec 4; results-vs-threshold table; written
+scaling strategy (only plans/mentions in docs, no dedicated strategy
+file found)</td>
+<td>Shrijana (M2), Aakriti (results table), Khemraj (scaling)</td>
+<td>Slide: does it remove the problem</td>
+</tr>
+<tr>
+<td>P2-07</td>
+<td>~489</td>
+<td>Address a real, documented problem</td>
+<td>Partial</td>
+<td>research/evidence-register.md (60 sources per audit); PDF scan of 27
+files; SAS interview (docs/system-analysis.md sec 1)</td>
+<td>First-hand blind student voice: Nov 30 ACB/NABS replies untracked
+and not summarised; research/interviews/2026-11-24-sas.md not confirmed
+to exist</td>
+<td>Khemraj (summary), Aakriti</td>
+<td>Slide: problem is real</td>
+</tr>
+<tr>
+<td>P2-08</td>
+<td>~490</td>
+<td>Target real users/stakeholders in a real context</td>
+<td>Partial</td>
+<td>SAS is a real stakeholder (system-analysis.md); impact file sec 1
+scope</td>
+<td>No real blind student has used Lectern</td>
+<td>Shrijana</td>
+<td>Slide: users + M2</td>
+</tr>
+<tr>
+<td>P2-09</td>
+<td>~491</td>
+<td>Define intended impact and how it will be observed</td>
+<td>Done</td>
+<td>docs/impact-criteria-and-release.md sec 1-3 (M1-M4, Q1, baselines,
+thresholds)</td>
+<td>Only caveat: M3/M4 baseline numbers for scribe cost still empty</td>
+<td>Aakriti</td>
+<td>Slide: success criteria</td>
+</tr>
+<tr>
+<td>P2-10</td>
+<td>~492</td>
+<td>Software as main intervention within a larger system</td>
+<td>Done</td>
+<td>docs/system-analysis.md sec 2 system map + sec 3 four roles</td>
+<td>None</td>
+<td>Abhinav</td>
+<td>Slide: system map</td>
+</tr>
+<tr>
+<td>P2-11</td>
+<td>~493</td>
+<td>Define appropriate software scope</td>
+<td>Done</td>
+<td>docs/impact-criteria-and-release.md sec 1 (in/out of scope table,
+operational problem definition)</td>
+<td>None</td>
+<td>Aakriti</td>
+<td>Slide: scope</td>
+</tr>
+<tr>
+<td>P2-12</td>
+<td>~494-495</td>
+<td>Operate under limited time/resources, apply SE practice across
+lifecycle</td>
+<td>Partial</td>
+<td>tests (prototype/tests; audit cites 44 back-end, 12 front-end);
+docs/decisions-log.md; git history</td>
+<td>Resource side is empty (see P2-17..P2-20); audit says SE practice
+weak before Nov 25 and ownership not visible (54 vs 1 commits)</td>
+<td>Team</td>
+<td>Slide: method + resources</td>
+</tr>
+<tr>
+<td>P2-13</td>
+<td>~503-518</td>
+<td>Answer "why not already done by professional engineers?" (not just
+packaging existing tech)</td>
+<td>Done (writing); evidence still thin</td>
+<td>docs/system-analysis.md sec 4 (five hard parts,
+claims-to-avoid)</td>
+<td>Back "accuracy on technical diagrams" with M1 result on 20 slides
+(not measured); one instructor view marked "To get"</td>
+<td>Aakriti</td>
+<td>Slide: why hard / not just a wrapper</td>
+</tr>
+<tr>
+<td>P2-14</td>
+<td>~519-525</td>
+<td>Do not hand off the hard part to another organisation; manage
+resource limits explicitly</td>
+<td>Partial</td>
+<td>system-analysis.md sec 4 last paragraph ("engineering around the
+model": schema, prompts, tests, braille check);
+prototypes/*/TEST-REPORT.md</td>
+<td>Core step is Gemini; need to show our own contribution with M1
+numbers; resource limits not quantified</td>
+<td>Abhinav</td>
+<td>Slide: what we built vs what Gemini does</td>
+</tr>
+<tr>
+<td>P2-15</td>
+<td>~528-541</td>
+<td>Define success before claiming it, criteria able to challenge
+expectations</td>
+<td>Partial</td>
+<td>docs/impact-criteria-and-release.md header says DRAFT, must freeze
+before testing</td>
+<td>No file shows the freeze happened (decisions-log "Criteria frozen"
+row not verified); thresholds met/unmet vs results not recorded</td>
+<td>Aakriti</td>
+<td>Slide: success criteria</td>
+</tr>
+<tr>
+<td>P2-16</td>
+<td>~545-552</td>
+<td>Five items: who affected, observable change, how measured, baseline,
+resolution threshold</td>
+<td>Done</td>
+<td>impact-criteria-and-release.md sec 3 table (M1-M4, Q1 columns:
+claim, measure, baseline, threshold); per-participant reporting</td>
+<td>None for definition. Results against thresholds are P2-06</td>
+<td>Aakriti</td>
+<td>Slide: criteria table</td>
+</tr>
+<tr>
+<td>P2-17</td>
+<td>~555-570</td>
+<td>Identify resources consumed, quantify cost and availability, monitor
+throughout</td>
+<td>Missing</td>
+<td>docs/resource-and-cost-register.md is a template (rate undecided,
+all hour cells empty); docs/daily-log.md has 8 lines and 0 "h=" entries;
+docs/cost-tracking.md does not exist</td>
+<td>Pick hourly rate with source; reconstruct hours per person per week
+(mark reconstructed); fill register Steps 2-6</td>
+<td>Khemraj (lead), each member own hours</td>
+<td>Slide: resources and cost</td>
+</tr>
+<tr>
+<td>P2-18</td>
+<td>~570-575</td>
+<td>Justify engineering choices vs value; revise when cost not
+justified</td>
+<td>Partial</td>
+<td>docs/decisions-log.md has choices; impact file sec 7 plans cost</td>
+<td>Add "value vs cost" judgments (register H10-style: no fine-tuning,
+no Nemeth, no Brightspace plug-in; sunk GPU plan)</td>
+<td>Khemraj</td>
+<td>Slide: resource decisions</td>
+</tr>
+<tr>
+<td>P2-19</td>
+<td>~577-588</td>
+<td>"Free" resources (time, licences) must be quantified, with who bears
+the cost</td>
+<td>Missing</td>
+<td>Register lists the categories (Step 3, 4) but no values</td>
+<td>Fill in: free tools/licences list with who bears cost, volunteer and
+SAS/professor time, Claude subscription, Vercel/GitHub limits</td>
+<td>Khemraj</td>
+<td>Slide: resources (one table)</td>
+</tr>
+<tr>
+<td>P2-20</td>
+<td>~589-593</td>
+<td>Do not choose "more sophisticated" unless extra cost is justified by
+impact</td>
+<td>Missing</td>
+<td>Only M4 target (&lt;= CAD $2 per 50 slides) in impact file;
+prototype/runs.csv has 4 runs with cost_usd = "n/a"</td>
+<td>Set Gemini price, compute cost per lecture (98 pages: 146,334 in /
+149,065 out tokens on one run), compare model/approach choices</td>
+<td>Khemraj</td>
+<td>Slide: M4 cost + trade-off</td>
+</tr>
+<tr>
+<td>P2-21</td>
+<td>~597-606</td>
+<td>Define "working release": operationally complete in claimed scope,
+exercisable under real conditions</td>
+<td>Partial</td>
+<td>docs/impact-criteria-and-release.md sec 2 (6-item definition);
+deploy/README.md (live site: no upload, no braille remake);
+prototype/run.py, server.py</td>
+<td>Website is read-mostly with pre-built JSON (deploy/README.md), so
+the live URL does not meet release item 1 (any PDF upload); laptop path
+does. Claim must name which one</td>
+<td>Abhinav</td>
+<td>Slide + live demo</td>
+</tr>
+<tr>
+<td>P2-22</td>
+<td>~607-612</td>
+<td>Scope may be narrow but demonstrated behaviour must be real; reduce
+scope rather than promise</td>
+<td>Partial</td>
+<td>impact file sec 1 scope limits (no R3, no LMS); gap audit G3 says
+remove "will work once" claims</td>
+<td>Strip future-tense claims (braille checked by a reader, Brightspace
+plug-in) from deck/docs</td>
+<td>Abhinav / Team</td>
+<td>Slide: scope + limits</td>
+</tr>
+<tr>
+<td>P2-23</td>
+<td>~614-626</td>
+<td>Final claims rely on real data/integrations/conditions, not
+prototype or promise</td>
+<td>Partial</td>
+<td>Real public slides only: prototype/runs.csv (CS231n 3 and 98 pages,
+Georgia Tech Hays 15 pages); prototypes/P1 and P2 TEST-REPORT.md use 3
+CS231n slides (22, 23, 52)</td>
+<td>NOT yet run on UWindsor course slides; research/test-set/ does not
+exist; 20-slide M1 set (&gt;=10 UWindsor) not built; no screen-reader
+(VoiceOver/NVDA) walk-through; no real student use</td>
+<td>Aakriti (test set), Abhinav (run), Khemraj (Q1)</td>
+<td>Live demo on UWindsor slide + M1 slide</td>
+</tr>
+<tr>
+<td>P2-24</td>
+<td>~630-640</td>
+<td>Engineering outcome: functioning software in a real context
+producing the defined effect</td>
+<td>Missing</td>
+<td>Nothing shows the effect; M2 = 0 participants; research/study/ has
+only questions-draft.json (no consent form, script, or results)</td>
+<td>Run M2 sessions (target 5) or report honestly per impact file sec
+4</td>
+<td>Shrijana</td>
+<td>Slide: impact results</td>
+</tr>
+<tr>
+<td>P2-25</td>
+<td>~641-648</td>
+<td>Learning outcome: each student demonstrates competence (reasoning,
+decisions, reflection)</td>
+<td>Missing</td>
+<td>docs/reflections/ holds only README.md; no per-student reflections
+for SPLASH; no competency evidence map; ownership evidence weak (54
+commits vs 1 by another member)</td>
+<td>Each member writes reflection; evidence map LO to artifact; each
+member commits under own account</td>
+<td>Each member (Abhinav, Shrijana, Aakriti, Khemraj)</td>
+<td>Slide: individual contribution</td>
+</tr>
+<tr>
+<td>P2-26</td>
+<td>~649-658</td>
+<td>Limitations investigated, understood, managed and fed into later
+decisions</td>
+<td>Partial</td>
+<td>docs/decisions-log.md records pivots (Oct 7, Nov 25); gap audit
+I3</td>
+<td>Link each pivot to what was learned; write honest limits (M2 not met
+if so)</td>
+<td>Khemraj</td>
+<td>Slide: limits and risks</td>
+</tr>
+<tr>
+<td>P2-27</td>
+<td>~660-669</td>
+<td>Frame project as learning vehicle: processes, decisions,
+constraints, uncertainty, resource choices matter more than finished
+product</td>
+<td>Partial</td>
+<td>docs/decisions-log.md; docs/ai-use-disclosure.md written (members
+must confirm rows)</td>
+<td>Narrative in defense tying decisions/uncertainty to learning;
+members confirm disclosure rows</td>
+<td>Team</td>
+<td>Slide: closing / reflection</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-3-team-competencies-rubrics-reflections-6731028">Part 3:
+Team, competencies, rubrics, reflections (673–1028)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Guide line</th>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence file(s)</th>
+<th>Still needed</th>
+<th>Owner</th>
+<th>Shows in defense?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P3-01</td>
+<td>676-679</td>
+<td>Team of 4 members</td>
+<td>Done</td>
+<td>docs/member-briefs/ (4 briefs); docs/final-plan-to-defense.md owners
+table</td>
+<td>Nothing (note: git shows 57 commits Abhinavxox, 1 Shrijana, 0
+Aakriti/Khemraj; see P3-08)</td>
+<td>Abhinav</td>
+<td>Slide 1 (team)</td>
+</tr>
+<tr>
+<td>P3-02</td>
+<td>676-679</td>
+<td>Mixity and parity where possible (gender, junior/senior)</td>
+<td>Missing</td>
+<td>None (splash-guide-gap-audit J4 says 'note the composition')</td>
+<td>One line on composition (gender/seniority) in charter</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-03</td>
+<td>676-679</td>
+<td>Designate one team leader</td>
+<td>Done</td>
+<td>docs/final-plan-to-defense.md ('Abhinav (lead)'); gap-audit J1</td>
+<td>None</td>
+<td>Abhinav</td>
+<td>Slide 1</td>
+</tr>
+<tr>
+<td>P3-04</td>
+<td>681-684</td>
+<td>Team composition justified by project needs (expertise, roles,
+workload, coordination, constraints)</td>
+<td>Missing</td>
+<td>gap-audit J2 marks it missing; docs/team-charter.md absent</td>
+<td>Paragraph: who brings which skill and why 4 people</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-05</td>
+<td>686-689</td>
+<td>Roles defined</td>
+<td>Partial</td>
+<td>docs/member-briefs/*.md; docs/final-plan-to-defense.md owners table;
+docs/team-task-sheet.md. ER2 report says 'Decide team roles: Not done'
+(docs/Progress Report 02.md)</td>
+<td>Roles existed only from Nov 25; say so; fold into charter</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-06</td>
+<td>686-689</td>
+<td>Internal governance and working agreements</td>
+<td>Missing</td>
+<td>Only rules list in final-plan-to-defense.md (daily log, stand-up
+9:30pm); docs/team-charter.md absent</td>
+<td>Short team charter (how we decide, what if a task slips)</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-07</td>
+<td>686-689</td>
+<td>Decision process</td>
+<td>Partial</td>
+<td>docs/decisions-log.md (70 lines, decisions with evidence); no stated
+process for how decisions are made</td>
+<td>State the process in charter; keep log current</td>
+<td>Khemraj</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-08</td>
+<td>686-689</td>
+<td>Timeline and lifecycle (team-defined)</td>
+<td>Partial</td>
+<td>docs/two-week-plan.md; docs/final-plan-to-defense.md; spiral model
+in prototypes/README.md and ER3 draft</td>
+<td>No single 'why spiral, alternatives, how it changed' document
+(gap-audit A2)</td>
+<td>Khemraj</td>
+<td>Slide: method (point 4, Khemraj)</td>
+</tr>
+<tr>
+<td>P3-09</td>
+<td>686-689</td>
+<td>Documentation strategy</td>
+<td>Partial</td>
+<td>docs/ (decisions-log, daily-log, design-rationale); README</td>
+<td>daily-log.md is empty (header only); no stated strategy</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-10</td>
+<td>686-689</td>
+<td>Coordination mechanisms (technical responsibilities,
+communication)</td>
+<td>Partial</td>
+<td>Stand-up and rules in final-plan-to-defense.md; Teams chat</td>
+<td>No minutes recorded; charter missing</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-11</td>
+<td>696-703</td>
+<td>Team defines own rubrics for evaluated dimensions</td>
+<td>Missing</td>
+<td>docs/team-rubric.md does not exist (confirmed)</td>
+<td>Write weak/acceptable/strong rubric for product, method, impact</td>
+<td>Aakriti</td>
+<td>Slide (point 7, Aakriti)</td>
+</tr>
+<tr>
+<td>P3-12</td>
+<td>696-703</td>
+<td>Rubric explains why criteria appropriate</td>
+<td>Missing</td>
+<td>None</td>
+<td>Rationale section in rubric file</td>
+<td>Aakriti</td>
+<td>Slide (point 7)</td>
+</tr>
+<tr>
+<td>P3-13</td>
+<td>696-703</td>
+<td>Rubric states quality model it embodies</td>
+<td>Missing</td>
+<td>None</td>
+<td>Quality model paragraph</td>
+<td>Aakriti</td>
+<td>Slide (point 7)</td>
+</tr>
+<tr>
+<td>P3-14</td>
+<td>696-703</td>
+<td>Rubric states what evidence can test the criteria</td>
+<td>Missing</td>
+<td>None (impact criteria M1-M4,Q1 in
+docs/impact-criteria-and-release.md name measures, not a rubric)</td>
+<td>Link each rubric dimension to evidence</td>
+<td>Aakriti</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-15</td>
+<td>696-703</td>
+<td>Rubric states limitations and trade-offs of criteria</td>
+<td>Missing</td>
+<td>None</td>
+<td>Limitations section</td>
+<td>Aakriti</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-16</td>
+<td>703-712</td>
+<td>Validation criteria defined before result known</td>
+<td>Partial</td>
+<td>docs/impact-criteria-and-release.md (thresholds M1-M4, Q1; plan says
+frozen Nov 26). Not done for process/code quality (gap-audit K2).
+Freezing decision row not verified in decisions-log</td>
+<td>Verify freeze row in decisions-log; add process/code criteria</td>
+<td>Aakriti</td>
+<td>Slide (point 7/5)</td>
+</tr>
+<tr>
+<td>P3-17</td>
+<td>713-725</td>
+<td>Judgment from evidence: claim, criteria, evidence, method, reasoning
+(not 'we think this is good')</td>
+<td>Partial</td>
+<td>results/eval/ (untracked), docs/defense-stress-test.md;
+results/summary.md missing</td>
+<td>Write results/summary.md against thresholds; M2 has 0
+participants</td>
+<td>Aakriti</td>
+<td>Slide (point 5/7)</td>
+</tr>
+<tr>
+<td>P3-18</td>
+<td>727-733</td>
+<td>Confront team rubric with teaching-team rubric (compare quality
+models)</td>
+<td>Missing</td>
+<td>docs/team-rubric.md absent; teaching rubric is in
+docs/course/project-overview.md (Product 15%, Methodology 15%, ...)</td>
+<td>Comparison table</td>
+<td>Aakriti</td>
+<td>Slide (point 7)</td>
+</tr>
+<tr>
+<td>P3-19</td>
+<td>727-733</td>
+<td>Identify agreements and disagreements; what each emphasizes or
+omits</td>
+<td>Missing</td>
+<td>None</td>
+<td>Part of comparison</td>
+<td>Aakriti</td>
+<td>Slide (point 7)</td>
+</tr>
+<tr>
+<td>P3-20</td>
+<td>727-733</td>
+<td>Justify retain / revise / reject for own criteria</td>
+<td>Missing</td>
+<td>None</td>
+<td>Verdict per criterion</td>
+<td>Aakriti</td>
+<td>Slide (point 7)</td>
+</tr>
+<tr>
+<td>P3-21</td>
+<td>735-760</td>
+<td>Evidence of competence: observable artifacts/decisions/measurements,
+each explained (not artifact existence alone)</td>
+<td>Partial</td>
+<td>Artifacts exist (decisions-log, evidence-register, impact criteria)
+but no explanation per competency; docs/competency-evidence.md
+absent</td>
+<td>Write competency evidence map</td>
+<td>Aakriti</td>
+<td>Slide (point 7)</td>
+</tr>
+<tr>
+<td>P3-22</td>
+<td>750-760</td>
+<td>Each competency claim names LO, artifact, reasoning</td>
+<td>Missing</td>
+<td>docs/competency-evidence.md absent (gap-audit K6/M)</td>
+<td>Person x competency x LO x artifact x reasoning table</td>
+<td>All (each own rows)</td>
+<td>Slide (point 7) + doc</td>
+</tr>
+<tr>
+<td>P3-23</td>
+<td>765-790</td>
+<td>LOs for the 7 assessed competencies (ASE
+A.1,B.1,C.1,D.1,F.1,G.1,I.1) visible across the project</td>
+<td>Partial</td>
+<td>No mapping. Candidates: A.1 spiral/prototypes README; B.1
+research/evidence-register.md; C.1 docs/system-analysis.md (evidence
+rows open); D.1 impact criteria; F.1 reports/defense; G.1 weak (1
+contributor in git beyond lead); I.1 research/reading-list.md</td>
+<td>Map each LO to artifact</td>
+<td>Aakriti</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-24</td>
+<td>866-880 matrix row</td>
+<td>Competency: Apply a scientific method: which artifact(s)/LO show
+it</td>
+<td>Partial</td>
+<td>docs/impact-criteria-and-release.md (thresholds before test);
+research/research-questions.md; 11 hypotheses in ER3 draft (untracked);
+results/summary.md missing</td>
+<td>Add to competency-evidence.md with LO code and reasoning (no mapping
+exists)</td>
+<td>Aakriti</td>
+<td>Slide (point 7) / doc</td>
+</tr>
+<tr>
+<td>P3-25</td>
+<td>866-880 matrix row</td>
+<td>Competency: Reason across disciplines: which artifact(s)/LO show
+it</td>
+<td>Partial</td>
+<td>research/how-a-pdf-reaches-a-screen-reader.md; SAS interview;
+accessibility+ML+education sources in research/evidence-register.md</td>
+<td>Add to competency-evidence.md with LO code and reasoning (no mapping
+exists)</td>
+<td>Khemraj</td>
+<td>Slide (point 7) / doc</td>
+</tr>
+<tr>
+<td>P3-26</td>
+<td>866-880 matrix row</td>
+<td>Competency: Arbitrate under constraints: which artifact(s)/LO show
+it</td>
+<td>Partial</td>
+<td>docs/decisions-log.md (GPU pivot Oct 7, braille/Nemeth dropped);
+resource-and-cost-register.md is an empty template (no hours/rate)</td>
+<td>Add to competency-evidence.md with LO code and reasoning (no mapping
+exists)</td>
+<td>Khemraj</td>
+<td>Slide (point 7) / doc</td>
+</tr>
+<tr>
+<td>P3-27</td>
+<td>866-880 matrix row</td>
+<td>Competency: Evaluate technical consequences: which artifact(s)/LO
+show it</td>
+<td>Partial</td>
+<td>docs/defense-stress-test.md; results/eval/ (untracked); Q1
+VoiceOver/NVDA not done</td>
+<td>Add to competency-evidence.md with LO code and reasoning (no mapping
+exists)</td>
+<td>Khemraj</td>
+<td>Slide (point 7) / doc</td>
+</tr>
+<tr>
+<td>P3-28</td>
+<td>866-880 matrix row</td>
+<td>Competency: Produce added value: which artifact(s)/LO show it</td>
+<td>Missing</td>
+<td>M2 comprehension has 0 participants (gap-audit F6/I1); no observed
+value for users</td>
+<td>Add to competency-evidence.md with LO code and reasoning (no mapping
+exists)</td>
+<td>Shrijana</td>
+<td>Slide (point 7) / doc</td>
+</tr>
+<tr>
+<td>P3-29</td>
+<td>866-880 matrix row</td>
+<td>Competency: Design human-centred systems: which artifact(s)/LO show
+it</td>
+<td>Partial</td>
+<td>docs/design-rationale.md; axe-core 0 violations; student replies
+research/interviews/2026-11-30-*.md (untracked, not summarized)</td>
+<td>Add to competency-evidence.md with LO code and reasoning (no mapping
+exists)</td>
+<td>Shrijana</td>
+<td>Slide (point 7) / doc</td>
+</tr>
+<tr>
+<td>P3-30</td>
+<td>866-880 matrix row</td>
+<td>Competency: Advise in service of other fields: which artifact(s)/LO
+show it</td>
+<td>Partial</td>
+<td>SAS interview (research/interviews/) and outreach/; no advice
+artifact to SAS/CTL; scaling strategy not written</td>
+<td>Add to competency-evidence.md with LO code and reasoning (no mapping
+exists)</td>
+<td>Khemraj</td>
+<td>Slide (point 7) / doc</td>
+</tr>
+<tr>
+<td>P3-31</td>
+<td>866-880 matrix row</td>
+<td>Competency: Organize large-scale teams: which artifact(s)/LO show
+it</td>
+<td>Missing</td>
+<td>Only 4-person team; no charter; contribution evidence thin (git: 57
+vs 1 commit). Possible weak artifact: member-briefs and task sheet</td>
+<td>Add to competency-evidence.md with LO code and reasoning (no mapping
+exists)</td>
+<td>Abhinav</td>
+<td>Slide (point 7) / doc</td>
+</tr>
+<tr>
+<td>P3-32</td>
+<td>866-880 matrix row</td>
+<td>Competency: Justify through literature: which artifact(s)/LO show
+it</td>
+<td>Partial</td>
+<td>research/evidence-register.md (60 sources); investigation-dossier
+references (untracked)</td>
+<td>Add to competency-evidence.md with LO code and reasoning (no mapping
+exists)</td>
+<td>Khemraj</td>
+<td>Slide (point 7) / doc</td>
+</tr>
+<tr>
+<td>P3-33</td>
+<td>866-880 matrix row</td>
+<td>Competency: Judge literature critically: which artifact(s)/LO show
+it</td>
+<td>Partial</td>
+<td>Strength ratings in evidence-register.md;
+docs/paper-reading-division.md (116 papers); summaries in
+research/summaries</td>
+<td>Add to competency-evidence.md with LO code and reasoning (no mapping
+exists)</td>
+<td>Khemraj</td>
+<td>Slide (point 7) / doc</td>
+</tr>
+<tr>
+<td>P3-34</td>
+<td>866-880 matrix row</td>
+<td>Competency: Adapt knowledge to new contexts: which artifact(s)/LO
+show it</td>
+<td>Partial</td>
+<td>Pivot from GPU plan to accessible lecture slides (decisions-log,
+Progress Report 02); no reflection stating it</td>
+<td>Add to competency-evidence.md with LO code and reasoning (no mapping
+exists)</td>
+<td>Abhinav</td>
+<td>Slide (point 7) / doc</td>
+</tr>
+<tr>
+<td>P3-35</td>
+<td>866-880 matrix row</td>
+<td>Competency: Learn autonomously: which artifact(s)/LO show it</td>
+<td>Partial</td>
+<td>PDF scan done by team (research/pdf-scan), outreach; reflections
+absent to show it</td>
+<td>Add to competency-evidence.md with LO code and reasoning (no mapping
+exists)</td>
+<td>All</td>
+<td>Slide (point 7) / doc</td>
+</tr>
+<tr>
+<td>P3-36</td>
+<td>866-880 matrix row</td>
+<td>Competency: Demonstrate professionalism: which artifact(s)/LO show
+it</td>
+<td>Partial</td>
+<td>docs/ai-use-disclosure.md (members must confirm), consent/study plan
+in research/study; daily-log empty; cohort email flagged missing
+evidence</td>
+<td>Add to competency-evidence.md with LO code and reasoning (no mapping
+exists)</td>
+<td>Shrijana</td>
+<td>Slide (point 7) / doc</td>
+</tr>
+<tr>
+<td>P3-37</td>
+<td>866-880 matrix row</td>
+<td>Competency: Distinguish engineering from development: which
+artifact(s)/LO show it</td>
+<td>Partial</td>
+<td>ER1 feedback (docs/feedback/) led to problem-first rewrite in ER3
+draft (untracked); no feedback-to-action table</td>
+<td>Add to competency-evidence.md with LO code and reasoning (no mapping
+exists)</td>
+<td>Abhinav</td>
+<td>Slide (point 7) / doc</td>
+</tr>
+<tr>
+<td>P3-38</td>
+<td>866-880 matrix row</td>
+<td>Competency: Model formally: which artifact(s)/LO show it</td>
+<td>Partial</td>
+<td>Layered description schema (JSON/MathML) in prototype/;
+docs/system-analysis.md UML (evidence rows open)</td>
+<td>Add to competency-evidence.md with LO code and reasoning (no mapping
+exists)</td>
+<td>Abhinav</td>
+<td>Slide (point 7) / doc</td>
+</tr>
+<tr>
+<td>P3-39</td>
+<td>896-910</td>
+<td>Autonomy: explain what team did and why approach appropriate</td>
+<td>Partial</td>
+<td>docs/design-rationale.md, decisions-log.md; no single
+method-justification doc (gap-audit A2)</td>
+<td>Method justification section</td>
+<td>Khemraj</td>
+<td>Slide (point 4)</td>
+</tr>
+<tr>
+<td>P3-40</td>
+<td>896-910</td>
+<td>Alternatives considered</td>
+<td>Partial</td>
+<td>Oct 10-25 five-problem comparison (final-plan history);
+decisions-log</td>
+<td>Collect alternatives per major decision</td>
+<td>Khemraj</td>
+<td>Slide (project history, Abhinav)</td>
+</tr>
+<tr>
+<td>P3-41</td>
+<td>896-910</td>
+<td>Information that informed decisions</td>
+<td>Partial</td>
+<td>research/evidence-register.md, SAS interview, PDF scan</td>
+<td>Link decisions to evidence IDs</td>
+<td>Khemraj</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-42</td>
+<td>896-910</td>
+<td>Assumptions and risks accepted</td>
+<td>Partial</td>
+<td>Risks section in docs/final-plan-to-defense.md;
+docs/risks-and-limits.md does not exist</td>
+<td>Write risks-and-limits.md</td>
+<td>Khemraj</td>
+<td>Slide (point 6)</td>
+</tr>
+<tr>
+<td>P3-43</td>
+<td>896-910</td>
+<td>How approach evolved when environment contradicted assumptions</td>
+<td>Partial</td>
+<td>Pivots Oct 7, Nov 25 in decisions-log; project history table</td>
+<td>Tie each pivot to what was learned (gap-audit I3)</td>
+<td>Abhinav</td>
+<td>Slide (project history)</td>
+</tr>
+<tr>
+<td>P3-44</td>
+<td>896-910</td>
+<td>Team itself approaches teaching team, exposes uncertainties, seeks
+feedback</td>
+<td>Partial</td>
+<td>ER1-ER3 held; docs/feedback/feedback-nov-2026.md untracked; Nov 26
+email to professor planned, sent status unknown</td>
+<td>Feedback -&gt; action table (gap-audit L1)</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-45</td>
+<td>912-925</td>
+<td>Do not treat lack of instructor objection as validation / team owns
+decisions</td>
+<td>Partial</td>
+<td>Not evidenced either way; gap-audit L2</td>
+<td>Do not cite instructor feedback as proof in report or slides</td>
+<td>Aakriti</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-46</td>
+<td>930-945</td>
+<td>Use 3 scheduled milestones: present current state of problem,
+project, evidence</td>
+<td>Partial</td>
+<td>docs/Progress Report 01.md, 02.md (+pdf); Expert Review 03.md
+untracked draft</td>
+<td>Commit ER3; final closure</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-47</td>
+<td>930-945</td>
+<td>Show which LOs/competencies are observable at each milestone</td>
+<td>Missing</td>
+<td>No LO mapping in any report</td>
+<td>Add LO table to ER3/final</td>
+<td>Aakriti</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-48</td>
+<td>930-945</td>
+<td>Confront decisions with expert questions; identify blind spots</td>
+<td>Partial</td>
+<td>docs/feedback/feedback-nov-2026.md; docs/defense-stress-test.md</td>
+<td>Record responses to each question</td>
+<td>Khemraj</td>
+<td>Slide (Q&amp;A prep)</td>
+</tr>
+<tr>
+<td>P3-49</td>
+<td>930-945</td>
+<td>Decide whether trajectory should change</td>
+<td>Partial</td>
+<td>Pivot Nov 25 (decisions-log); two-week plan</td>
+<td>Document decision after each ER</td>
+<td>Abhinav</td>
+<td>Slide (project history)</td>
+</tr>
+<tr>
+<td>P3-50</td>
+<td>946-950</td>
+<td>Team-defined internal milestones (beyond the 3), met/missed
+recorded</td>
+<td>Partial</td>
+<td>docs/two-week-plan.md, final-plan-to-defense.md; no met/missed
+record (gap-audit L3)</td>
+<td>Record outcomes</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-51</td>
+<td>946-950</td>
+<td>Additional expert reviews requested when useful</td>
+<td>Missing</td>
+<td>No evidence any extra review was requested</td>
+<td>State honestly if none</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-52</td>
+<td>960-1000</td>
+<td>Team Progress Report at ER1</td>
+<td>Partial</td>
+<td>docs/Progress Report 01.md/.pdf. Feedback: narrative,
+solution-oriented, future tense (docs/feedback/)</td>
+<td>Cannot change submitted; note in final</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-53</td>
+<td>960-1000</td>
+<td>Team Progress Report at ER2</td>
+<td>Partial</td>
+<td>docs/Progress Report 02.md/.pdf. Feedback: 'reflective report, not a
+progress report'; roles not set</td>
+<td>Same</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-54</td>
+<td>960-1000</td>
+<td>Team Progress Report at ER3</td>
+<td>Partial</td>
+<td>docs/Expert Review 03.md (untracked draft)</td>
+<td>Finalize and commit; cover drift, residual risk, impact
+readiness</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-55</td>
+<td>960-1000</td>
+<td>Final milestone team report (docs/Final Report.md)</td>
+<td>Missing</td>
+<td>File not present</td>
+<td>Write on 7 defense points</td>
+<td>All</td>
+<td>Defense deck</td>
+</tr>
+<tr>
+<td>P3-56</td>
+<td>985-1000</td>
+<td>Progress report traces evolution: scope, stakeholders, assumptions,
+requirements, architecture, resources, schedule, risks, experiments,
+evidence, costs, outcomes</td>
+<td>Partial</td>
+<td>Spread across docs; traceability.md, cost-tracking.md,
+hypotheses-final.md, risks-and-limits.md all absent</td>
+<td>Create planned files</td>
+<td>Aakriti</td>
+<td>Slide (points 4,7)</td>
+</tr>
+<tr>
+<td>P3-57</td>
+<td>985-1000</td>
+<td>Progress report not advertising progress; inspectable</td>
+<td>Partial</td>
+<td>ER2 admitted lag honestly; ER1 criticised</td>
+<td>Keep honest tone</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-58</td>
+<td>1004-1018</td>
+<td>Individual reflective report: Abhinav, ER1</td>
+<td>Missing</td>
+<td>docs/reflections/ holds README only; none for Abhinav.
+investigation-dossier/reflections/ (untracked) is another project</td>
+<td>Write docs/reflections/abhinav-er1.md from README template; copy
+Brightspace submission if one exists</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-59</td>
+<td>1004-1018</td>
+<td>Individual reflective report: Shrijana, ER1</td>
+<td>Missing</td>
+<td>docs/reflections/ holds README only; none for Shrijana.
+investigation-dossier/reflections/ (untracked) is another project</td>
+<td>Write docs/reflections/shrijana-er1.md from README template; copy
+Brightspace submission if one exists</td>
+<td>Shrijana</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-60</td>
+<td>1004-1018</td>
+<td>Individual reflective report: Aakriti, ER1</td>
+<td>Missing</td>
+<td>docs/reflections/ holds README only; none for Aakriti.
+investigation-dossier/reflections/ (untracked) is another project</td>
+<td>Write docs/reflections/aakriti-er1.md from README template; copy
+Brightspace submission if one exists</td>
+<td>Aakriti</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-61</td>
+<td>1004-1018</td>
+<td>Individual reflective report: Khemraj, ER1</td>
+<td>Missing</td>
+<td>docs/reflections/ holds README only; none for Khemraj.
+investigation-dossier/reflections/ (untracked) is another project</td>
+<td>Write docs/reflections/khemraj-er1.md from README template; copy
+Brightspace submission if one exists</td>
+<td>Khemraj</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-62</td>
+<td>1004-1018</td>
+<td>Individual reflective report: Abhinav, ER2</td>
+<td>Missing</td>
+<td>docs/reflections/ holds README only; none for Abhinav.
+investigation-dossier/reflections/ (untracked) is another project</td>
+<td>Write docs/reflections/abhinav-er2.md from README template; copy
+Brightspace submission if one exists</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-63</td>
+<td>1004-1018</td>
+<td>Individual reflective report: Shrijana, ER2</td>
+<td>Missing</td>
+<td>docs/reflections/ holds README only; none for Shrijana.
+investigation-dossier/reflections/ (untracked) is another project</td>
+<td>Write docs/reflections/shrijana-er2.md from README template; copy
+Brightspace submission if one exists</td>
+<td>Shrijana</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-64</td>
+<td>1004-1018</td>
+<td>Individual reflective report: Aakriti, ER2</td>
+<td>Missing</td>
+<td>docs/reflections/ holds README only; none for Aakriti.
+investigation-dossier/reflections/ (untracked) is another project</td>
+<td>Write docs/reflections/aakriti-er2.md from README template; copy
+Brightspace submission if one exists</td>
+<td>Aakriti</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-65</td>
+<td>1004-1018</td>
+<td>Individual reflective report: Khemraj, ER2</td>
+<td>Missing</td>
+<td>docs/reflections/ holds README only; none for Khemraj.
+investigation-dossier/reflections/ (untracked) is another project</td>
+<td>Write docs/reflections/khemraj-er2.md from README template; copy
+Brightspace submission if one exists</td>
+<td>Khemraj</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-66</td>
+<td>1004-1018</td>
+<td>Individual reflective report: Abhinav, ER3</td>
+<td>Missing</td>
+<td>docs/reflections/ holds README only; none for Abhinav.
+investigation-dossier/reflections/ (untracked) is another project</td>
+<td>Write docs/reflections/abhinav-er3.md from README template; copy
+Brightspace submission if one exists</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-67</td>
+<td>1004-1018</td>
+<td>Individual reflective report: Shrijana, ER3</td>
+<td>Missing</td>
+<td>docs/reflections/ holds README only; none for Shrijana.
+investigation-dossier/reflections/ (untracked) is another project</td>
+<td>Write docs/reflections/shrijana-er3.md from README template; copy
+Brightspace submission if one exists</td>
+<td>Shrijana</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-68</td>
+<td>1004-1018</td>
+<td>Individual reflective report: Aakriti, ER3</td>
+<td>Missing</td>
+<td>docs/reflections/ holds README only; none for Aakriti.
+investigation-dossier/reflections/ (untracked) is another project</td>
+<td>Write docs/reflections/aakriti-er3.md from README template; copy
+Brightspace submission if one exists</td>
+<td>Aakriti</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-69</td>
+<td>1004-1018</td>
+<td>Individual reflective report: Khemraj, ER3</td>
+<td>Missing</td>
+<td>docs/reflections/ holds README only; none for Khemraj.
+investigation-dossier/reflections/ (untracked) is another project</td>
+<td>Write docs/reflections/khemraj-er3.md from README template; copy
+Brightspace submission if one exists</td>
+<td>Khemraj</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-70</td>
+<td>1004-1018</td>
+<td>Individual reflective report: Abhinav, Final</td>
+<td>Missing</td>
+<td>docs/reflections/ holds README only; none for Abhinav.
+investigation-dossier/reflections/ (untracked) is another project</td>
+<td>Write docs/reflections/abhinav-final.md from README template; copy
+Brightspace submission if one exists</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-71</td>
+<td>1004-1018</td>
+<td>Individual reflective report: Shrijana, Final</td>
+<td>Missing</td>
+<td>docs/reflections/ holds README only; none for Shrijana.
+investigation-dossier/reflections/ (untracked) is another project</td>
+<td>Write docs/reflections/shrijana-final.md from README template; copy
+Brightspace submission if one exists</td>
+<td>Shrijana</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-72</td>
+<td>1004-1018</td>
+<td>Individual reflective report: Aakriti, Final</td>
+<td>Missing</td>
+<td>docs/reflections/ holds README only; none for Aakriti.
+investigation-dossier/reflections/ (untracked) is another project</td>
+<td>Write docs/reflections/aakriti-final.md from README template; copy
+Brightspace submission if one exists</td>
+<td>Aakriti</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-73</td>
+<td>1004-1018</td>
+<td>Individual reflective report: Khemraj, Final</td>
+<td>Missing</td>
+<td>docs/reflections/ holds README only; none for Khemraj.
+investigation-dossier/reflections/ (untracked) is another project</td>
+<td>Write docs/reflections/khemraj-final.md from README template; copy
+Brightspace submission if one exists</td>
+<td>Khemraj</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-74</td>
+<td>1004-1018</td>
+<td>Reflections show beliefs, evidence, alternatives, choice,
+expectation vs outcome, change (not diary/contribution summary)</td>
+<td>Partial</td>
+<td>Template + hints in docs/reflections/README.md; gap-audit M
+checklist</td>
+<td>Content not written</td>
+<td>All</td>
+<td>doc only</td>
+</tr>
+<tr>
+<td>P3-75</td>
+<td>1020-1028</td>
+<td>Use milestone templates as memory aids, adapt</td>
+<td>Done</td>
+<td>docs/course/expert-review-0*.md, docs/reflections/README.md
+used</td>
+<td>None</td>
+<td>Abhinav</td>
+<td>doc only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-4-final-defense-evaluation-ai-disclosure-10291175">Part 4:
+Final defense, evaluation, AI disclosure (1029–1175)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Guide line</th>
+<th>Requirement (short)</th>
+<th>Status</th>
+<th>Evidence file(s)</th>
+<th>What is still needed</th>
+<th>Owner</th>
+<th>Defense slide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P4-01</td>
+<td>1033-1037</td>
+<td>Defense = demo of working release + evidence-based argument linking
+problem, intervention, process, observed effect, impact</td>
+<td>Partial</td>
+<td><code>docs/final-plan-to-defense.md</code> (run sheet);
+<code>docs/defense-deck-plan.md</code></td>
+<td>Argument chain is planned, but the observed-effect and impact links
+have no data (see P4-10, P4-12). Final report
+(<code>docs/Final Report.md</code>) does not exist. Slot is Dec 21 per
+<code>docs/demo-dec21-plan.md</code>; the run sheet still assumes Dec 2
+and 20 min, so timing is unconfirmed</td>
+<td>Abhinav (lead), all</td>
+<td>cover, close</td>
+</tr>
+<tr>
+<td>P4-02</td>
+<td>1040</td>
+<td>Not a product pitch; no business model</td>
+<td>Done</td>
+<td><code>docs/defense-deck-plan.md</code> (no pricing or market
+slides); <code>docs/splash-guide-gap-audit.md</code> N row "no business
+model"</td>
+<td>Keep it that way. Slide <code>costs</code> must show resource cost,
+not pricing. Re-check the real deck</td>
+<td>Abhinav</td>
+<td>costs, scale</td>
+</tr>
+<tr>
+<td>P4-03</td>
+<td>1046</td>
+<td>Problem is real: documented with evidence</td>
+<td>Partial</td>
+<td><code>research/evidence-register.md</code> (60 rows);
+<code>research/pdf-scan/README.md</code> and
+<code>scan-results.csv</code> (27 PDFs);
+<code>research/interviews/README.md</code> (SAS, Nov 24);
+<code>docs/Expert Review 03.md</code></td>
+<td>The anonymized SAS summary
+<code>research/interviews/2026-11-24-sas.md</code> is not in the repo.
+Outreach counts (about 8 orgs, 10 individuals) have no sent-email log
+(<code>docs/demo-dec21-plan.md</code>). Survey response count not in
+repo</td>
+<td>Aakriti (Khemraj writes the SAS summary)</td>
+<td>problem, evidence</td>
+</tr>
+<tr>
+<td>P4-04</td>
+<td>1046</td>
+<td>Problem is bounded (declared scope, operational definition)</td>
+<td>Done</td>
+<td><code>docs/impact-criteria-and-release.md</code> section 1 (scope
+table, operational definition); <code>docs/system-analysis.md</code>
+section 1</td>
+<td>File still says "Status: DRAFT" in its header. Freeze it with a
+dated decision row, or say it is a draft</td>
+<td>Aakriti</td>
+<td>fivew, limits</td>
+</tr>
+<tr>
+<td>P4-05</td>
+<td>1046</td>
+<td>Evidence is from the ACTUAL target context (UWindsor, real blind
+students)</td>
+<td>Missing</td>
+<td><code>research/interviews/2026-11-30-acb-students-reply.md</code>
+(one email reply from a US student leader); scan covers public CS
+lectures only (<code>docs/defense-deck-plan.md</code> slide 2 note)</td>
+<td>No UWindsor PDF scan
+(<code>research/pdf-scan/uwindsor-results.md</code> absent). No
+blind-student session; the only student voice is one email. Say so
+plainly (as <code>docs/demo-dec21-plan.md</code> advises)</td>
+<td>Aakriti, Khemraj (scan), Shrijana (students)</td>
+<td>problem, evidence, limits</td>
+</tr>
+<tr>
+<td>P4-06</td>
+<td>1047</td>
+<td>Intervention point and scope follow from analysis of the larger
+system, not a predetermined idea</td>
+<td>Partial</td>
+<td><code>docs/system-analysis.md</code> (system map, four roles,
+why-not-done-before, UML); <code>docs/decisions-log.md</code>;
+<code>docs/final-plan-to-defense.md</code> project history (GPU plan
+dropped Oct 7)</td>
+<td>Gap audit lists C1-C4, E8 as open "evidence rows"; the file is
+written but evidence rows still open. Needs a link from each choice
+(student end, HTML, no tagged PDF) to a log entry</td>
+<td>Abhinav</td>
+<td>sysmap, roles, whynot, history</td>
+</tr>
+<tr>
+<td>P4-07</td>
+<td>1047</td>
+<td>Computational intervention is feasible under intended
+conditions</td>
+<td>Partial</td>
+<td><code>prototype/runs.csv</code> (98 slides in under 2 min);
+<code>results/eval/summary.md</code>; <code>deploy/README.md</code>
+(Vercel: Ask works, upload and braille remake disabled);
+<code>docs/impact-criteria-and-release.md</code> section 2</td>
+<td>Never run on UWindsor slides or a student's own device and screen
+reader. Privacy: real student files would go to Google; not cleared with
+SAS or the privacy office (<code>docs/ai-use-disclosure.md</code>
+section 3)</td>
+<td>Abhinav</td>
+<td>arch, whynot, limits</td>
+</tr>
+<tr>
+<td>P4-08</td>
+<td>1048</td>
+<td>Working release demonstrated in operation</td>
+<td>Partial</td>
+<td><code>prototype/</code> (run.py, describe.py, build_html.py, ask.py,
+braille.py); <code>webapp/</code>; live site per
+<code>deploy/README.md</code>; <code>docs/demo-dec21-plan.md</code>
+(script); <code>results/p1-ask/acceptance-2026-12-16*.json</code>;
+<code>results/p2-braille/</code></td>
+<td>Release items 1-5 of <code>impact-criteria-and-release.md</code>
+section 2 not evidenced as done: no <code>v1.0</code> tag verified,
+hand-written <code>slides.json</code> still in <code>prototype/</code>,
+upload only works on laptop (disabled on Vercel). Backup demo video not
+in repo. Demo has no VoiceOver rehearsal on record</td>
+<td>Abhinav</td>
+<td>demo, reqs, arch</td>
+</tr>
+<tr>
+<td>P4-09</td>
+<td>1048</td>
+<td>Demo uses relevant data, integrations, users, dependencies,
+operating conditions behind the claims</td>
+<td>Partial</td>
+<td><code>docs/demo-dec21-plan.md</code> (checked claim table);
+<code>prototypes/P1-explain-and-ask/TEST-REPORT.md</code>;
+<code>prototypes/P2-braille/TEST-REPORT.md</code></td>
+<td>Data is public CS231n slides, not UWindsor. No real user in the
+loop. Braille: no braille reader has checked it (deck plan slide 14).
+Limit demo claims to what was run</td>
+<td>Abhinav</td>
+<td>demo, ask, braille</td>
+</tr>
+<tr>
+<td>P4-10</td>
+<td>1049</td>
+<td>Method: choices deliberate, informed, traceable, adapted as evidence
+changed</td>
+<td>Partial</td>
+<td><code>docs/decisions-log.md</code> (about 70 lines, entries through
+Dec 16 with Options / Evidence / Would change if);
+<code>prototypes/README.md</code> (spiral loops);
+<code>docs/prototype-engineering-approach.md</code>;
+<code>docs/feedback/feedback-nov-2026.md</code></td>
+<td>Deck plan itself admits early-loop step-4 decisions were not written
+until Dec 16. No feedback to action table (ER1, ER2).
+<code>docs/daily-log.md</code> is header-only, so process traceability
+by person is thin. No single "why spiral, which alternatives" document
+(gap audit A2)</td>
+<td>Khemraj</td>
+<td>method, history</td>
+</tr>
+<tr>
+<td>P4-11</td>
+<td>1049</td>
+<td>Explain how process, controls, trade-offs, resources, uncertainty,
+constraints shaped quality and outcomes</td>
+<td>Missing</td>
+<td><code>docs/resource-and-cost-register.md</code> (template only:
+rate, hours, API dollars all blank);
+<code>docs/impact-criteria-and-release.md</code> section 7 (plan
+only)</td>
+<td>No hours, no rate decision, no API cost. M4 cost per lecture is
+"n/a" (<code>prototype/runs.csv</code>). No
+<code>docs/cost-tracking.md</code>, no hypotheses-final, no
+risks-and-limits file. Slide <code>costs</code> must not be shown with
+brackets</td>
+<td>Khemraj (Abhinav owns cost and run log)</td>
+<td>costs, method, quality</td>
+</tr>
+<tr>
+<td>P4-12</td>
+<td>1050</td>
+<td>Observed evidence the problem disappeared or hit the success
+threshold within scope</td>
+<td>Missing</td>
+<td><code>docs/impact-criteria-and-release.md</code> section 3
+(thresholds) and section 4 (0-participant rule);
+<code>results/sim/summary.md</code> (AI personas, labelled not impact
+evidence)</td>
+<td>M2: 0 participants, so NOT MET and must be stated as such. M1 not
+measured as defined (no 20-slide set, no independent key facts, no
+<code>results/m1-accuracy.md</code>). Proxy results: AI2D 90%, ChartQA
+88%, Ask 14/15 (one grader, second pending) are not M1</td>
+<td>Shrijana (M2), Aakriti (M1 scoring)</td>
+<td>impact, ask, limits</td>
+</tr>
+<tr>
+<td>P4-13</td>
+<td>1050</td>
+<td>No reliance on hypothetical future performance</td>
+<td>Partial</td>
+<td><code>docs/demo-dec21-plan.md</code> legend (unbacked claims
+flagged); <code>docs/splash-guide-gap-audit.md</code> G3</td>
+<td>Future-tense claims (braille checked by a reader, SAS January study,
+Brightspace plug-in) must be worded as "not done". Check final deck
+wording</td>
+<td>Aakriti</td>
+<td>limits, impact</td>
+</tr>
+<tr>
+<td>P4-14</td>
+<td>1051</td>
+<td>Impact is real by the criteria defined in advance</td>
+<td>Partial</td>
+<td><code>docs/impact-criteria-and-release.md</code> (M1-M4, Q1);
+<code>docs/splash-guide-gap-audit.md</code> F-table (verdicts)</td>
+<td>Only M3 has data (98 slides under 2 min, met). M4 not measured
+(price not set). Q1 half done: axe 0 violations
+(<code>prototypes/WEB-APP.md</code>), VoiceOver and NVDA walk-through
+"Not done". No <code>results/summary.md</code> (planned for Aakriti,
+absent). Do not round "not measured" up</td>
+<td>Aakriti (table), Khemraj (M3, M4, Q1)</td>
+<td>impact, quality</td>
+</tr>
+<tr>
+<td>P4-15</td>
+<td>1051</td>
+<td>Credible strategy to scale, with technical, organizational, human,
+data, regulatory, financial conditions</td>
+<td>Missing</td>
+<td>Only slide <code>scale</code> in
+<code>docs/defense-deck-plan.md</code> (cites a MOCKUP file); gap audit
+N6 lists topics</td>
+<td><code>docs/scaling-strategy.md</code> not written. Must cover
+SAS/CTL adoption, cost per term, privacy of student files sent to
+Gemini, AODA, model drift. Cost-to-scale needs M4 (H11)</td>
+<td>Khemraj</td>
+<td>scale</td>
+</tr>
+<tr>
+<td>P4-16</td>
+<td>1052</td>
+<td>Problem framing and assumptions grounded in evidence</td>
+<td>Partial</td>
+<td><code>research/evidence-register.md</code> (strength ratings);
+<code>research/research-questions.md</code>;
+<code>research/problem-evidence-plan.md</code></td>
+<td>Hypotheses H1-H11 final status not written
+(<code>docs/hypotheses-final.md</code> absent). Assumptions not each
+tied to a row</td>
+<td>Aakriti (Khemraj writes hypotheses)</td>
+<td>evidence, limits</td>
+</tr>
+<tr>
+<td>P4-17</td>
+<td>1052</td>
+<td>Engineering choices, validation criteria, quality judgments and
+conclusions grounded in evidence</td>
+<td>Partial</td>
+<td><code>docs/decisions-log.md</code> (Evidence lines);
+<code>docs/impact-criteria-and-release.md</code>;
+<code>prototypes/*/TEST-REPORT.md</code></td>
+<td>No requirements traceability table
+(<code>docs/traceability.md</code> absent). No quality model. Some
+graders are the builders (AI-graded Ask test)</td>
+<td>Aakriti</td>
+<td>quality, ask, braille</td>
+</tr>
+<tr>
+<td>P4-18</td>
+<td>1062-1069</td>
+<td>Evaluation is end-of-semester, evidence and individual work made
+observable</td>
+<td>Partial</td>
+<td><code>docs/member-briefs/*.md</code>;
+<code>docs/final-plan-to-defense.md</code> (own-account commit
+rule)</td>
+<td>Contribution evidence is weak: <code>docs/daily-log.md</code> header
+only (no back-fill), repo history shows commits mostly by one member
+(per gap audit: 54 vs 1; git is not present in the repo copy so not
+re-verified here). Paper notes by member not in
+<code>research/papers/</code></td>
+<td>All (each own work)</td>
+<td>close, rubric</td>
+</tr>
+<tr>
+<td>P4-19</td>
+<td>1077</td>
+<td>Product quality, 15%, group: originality, operational completeness,
+fitness, documented impact, resolves problem in scope</td>
+<td>Partial</td>
+<td><code>prototype/</code>, <code>webapp/</code>,
+<code>docs/design-rationale.md</code>,
+<code>docs/system-analysis.md</code> (why-not-done-before)</td>
+<td>Originality argument must show engineering around Gemini (layered
+prompt, accuracy tests, scope limits); documented impact is open
+(P4-12). Real-context fitness unproven</td>
+<td>Abhinav</td>
+<td>whynot, demo, impact</td>
+</tr>
+<tr>
+<td>P4-20</td>
+<td>1078</td>
+<td>Methodology quality, 15%, group: rigour, coherence, adaptability,
+traceability, justified resources</td>
+<td>Partial</td>
+<td><code>docs/decisions-log.md</code>;
+<code>prototypes/README.md</code>;
+<code>docs/final-plan-to-defense.md</code></td>
+<td>Resource justification empty (P4-11). Traceability weak before Nov
+25 (gap audit E7). Team charter and team rubric absent</td>
+<td>Khemraj</td>
+<td>method, costs</td>
+</tr>
+<tr>
+<td>P4-21</td>
+<td>1079</td>
+<td>Reflection, 10%, individual: reflective reports (assumptions,
+evidence, alternatives, expected vs observed, learning)</td>
+<td>Missing</td>
+<td><code>docs/reflections/README.md</code> (template and hints
+only)</td>
+<td>Zero reflective reports for any of the four members. ER1 and ER2
+reports also not in repo. Abhinav's file in
+<code>investigation-dossier/</code> is for another project (gap audit
+M)</td>
+<td>Each member (own report)</td>
+<td>close</td>
+</tr>
+<tr>
+<td>P4-22</td>
+<td>1084-1090</td>
+<td>Competency Floor: Learning Outcomes made observable in each person's
+work</td>
+<td>Missing</td>
+<td>None. Gap audit K6 and M name the needed
+<code>docs/competency-evidence.md</code></td>
+<td>Competency evidence map absent (person x competency x artifact x
+LO). Team rubric and comparison with the course 15/15/10 rubric absent
+(<code>docs/team-rubric.md</code>; slide <code>rubric</code> is planned
+"to write" and to be cut if not real)</td>
+<td>Aakriti (leads rubric); each member own rows</td>
+<td>rubric, close</td>
+</tr>
+<tr>
+<td>P4-23</td>
+<td>1143-1156</td>
+<td>Calendar: ER1 Oct 9, ER2 Oct 28, ER3 Nov 18, defense Dec 2-9; no
+late penalty</td>
+<td>Partial</td>
+<td><code>docs/Progress Report 01.md</code>,
+<code>docs/Progress Report 02.md</code>,
+<code>docs/Expert Review 03.md</code>;
+<code>docs/feedback/feedback-nov-2026.md</code></td>
+<td>Final defense moved to Dec 21 per
+<code>docs/demo-dec21-plan.md</code>; no file records who approved that
+date. ER3 draft was untracked per gap audit. Confirm slot and update the
+run sheet in <code>docs/final-plan-to-defense.md</code></td>
+<td>Abhinav</td>
+<td>history, cover</td>
+</tr>
+<tr>
+<td>P4-24</td>
+<td>1167-1169</td>
+<td>Disclose generative AI: tool, purpose, verification</td>
+<td>Partial</td>
+<td><code>docs/ai-use-disclosure.md</code> (tools table, Claude and
+Gemini uses with verification, known problems)</td>
+<td>Section 4 per-member table: only Abhinav's row filled and marked "to
+confirm"; Shrijana, Aakriti, Khemraj rows empty. Report-drafting row
+marked "to confirm per report". Each member must confirm their own
+row</td>
+<td>Each member; Abhinav compiles</td>
+<td>ai</td>
+</tr>
+<tr>
+<td>P4-25</td>
+<td>1167-1169</td>
+<td>Disclose collaboration between teams</td>
+<td>Missing</td>
+<td><code>docs/ai-use-disclosure.md</code> section 5 is an unfilled
+"(fill in, or write None)" row</td>
+<td>Write what collaboration occurred (e.g. other teams, classmates
+supplying PDFs) or "None". Nobody has stated it</td>
+<td>Abhinav</td>
+<td>ai</td>
+</tr>
+<tr>
+<td>P4-26</td>
+<td>1169-1171</td>
+<td>Originality and accountability for every claim, decision,
+artifact</td>
+<td>Partial</td>
+<td><code>docs/ai-use-disclosure.md</code> section 6;
+<code>docs/demo-dec21-plan.md</code> (every claim checked against a
+file)</td>
+<td>Each member should be able to explain any file they claim; no record
+of that check. Final deck claims need the same file-check</td>
+<td>All</td>
+<td>ai, limits</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
