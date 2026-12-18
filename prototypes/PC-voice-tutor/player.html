@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Narration for slide __PAGE__</title>
+<style>
+body{font:18px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#111;background:#fff}
+h1{font-size:1.5rem}
+.controls{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+button,select{font:inherit;padding:.6rem 1.1rem;border:2px solid #111;border-radius:6px;background:#fff;color:#111;min-height:44px}
+button.primary{background:#111;color:#fff}
+:focus-visible{outline:4px solid #0b5fff;outline-offset:2px}
+ol{padding-left:1.5rem}
+li{padding:.4rem .6rem;margin:.2rem 0;border-left:6px solid transparent}
+li[aria-current="true"]{background:#fff3b0;border-left-color:#111;font-weight:600}
+.note{font-size:.9rem;color:#333}
+</style></head><body>
+<main>
+<h1>Slide __PAGE__ narration (optional)</h1>
+<p class="note">Your screen reader still reads the slide description. This audio is an extra. It never starts by itself.</p>
+<div class="controls" role="group" aria-label="Narration controls">
+<button id="play" class="primary" type="button">Play narration</button>
+<button id="prev" type="button">Previous line</button>
+<button id="next" type="button">Next line</button>
+<label for="speed">Speed</label>
+<select id="speed"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option><option value="2.5">2.5x</option><option value="3">3x</option></select>
+</div>
+<h2>Transcript</h2>
+<ol id="t"></ol>
+<audio id="a" preload="none"></audio>
+</main>
+<script>
+const M=__MANIFEST__;
+const a=document.getElementById('a'),t=document.getElementById('t'),play=document.getElementById('play'),sp=document.getElementById('speed');
+let cur=0,playing=false;
+M.lines.forEach((l,i)=>{const li=document.createElement('li');li.textContent=l.text;li.dataset.i=i;li.onclick=()=>{cur=i;load();if(playing)a.play()};t.appendChild(li)});
+function mark(){[...t.children].forEach((li,i)=>{if(i===cur)li.setAttribute('aria-current','true');else li.removeAttribute('aria-current')})}
+function load(){a.src=M.lines[cur].file;a.playbackRate=+sp.value;mark()}
+function setPlay(p){playing=p;play.textContent=p?'Pause narration':(cur>0?'Resume narration':'Play narration')}
+play.onclick=()=>{if(playing){a.pause();setPlay(false)}else{if(!a.src)load();a.playbackRate=+sp.value;a.play();setPlay(true)}};
+document.getElementById('next').onclick=()=>{if(cur<M.lines.length-1){cur++;load();if(playing)a.play()}};
+document.getElementById('prev').onclick=()=>{if(cur>0){cur--;load();if(playing)a.play()}};
+sp.onchange=()=>{a.playbackRate=+sp.value};
+a.onended=()=>{if(cur<M.lines.length-1){cur++;load();a.play()}else{cur=0;setPlay(false);mark()}};
+mark();
+</script></body></html>

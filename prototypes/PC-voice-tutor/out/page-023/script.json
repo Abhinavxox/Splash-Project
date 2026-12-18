@@ -1,0 +1,15 @@
+{
+ "page": 23,
+ "model": "gemini-3.6-flash",
+ "lines": [
+  "This slide introduces the L1 distance metric, which measures how different two images are by comparing their grid of pixel values.",
+  "Near the top sits the formula label L1 distance, followed by its mathematical equation.",
+  "Below the formula, three four-by-four grids sit side by side.",
+  "The first grid is labeled test image, followed by a minus sign, then a four-by-four training image grid, an equals sign, and a final pixel-wise absolute differences grid.",
+  "Think of it like placing two square game boards side by side, measuring the difference between matching squares, and putting those differences onto a third board.",
+  "Below the third grid, an arrow labeled add points down to the final total sum of four hundred fifty-six.",
+  "To calculate this distance, each cell in the training image is subtracted from the matching cell in the test image, and the absolute value is recorded in the third grid.",
+  "Finally, all sixteen numbers in the difference grid are added together to produce a single final distance score.",
+  "This process matters because it turns a complex pixel-by-pixel comparison of two images into a single number that summarizes their total difference."
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "page": 22,
+ "model": "gemini-3.6-flash",
+ "lines": [
+  "This slide introduces the Nearest Neighbor classifier using examples of labeled training data and an unlabelled query image.",
+  "At the top sits the slide header titled First classifier: Nearest Neighbor.",
+  "On the left, there is a set of five small images labeled deer, bird, plane, cat, and car, captioned as training data with labels.",
+  "On the right, there is a larger unlabelled image of a cat with a question mark above it, captioned as query data.",
+  "Below these images, a distance metric represents a comparison between the query cat image and the training cat image.",
+  "An arrow points from this image comparison to the real line symbol R.",
+  "Think of it like holding one card in your hand and pairing it up against each card in a stack to compare them.",
+  "The distance metric function takes the query image and a training image as inputs and outputs a real number to measure dissimilarity.",
+  "This process allows the Nearest Neighbor classifier to evaluate comparisons and identify the closest training sample for the unlabelled query data."
+ ]
+}

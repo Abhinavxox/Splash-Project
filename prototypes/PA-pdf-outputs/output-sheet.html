@@ -1,0 +1,362 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>P-A output sheet</title><style>
+@page{size:A4 landscape;margin:8mm}body{font:11px/1.35 Helvetica,Arial,sans-serif;margin:0;color:#111}
+h1{font-size:15px;margin:0 0 4px}.sec{page-break-after:always}.sec:last-child{page-break-after:auto}
+.grid{display:grid;grid-template-columns:1fr 1.25fr 1.1fr 0.9fr;gap:8px}
+.col{border:1px solid #bbb;padding:5px;}.col h2{font-size:11px;margin:0 0 4px;background:#eee;padding:2px}
+img{width:100%;border:1px solid #888}.tac{background:#fff}
+pre{font:7.5px/1.15 'Apple Braille','Menlo',monospace;white-space:pre;margin:0}
+.a{font-size:7px}.m{background:#f6f6f6;padding:2px;margin:2px 0}ul{margin:2px 0;padding-left:14px}
+</style><body>
+<p style="margin:0 0 4px">Prototype P-A output sheet. Source: prototype/out/lecture2 (CS231n lecture 2, pages 22, 23, 52). Braille: UEB grade 2, 32 cells per line, 25 lines per page.</p>
+<div class="sec"><h1>Slide 22</h1><div class="grid">
+<div class="col"><h2>Original slide</h2><img src="assets/slide-022.png" alt="Slide 22"></div>
+<div class="col"><h2>Accessible explanation</h2><b>Overview.</b> This slide introduces the Nearest Neighbor classifier using visual examples of labeled training data and an unlabelled query image. It shows how a distance metric evaluates the dissimilarity between a query image and training images by outputting a real number.<br><b>Parts.</b><ul><li>Slide header: &#x27;First classifier: Nearest Neighbor&#x27;</li><li>Training dataset: Five small images labeled &#x27;deer&#x27;, &#x27;bird&#x27;, &#x27;plane&#x27;, &#x27;cat&#x27;, and &#x27;car&#x27;, captioned below as &#x27;Training data with labels&#x27;.</li><li>Query data: A larger, unlabelled image of a cat marked with a question mark above it and captioned &#x27;query data&#x27; below.</li><li>Distance Metric representation: The phrase &#x27;Distance Metric&#x27; followed by a pair containing the query cat image and the training cat image separated by a comma and enclosed in vertical bars, pointing via an arrow to the real line symbol R.</li></ul>
+<b>Relations.</b> The Nearest Neighbor classifier compares an unlabelled query image against each image in a set of labeled training images. The comparison is formalized by a distance metric function, which takes the query image and a training image as input and produces a real-valued distance score in R to identify the closest neighbor.<br><b>Math.</b><div class="m">\text{Distance Metric} \mid \text{query image}, \text{training image} \mid \rightarrow \mathbb{R}<br><i>The distance metric function takes the query image and a training image as inputs and maps them to a real number.</i></div></div>
+<div class="col"><h2>Braille, Unicode preview (46 lines)</h2><pre>⠠⠎⠇⠊⠙⠑⠀⠼⠃⠃⠲
+⠠⠹⠀⠎⠇⠊⠙⠑⠀⠔⠞⠗⠕⠙⠥⠉⠑⠎⠀⠮⠀⠠⠝⠑⠜⠑⠌
+⠠⠝⠑⠊⠣⠃⠕⠗⠀⠉⠇⠁⠎⠎⠊⠋⠊⠻⠀⠥⠎⠬⠀⠧⠊⠎⠥⠁⠇
+⠑⠭⠁⠍⠏⠇⠑⠎⠀⠷⠀⠇⠁⠃⠑⠇⠫⠀⠞⠗⠁⠔⠬⠀⠙⠁⠞⠁⠀⠯
+⠁⠝⠀⠥⠝⠇⠁⠃⠑⠇⠇⠫⠀⠟⠥⠻⠽⠀⠊⠍⠁⠛⠑⠲⠀⠠⠭⠀⠩⠪⠎
+⠓⠪⠀⠁⠀⠲⠞⠨⠑⠀⠍⠑⠞⠗⠊⠉⠀⠑⠧⠁⠇⠥⠁⠞⠑⠎⠀⠮
+⠲⠎⠊⠍⠊⠇⠜⠰⠽⠀⠆⠞⠀⠁⠀⠟⠥⠻⠽⠀⠊⠍⠁⠛⠑⠀⠯
+⠞⠗⠁⠔⠬⠀⠊⠍⠁⠛⠑⠎⠀⠃⠽⠀⠳⠞⠏⠥⠞⠞⠬⠀⠁⠀⠗⠂⠇
+⠝⠥⠍⠃⠻⠲
+⠠⠐⠏⠒⠀⠠⠎⠇⠊⠙⠑⠀⠓⠂⠙⠻⠒⠀⠄⠠⠋⠌
+⠉⠇⠁⠎⠎⠊⠋⠊⠻⠒⠀⠠⠝⠑⠜⠑⠌⠀⠠⠝⠑⠊⠣⠃⠕⠗⠄
+⠠⠐⠏⠒⠀⠠⠞⠗⠁⠔⠬⠀⠙⠁⠞⠁⠎⠑⠞⠒⠀⠠⠋⠊⠧⠑⠀⠎⠍⠁⠇⠇
+⠊⠍⠁⠛⠑⠎⠀⠇⠁⠃⠑⠇⠫⠀⠄⠙⠑⠻⠄⠂⠀⠄⠃⠊⠗⠙⠄⠂
+⠄⠏⠇⠁⠝⠑⠄⠂⠀⠄⠉⠁⠞⠄⠂⠀⠯⠀⠄⠉⠜⠄⠂⠀⠉⠁⠏⠰⠝⠫
+⠆⠇⠀⠵⠀⠄⠠⠞⠗⠁⠔⠬⠀⠙⠁⠞⠁⠀⠾⠀⠇⠁⠃⠑⠇⠎⠄⠲
+⠠⠐⠏⠒⠀⠠⠟⠥⠻⠽⠀⠙⠁⠞⠁⠒⠀⠠⠁⠀⠇⠜⠛⠻⠂
+⠥⠝⠇⠁⠃⠑⠇⠇⠫⠀⠊⠍⠁⠛⠑⠀⠷⠀⠁⠀⠉⠁⠞⠀⠍⠜⠅⠫⠀⠾⠀⠁
+⠐⠟⠀⠍⠜⠅⠀⠁⠃⠧⠀⠭⠀⠯⠀⠉⠁⠏⠰⠝⠫⠀⠄⠟⠥⠻⠽
+⠙⠁⠞⠁⠄⠀⠆⠇⠲
+⠠⠐⠏⠒⠀⠠⠲⠞⠨⠑⠀⠠⠍⠑⠞⠗⠊⠉⠀⠗⠑⠏⠗⠑⠎⠢⠞⠁⠰⠝⠒
+⠠⠮⠀⠏⠓⠗⠁⠎⠑⠀⠄⠠⠲⠞⠨⠑⠀⠠⠍⠑⠞⠗⠊⠉⠄⠀⠋⠕⠇⠇⠪⠫
+⠃⠽⠀⠁⠀⠏⠁⠊⠗⠀⠒⠞⠁⠔⠬⠀⠮⠀⠟⠥⠻⠽⠀⠉⠁⠞⠀⠊⠍⠁⠛⠑
+⠯⠀⠮⠀⠞⠗⠁⠔⠬⠀⠉⠁⠞⠀⠊⠍⠁⠛⠑⠀⠎⠑⠏⠜⠁⠞⠫⠀⠃⠽⠀⠁
+⠉⠕⠍⠍⠁⠀⠯⠀⠢⠉⠇⠕⠎⠫⠀⠔⠀⠧⠻⠞⠊⠉⠁⠇⠀⠃⠜⠎⠂
+⠏⠕⠔⠞⠬⠀⠧⠊⠁⠀⠁⠝⠀⠜⠗⠪⠀⠞⠕⠀⠮⠀⠗⠂⠇⠀⠇⠔⠑
+
+⠎⠽⠍⠃⠕⠇⠀⠰⠠⠗⠲
+⠠⠓⠪⠀⠮⠀⠐⠏⠎⠀⠗⠑⠇⠁⠞⠑⠒⠀⠠⠮⠀⠠⠝⠑⠜⠑⠌
+⠠⠝⠑⠊⠣⠃⠕⠗⠀⠉⠇⠁⠎⠎⠊⠋⠊⠻⠀⠉⠕⠍⠏⠜⠑⠎⠀⠁⠝
+⠥⠝⠇⠁⠃⠑⠇⠇⠫⠀⠟⠥⠻⠽⠀⠊⠍⠁⠛⠑⠀⠁⠛⠌⠀⠑⠁⠡
+⠊⠍⠁⠛⠑⠀⠔⠀⠁⠀⠎⠑⠞⠀⠷⠀⠇⠁⠃⠑⠇⠫⠀⠞⠗⠁⠔⠬
+⠊⠍⠁⠛⠑⠎⠲⠀⠠⠮⠀⠉⠕⠍⠏⠜⠊⠎⠕⠝⠀⠊⠎⠀⠿⠍⠁⠇⠊⠵⠫
+⠃⠽⠀⠁⠀⠲⠞⠨⠑⠀⠍⠑⠞⠗⠊⠉⠀⠋⠥⠝⠉⠰⠝⠂⠀⠱⠀⠞⠁⠅⠑⠎
+⠮⠀⠟⠥⠻⠽⠀⠊⠍⠁⠛⠑⠀⠯⠀⠁⠀⠞⠗⠁⠔⠬⠀⠊⠍⠁⠛⠑⠀⠵
+⠔⠏⠥⠞⠀⠯⠀⠏⠗⠕⠙⠥⠉⠑⠎⠀⠁⠀⠗⠂⠇⠤⠧⠁⠇⠥⠫⠀⠲⠞⠨⠑
+⠎⠉⠕⠗⠑⠀⠔⠀⠰⠠⠗⠀⠞⠕⠀⠊⠙⠢⠞⠊⠋⠽⠀⠮⠀⠉⠇⠕⠎⠑⠌
+⠝⠑⠊⠣⠃⠕⠗⠲
+⠠⠿⠍⠥⠇⠁⠒⠀⠠⠮⠀⠲⠞⠨⠑⠀⠍⠑⠞⠗⠊⠉⠀⠋⠥⠝⠉⠰⠝
+⠞⠁⠅⠑⠎⠀⠮⠀⠟⠥⠻⠽⠀⠊⠍⠁⠛⠑⠀⠯⠀⠁⠀⠞⠗⠁⠔⠬
+⠊⠍⠁⠛⠑⠀⠵⠀⠔⠏⠥⠞⠎⠀⠯⠀⠍⠁⠏⠎⠀⠮⠍⠀⠞⠕⠀⠁⠀⠗⠂⠇
+⠝⠥⠍⠃⠻⠲
+⠸⠡⠞⠑⠭⠞⠸⠣⠠⠙⠊⠎⠞⠁⠝⠉⠑⠀⠠⠍⠑⠞⠗⠊⠉⠸⠜
+⠸⠡⠍⠊⠙⠀⠸⠡⠞⠑⠭⠞⠸⠣⠟⠥⠑⠗⠽⠀⠊⠍⠁⠛⠑⠸⠜⠂
+⠸⠡⠞⠑⠭⠞⠸⠣⠞⠗⠁⠊⠝⠊⠝⠛⠀⠊⠍⠁⠛⠑⠸⠜⠀⠸⠡⠍⠊⠙
+⠸⠡⠗⠊⠛⠓⠞⠁⠗⠗⠕⠺⠀⠸⠡⠍⠁⠞⠓⠃⠃⠸⠣⠠⠗⠸⠜
+</pre></div>
+<div class="col"><h2>Braille, BRF ASCII</h2><pre class="a">,SLIDE #BB4
+,? SLIDE 9TRODUCES ! ,NE&gt;E/
+,NEI&lt;BOR CLASSIFI] US+ VISUAL
+EXAMPLES ( LABEL$ TRA9+ DATA &amp;
+AN UNLABELL$ QU]Y IMAGE4 ,X %[S
+H[ A 4T.E METRIC EVALUATES !
+4SIMIL&gt;;Y 2T A QU]Y IMAGE &amp;
+TRA9+ IMAGES BY \TPUTT+ A R1L
+NUMB]4
+,&quot;P3 ,SLIDE H1D]3 &#x27;,F/
+CLASSIFI]3 ,NE&gt;E/ ,NEI&lt;BOR&#x27;
+,&quot;P3 ,TRA9+ DATASET3 ,FIVE SMALL
+IMAGES LABEL$ &#x27;DE]&#x27;1 &#x27;BIRD&#x27;1
+&#x27;PLANE&#x27;1 &#x27;CAT&#x27;1 &amp; &#x27;C&gt;&#x27;1 CAP;N$
+2L Z &#x27;,TRA9+ DATA ) LABELS&#x27;4
+,&quot;P3 ,QU]Y DATA3 ,A L&gt;G]1
+UNLABELL$ IMAGE ( A CAT M&gt;K$ ) A
+&quot;Q M&gt;K ABV X &amp; CAP;N$ &#x27;QU]Y
+DATA&#x27; 2L4
+,&quot;P3 ,4T.E ,METRIC REPRES5TA;N3
+,! PHRASE &#x27;,4T.E ,METRIC&#x27; FOLL[$
+BY A PAIR 3TA9+ ! QU]Y CAT IMAGE
+&amp; ! TRA9+ CAT IMAGE SEP&gt;AT$ BY A
+COMMA &amp; 5CLOS$ 9 V]TICAL B&gt;S1
+PO9T+ VIA AN &gt;R[ TO ! R1L L9E
+
+SYMBOL ;,R4
+,H[ ! &quot;PS RELATE3 ,! ,NE&gt;E/
+,NEI&lt;BOR CLASSIFI] COMP&gt;ES AN
+UNLABELL$ QU]Y IMAGE AG/ EA*
+IMAGE 9 A SET ( LABEL$ TRA9+
+IMAGES4 ,! COMP&gt;ISON IS =MALIZ$
+BY A 4T.E METRIC FUNC;N1 : TAKES
+! QU]Y IMAGE &amp; A TRA9+ IMAGE Z
+9PUT &amp; PRODUCES A R1L-VALU$ 4T.E
+SCORE 9 ;,R TO ID5TIFY ! CLOSE/
+NEI&lt;BOR4
+,=MULA3 ,! 4T.E METRIC FUNC;N
+TAKES ! QU]Y IMAGE &amp; A TRA9+
+IMAGE Z 9PUTS &amp; MAPS !M TO A R1L
+NUMB]4
+_*TEXT_&lt;,DISTANCE ,METRIC_&gt;
+_*MID _*TEXT_&lt;QUERY IMAGE_&gt;1
+_*TEXT_&lt;TRAINING IMAGE_&gt; _*MID
+_*RIGHTARROW _*MATHBB_&lt;,R_&gt;
+</pre><h2 style="margin-top:6px">Tactile PNG (Monarch)</h2><img class="tac" src="assets/tactile-022.png" alt="Tactile image"></div>
+</div></div>
+<div class="sec"><h1>Slide 23</h1><div class="grid">
+<div class="col"><h2>Original slide</h2><img src="assets/slide-023.png" alt="Slide 23"></div>
+<div class="col"><h2>Accessible explanation</h2><b>Overview.</b> This slide introduces the L1 distance metric for comparing two images represented as pixel value grids. It presents the mathematical formula for L1 distance along with a worked example showing how pixel-by-pixel absolute differences between a test image and a training image are summed to produce a single scalar distance score.<br><b>Parts.</b><ul><li>Slide title: Distance Metric to compare images</li><li>Formula label: L1 distance:</li><li>L1 distance equation: d_1(I_1, I_2) = \sum_p |I_1^p - I_2^p|</li><li>Test image matrix: A 4x4 grid of pixel values.</li><li>Minus sign: Indicates subtraction between the test image and training image.</li><li>Training image matrix: A 4x4 grid of pixel values.</li><li>Equals sign: Indicates the result of pixel-wise absolute differences.</li><li>Pixel-wise absolute value differences matrix: A 4x4 grid containing the absolute difference for each corresponding pixel.</li><li>Add arrow and final sum: An arrow labeled &#x27;add&#x27; points to the total sum 456.</li></ul>
+<b>Relations.</b> To calculate the L1 distance between a test image and a training image, each cell of the training image matrix is subtracted from the corresponding cell of the test image matrix, taking the absolute value of each result to form the matrix of pixel-wise absolute value differences. Finally, all 16 values in the difference matrix are added together (46 + 12 + 14 + 1 + 82 + 13 + 39 + 33 + 12 + 10 + 0 + 30 + 2 + 32 + 22 + 108) to give the final L1 distance score of 456.<br><b>Math.</b><div class="m">d_1(I_1, I_2) = \sum_p |I_1^p - I_2^p|<br><i>The L1 distance d sub 1 between image I sub 1 and image I sub 2 is equal to the sum over all pixels p of the absolute value of I sub 1 at pixel p minus I sub 2 at pixel p.</i></div><b>Tables.</b><div class="m"><b>test image</b><br>56 32 10 18<br>90 23 128 133<br>24 26 178 200<br>2 0 255 220</div><div class="m"><b>training image</b><br>10 20 24 17<br>8 10 89 100<br>12 16 178 170<br>4 32 233 112</div><div class="m"><b>pixel-wise absolute value differences</b><br>46 12 14 1<br>82 13 39 33<br>12 10 0 30<br>2 32 22 108</div></div>
+<div class="col"><h2>Braille, Unicode preview (78 lines)</h2><pre>⠠⠎⠇⠊⠙⠑⠀⠼⠃⠉⠲
+⠠⠹⠀⠎⠇⠊⠙⠑⠀⠔⠞⠗⠕⠙⠥⠉⠑⠎⠀⠮⠀⠠⠇⠼⠁⠀⠲⠞⠨⠑
+⠍⠑⠞⠗⠊⠉⠀⠿⠀⠉⠕⠍⠏⠜⠬⠀⠞⠺⠕⠀⠊⠍⠁⠛⠑⠎
+⠗⠑⠏⠗⠑⠎⠢⠞⠫⠀⠵⠀⠏⠊⠭⠑⠇⠀⠧⠁⠇⠥⠑⠀⠛⠗⠊⠙⠎⠲
+⠠⠭⠀⠏⠗⠑⠎⠢⠞⠎⠀⠮⠀⠍⠁⠮⠍⠁⠞⠊⠉⠁⠇⠀⠿⠍⠥⠇⠁⠀⠿
+
+⠠⠇⠼⠁⠀⠲⠞⠨⠑⠀⠁⠇⠰⠛⠀⠾⠀⠁⠀⠐⠺⠫⠀⠑⠭⠁⠍⠏⠇⠑
+⠩⠪⠬⠀⠓⠪⠀⠏⠊⠭⠑⠇⠤⠃⠽⠤⠏⠊⠭⠑⠇⠀⠁⠃⠎⠕⠇⠥⠞⠑
+⠙⠊⠖⠻⠰⠑⠎⠀⠆⠞⠀⠁⠀⠞⠑⠌⠀⠊⠍⠁⠛⠑⠀⠯⠀⠁⠀⠞⠗⠁⠔⠬
+⠊⠍⠁⠛⠑⠀⠜⠑⠀⠎⠥⠍⠍⠫⠀⠞⠕⠀⠏⠗⠕⠙⠥⠉⠑⠀⠁⠀⠎⠬⠇⠑
+⠎⠉⠁⠇⠜⠀⠲⠞⠨⠑⠀⠎⠉⠕⠗⠑⠲
+⠠⠐⠏⠒⠀⠠⠎⠇⠊⠙⠑⠀⠞⠊⠞⠇⠑⠒⠀⠠⠲⠞⠨⠑⠀⠠⠍⠑⠞⠗⠊⠉
+⠞⠕⠀⠉⠕⠍⠏⠜⠑⠀⠊⠍⠁⠛⠑⠎
+⠠⠐⠏⠒⠀⠠⠿⠍⠥⠇⠁⠀⠇⠁⠃⠑⠇⠒⠀⠠⠇⠼⠁⠀⠲⠞⠨⠑⠒
+⠠⠐⠏⠒⠀⠠⠇⠼⠁⠀⠲⠞⠨⠑⠀⠑⠟⠥⠁⠰⠝⠒
+⠙⠨⠤⠼⠁⠐⠣⠠⠊⠨⠤⠼⠁⠂⠀⠠⠊⠨⠤⠼⠃⠐⠜⠀⠐⠶
+⠸⠡⠎⠥⠍⠨⠤⠏⠀⠸⠳⠠⠊⠨⠤⠼⠁⠈⠢⠏⠀⠤
+⠠⠊⠨⠤⠼⠃⠈⠢⠏⠸⠳
+⠠⠐⠏⠒⠀⠠⠞⠑⠌⠀⠊⠍⠁⠛⠑⠀⠍⠁⠞⠗⠊⠭⠒⠀⠠⠁⠀⠼⠙⠭⠼⠙
+⠛⠗⠊⠙⠀⠷⠀⠏⠊⠭⠑⠇⠀⠧⠁⠇⠥⠑⠎⠲
+⠠⠐⠏⠒⠀⠠⠍⠔⠥⠎⠀⠎⠊⠛⠝⠒⠀⠠⠔⠙⠊⠉⠁⠞⠑⠎
+⠎⠥⠃⠞⠗⠁⠉⠰⠝⠀⠆⠞⠀⠮⠀⠞⠑⠌⠀⠊⠍⠁⠛⠑⠀⠯⠀⠞⠗⠁⠔⠬
+⠊⠍⠁⠛⠑⠲
+⠠⠐⠏⠒⠀⠠⠞⠗⠁⠔⠬⠀⠊⠍⠁⠛⠑⠀⠍⠁⠞⠗⠊⠭⠒⠀⠠⠁
+⠼⠙⠭⠼⠙⠀⠛⠗⠊⠙⠀⠷⠀⠏⠊⠭⠑⠇⠀⠧⠁⠇⠥⠑⠎⠲
+⠠⠐⠏⠒⠀⠠⠑⠟⠥⠁⠇⠎⠀⠎⠊⠛⠝⠒⠀⠠⠔⠙⠊⠉⠁⠞⠑⠎⠀⠮
+⠗⠑⠎⠥⠇⠞⠀⠷⠀⠏⠊⠭⠑⠇⠤⠺⠊⠎⠑⠀⠁⠃⠎⠕⠇⠥⠞⠑
+⠙⠊⠖⠻⠰⠑⠎⠲
+⠠⠐⠏⠒⠀⠠⠏⠊⠭⠑⠇⠤⠺⠊⠎⠑⠀⠁⠃⠎⠕⠇⠥⠞⠑⠀⠧⠁⠇⠥⠑
+⠙⠊⠖⠻⠰⠑⠎⠀⠍⠁⠞⠗⠊⠭⠒⠀⠠⠁⠀⠼⠙⠭⠼⠙⠀⠛⠗⠊⠙
+⠒⠞⠁⠔⠬⠀⠮⠀⠁⠃⠎⠕⠇⠥⠞⠑⠀⠙⠊⠖⠻⠰⠑⠀⠿⠀⠑⠁⠡
+
+⠉⠕⠗⠗⠑⠎⠏⠕⠝⠙⠬⠀⠏⠊⠭⠑⠇⠲
+⠠⠐⠏⠒⠀⠠⠁⠙⠙⠀⠜⠗⠪⠀⠯⠀⠋⠔⠁⠇⠀⠎⠥⠍⠒⠀⠠⠁⠝
+⠜⠗⠪⠀⠇⠁⠃⠑⠇⠫⠀⠄⠁⠙⠙⠄⠀⠏⠕⠔⠞⠎⠀⠞⠕⠀⠮
+⠞⠕⠞⠁⠇⠀⠎⠥⠍⠀⠼⠙⠑⠋⠲
+⠠⠓⠪⠀⠮⠀⠐⠏⠎⠀⠗⠑⠇⠁⠞⠑⠒⠀⠠⠞⠕⠀⠉⠁⠇⠉⠥⠇⠁⠞⠑
+⠮⠀⠠⠇⠼⠁⠀⠲⠞⠨⠑⠀⠆⠞⠀⠁⠀⠞⠑⠌⠀⠊⠍⠁⠛⠑⠀⠯⠀⠁
+⠞⠗⠁⠔⠬⠀⠊⠍⠁⠛⠑⠂⠀⠑⠁⠡⠀⠉⠑⠇⠇⠀⠷⠀⠮⠀⠞⠗⠁⠔⠬
+⠊⠍⠁⠛⠑⠀⠍⠁⠞⠗⠊⠭⠀⠊⠎⠀⠎⠥⠃⠞⠗⠁⠉⠞⠫⠀⠋⠀⠮
+⠉⠕⠗⠗⠑⠎⠏⠕⠝⠙⠬⠀⠉⠑⠇⠇⠀⠷⠀⠮⠀⠞⠑⠌⠀⠊⠍⠁⠛⠑
+⠍⠁⠞⠗⠊⠭⠂⠀⠞⠁⠅⠬⠀⠮⠀⠁⠃⠎⠕⠇⠥⠞⠑⠀⠧⠁⠇⠥⠑⠀⠷
+⠑⠁⠡⠀⠗⠑⠎⠥⠇⠞⠀⠞⠕⠀⠿⠍⠀⠮⠀⠍⠁⠞⠗⠊⠭⠀⠷
+⠏⠊⠭⠑⠇⠤⠺⠊⠎⠑⠀⠁⠃⠎⠕⠇⠥⠞⠑⠀⠧⠁⠇⠥⠑
+⠙⠊⠖⠻⠰⠑⠎⠲⠀⠠⠋⠔⠁⠇⠇⠽⠂⠀⠁⠇⠇⠀⠼⠁⠋⠀⠧⠁⠇⠥⠑⠎
+⠔⠀⠮⠀⠙⠊⠖⠻⠰⠑⠀⠍⠁⠞⠗⠊⠭⠀⠜⠑⠀⠁⠙⠙⠫⠀⠞⠛⠗
+⠐⠣⠼⠙⠋⠀⠐⠖⠀⠼⠁⠃⠀⠐⠖⠀⠼⠁⠙⠀⠐⠖⠀⠼⠁⠀⠐⠖⠀⠼⠓⠃
+⠐⠖⠀⠼⠁⠉⠀⠐⠖⠀⠼⠉⠊⠀⠐⠖⠀⠼⠉⠉⠀⠐⠖⠀⠼⠁⠃⠀⠐⠖
+⠼⠁⠚⠀⠐⠖⠀⠼⠚⠀⠐⠖⠀⠼⠉⠚⠀⠐⠖⠀⠼⠃⠀⠐⠖⠀⠼⠉⠃⠀⠐⠖
+⠼⠃⠃⠀⠐⠖⠀⠼⠁⠚⠓⠐⠜⠀⠞⠕⠀⠛⠊⠧⠑⠀⠮⠀⠋⠔⠁⠇
+⠠⠇⠼⠁⠀⠲⠞⠨⠑⠀⠎⠉⠕⠗⠑⠀⠷⠀⠼⠙⠑⠋⠲
+⠠⠿⠍⠥⠇⠁⠒⠀⠠⠮⠀⠠⠇⠼⠁⠀⠲⠞⠨⠑⠀⠰⠙⠀⠎⠥⠃⠀⠼⠁
+⠆⠞⠀⠊⠍⠁⠛⠑⠀⠠⠊⠀⠎⠥⠃⠀⠼⠁⠀⠯⠀⠊⠍⠁⠛⠑⠀⠠⠊
+⠎⠥⠃⠀⠼⠃⠀⠊⠎⠀⠑⠟⠥⠁⠇⠀⠞⠕⠀⠮⠀⠎⠥⠍⠀⠕⠧⠻⠀⠁⠇⠇
+⠏⠊⠭⠑⠇⠎⠀⠰⠏⠀⠷⠀⠮⠀⠁⠃⠎⠕⠇⠥⠞⠑⠀⠧⠁⠇⠥⠑⠀⠷
+⠠⠊⠀⠎⠥⠃⠀⠼⠁⠀⠁⠞⠀⠏⠊⠭⠑⠇⠀⠰⠏⠀⠍⠔⠥⠎⠀⠠⠊
+⠎⠥⠃⠀⠼⠃⠀⠁⠞⠀⠏⠊⠭⠑⠇⠀⠰⠏⠲
+
+⠙⠨⠤⠼⠁⠐⠣⠠⠊⠨⠤⠼⠁⠂⠀⠠⠊⠨⠤⠼⠃⠐⠜⠀⠐⠶
+⠸⠡⠎⠥⠍⠨⠤⠏⠀⠸⠳⠠⠊⠨⠤⠼⠁⠈⠢⠏⠀⠤
+⠠⠊⠨⠤⠼⠃⠈⠢⠏⠸⠳
+⠠⠞⠁⠃⠇⠑⠒⠀⠞⠑⠌⠀⠊⠍⠁⠛⠑
+⠠⠗⠪⠀⠼⠁⠒⠀⠼⠑⠋⠂⠀⠼⠉⠃⠂⠀⠼⠁⠚⠂⠀⠼⠁⠓
+⠠⠗⠪⠀⠼⠃⠒⠀⠼⠊⠚⠂⠀⠼⠃⠉⠂⠀⠼⠁⠃⠓⠂⠀⠼⠁⠉⠉
+⠠⠗⠪⠀⠼⠉⠒⠀⠼⠃⠙⠂⠀⠼⠃⠋⠂⠀⠼⠁⠛⠓⠂⠀⠼⠃⠚⠚
+⠠⠗⠪⠀⠼⠙⠒⠀⠼⠃⠂⠀⠼⠚⠂⠀⠼⠃⠑⠑⠂⠀⠼⠃⠃⠚
+⠠⠞⠁⠃⠇⠑⠒⠀⠞⠗⠁⠔⠬⠀⠊⠍⠁⠛⠑
+⠠⠗⠪⠀⠼⠁⠒⠀⠼⠁⠚⠂⠀⠼⠃⠚⠂⠀⠼⠃⠙⠂⠀⠼⠁⠛
+⠠⠗⠪⠀⠼⠃⠒⠀⠼⠓⠂⠀⠼⠁⠚⠂⠀⠼⠓⠊⠂⠀⠼⠁⠚⠚
+⠠⠗⠪⠀⠼⠉⠒⠀⠼⠁⠃⠂⠀⠼⠁⠋⠂⠀⠼⠁⠛⠓⠂⠀⠼⠁⠛⠚
+⠠⠗⠪⠀⠼⠙⠒⠀⠼⠙⠂⠀⠼⠉⠃⠂⠀⠼⠃⠉⠉⠂⠀⠼⠁⠁⠃
+⠠⠞⠁⠃⠇⠑⠒⠀⠏⠊⠭⠑⠇⠤⠺⠊⠎⠑⠀⠁⠃⠎⠕⠇⠥⠞⠑
+⠧⠁⠇⠥⠑⠀⠙⠊⠖⠻⠰⠑⠎
+⠠⠗⠪⠀⠼⠁⠒⠀⠼⠙⠋⠂⠀⠼⠁⠃⠂⠀⠼⠁⠙⠂⠀⠼⠁
+⠠⠗⠪⠀⠼⠃⠒⠀⠼⠓⠃⠂⠀⠼⠁⠉⠂⠀⠼⠉⠊⠂⠀⠼⠉⠉
+⠠⠗⠪⠀⠼⠉⠒⠀⠼⠁⠃⠂⠀⠼⠁⠚⠂⠀⠼⠚⠂⠀⠼⠉⠚
+⠠⠗⠪⠀⠼⠙⠒⠀⠼⠃⠂⠀⠼⠉⠃⠂⠀⠼⠃⠃⠂⠀⠼⠁⠚⠓
+</pre></div>
+<div class="col"><h2>Braille, BRF ASCII</h2><pre class="a">,SLIDE #BC4
+,? SLIDE 9TRODUCES ! ,L#A 4T.E
+METRIC = COMP&gt;+ TWO IMAGES
+REPRES5T$ Z PIXEL VALUE GRIDS4
+,X PRES5TS ! MA!MATICAL =MULA =
+
+,L#A 4T.E AL;G ) A &quot;W$ EXAMPLE
+%[+ H[ PIXEL-BY-PIXEL ABSOLUTE
+DI6];ES 2T A TE/ IMAGE &amp; A TRA9+
+IMAGE &gt;E SUMM$ TO PRODUCE A S+LE
+SCAL&gt; 4T.E SCORE4
+,&quot;P3 ,SLIDE TITLE3 ,4T.E ,METRIC
+TO COMP&gt;E IMAGES
+,&quot;P3 ,=MULA LABEL3 ,L#A 4T.E3
+,&quot;P3 ,L#A 4T.E EQUA;N3
+D.-#A&quot;&lt;,I.-#A1 ,I.-#B&quot;&gt; &quot;7
+_*SUM.-P _\,I.-#A@5P -
+,I.-#B@5P_\
+,&quot;P3 ,TE/ IMAGE MATRIX3 ,A #DX#D
+GRID ( PIXEL VALUES4
+,&quot;P3 ,M9US SIGN3 ,9DICATES
+SUBTRAC;N 2T ! TE/ IMAGE &amp; TRA9+
+IMAGE4
+,&quot;P3 ,TRA9+ IMAGE MATRIX3 ,A
+#DX#D GRID ( PIXEL VALUES4
+,&quot;P3 ,EQUALS SIGN3 ,9DICATES !
+RESULT ( PIXEL-WISE ABSOLUTE
+DI6];ES4
+,&quot;P3 ,PIXEL-WISE ABSOLUTE VALUE
+DI6];ES MATRIX3 ,A #DX#D GRID
+3TA9+ ! ABSOLUTE DI6];E = EA*
+
+CORRESPOND+ PIXEL4
+,&quot;P3 ,ADD &gt;R[ &amp; F9AL SUM3 ,AN
+&gt;R[ LABEL$ &#x27;ADD&#x27; PO9TS TO !
+TOTAL SUM #DEF4
+,H[ ! &quot;PS RELATE3 ,TO CALCULATE
+! ,L#A 4T.E 2T A TE/ IMAGE &amp; A
+TRA9+ IMAGE1 EA* CELL ( ! TRA9+
+IMAGE MATRIX IS SUBTRACT$ F !
+CORRESPOND+ CELL ( ! TE/ IMAGE
+MATRIX1 TAK+ ! ABSOLUTE VALUE (
+EA* RESULT TO =M ! MATRIX (
+PIXEL-WISE ABSOLUTE VALUE
+DI6];ES4 ,F9ALLY1 ALL #AF VALUES
+9 ! DI6];E MATRIX &gt;E ADD$ TGR
+&quot;&lt;#DF &quot;6 #AB &quot;6 #AD &quot;6 #A &quot;6 #HB
+&quot;6 #AC &quot;6 #CI &quot;6 #CC &quot;6 #AB &quot;6
+#AJ &quot;6 #J &quot;6 #CJ &quot;6 #B &quot;6 #CB &quot;6
+#BB &quot;6 #AJH&quot;&gt; TO GIVE ! F9AL
+,L#A 4T.E SCORE ( #DEF4
+,=MULA3 ,! ,L#A 4T.E ;D SUB #A
+2T IMAGE ,I SUB #A &amp; IMAGE ,I
+SUB #B IS EQUAL TO ! SUM OV] ALL
+PIXELS ;P ( ! ABSOLUTE VALUE (
+,I SUB #A AT PIXEL ;P M9US ,I
+SUB #B AT PIXEL ;P4
+
+D.-#A&quot;&lt;,I.-#A1 ,I.-#B&quot;&gt; &quot;7
+_*SUM.-P _\,I.-#A@5P -
+,I.-#B@5P_\
+,TABLE3 TE/ IMAGE
+,R[ #A3 #EF1 #CB1 #AJ1 #AH
+,R[ #B3 #IJ1 #BC1 #ABH1 #ACC
+,R[ #C3 #BD1 #BF1 #AGH1 #BJJ
+,R[ #D3 #B1 #J1 #BEE1 #BBJ
+,TABLE3 TRA9+ IMAGE
+,R[ #A3 #AJ1 #BJ1 #BD1 #AG
+,R[ #B3 #H1 #AJ1 #HI1 #AJJ
+,R[ #C3 #AB1 #AF1 #AGH1 #AGJ
+,R[ #D3 #D1 #CB1 #BCC1 #AAB
+,TABLE3 PIXEL-WISE ABSOLUTE
+VALUE DI6];ES
+,R[ #A3 #DF1 #AB1 #AD1 #A
+,R[ #B3 #HB1 #AC1 #CI1 #CC
+,R[ #C3 #AB1 #AJ1 #J1 #CJ
+,R[ #D3 #B1 #CB1 #BB1 #AJH
+</pre><h2 style="margin-top:6px">Tactile PNG (Monarch)</h2><img class="tac" src="assets/tactile-023.png" alt="Tactile image"></div>
+</div></div>
+<div class="sec"><h1>Slide 52</h1><div class="grid">
+<div class="col"><h2>Original slide</h2><img src="assets/slide-052.png" alt="Slide 52"></div>
+<div class="col"><h2>Accessible explanation</h2><b>Overview.</b> This slide presents the parametric approach for a linear classifier using the function f(x, W) = W x + b. It visualizes how an image is represented as an input vector x and combined with learned parameters W and bias b to yield class scores.<br><b>Parts.</b><ul><li>Image input: A 32x32 color image (3 channels) flattened into a column vector x of 3072 numbers total, with dimensions 3072x1.</li><li>Parameters / Weights W: A weight matrix W with dimensions 10x3072.</li><li>Bias vector b: A purple-boxed vector b with dimensions 10x1 added to the matrix product.</li><li>Classifier function f(x, W): The function f(x, W) = W x + b, outputting a vector of dimension 10x1.</li><li>Class scores output: 10 numerical values representing scores for each of 10 target classes.</li></ul>
+<b>Relations.</b> The input image vector x of size 3072x1 is multiplied by the weight matrix W of size 10x3072. The resulting 10x1 vector is added to the 10x1 bias vector b, producing a 10x1 output vector containing 10 class scores.<br><b>Math.</b><div class="m">f(x, W) = W x + b<br><i>The linear classifier function maps an input vector x and weight matrix W to 10 class scores by matrix multiplication plus bias vector b.</i></div></div>
+<div class="col"><h2>Braille, Unicode preview (44 lines)</h2><pre>⠠⠎⠇⠊⠙⠑⠀⠼⠑⠃⠲
+⠠⠹⠀⠎⠇⠊⠙⠑⠀⠏⠗⠑⠎⠢⠞⠎⠀⠮⠀⠏⠜⠁⠍⠑⠞⠗⠊⠉
+⠁⠏⠏⠗⠕⠁⠡⠀⠿⠀⠁⠀⠇⠔⠑⠜⠀⠉⠇⠁⠎⠎⠊⠋⠊⠻⠀⠥⠎⠬⠀⠮
+⠋⠥⠝⠉⠰⠝⠀⠋⠐⠣⠭⠂⠀⠰⠠⠺⠐⠜⠀⠐⠶⠀⠰⠠⠺⠀⠰⠭⠀⠐⠖
+⠰⠃⠲⠀⠠⠭⠀⠧⠊⠎⠥⠁⠇⠊⠵⠑⠎⠀⠓⠪⠀⠁⠝⠀⠊⠍⠁⠛⠑⠀⠊⠎
+
+⠗⠑⠏⠗⠑⠎⠢⠞⠫⠀⠵⠀⠁⠝⠀⠔⠏⠥⠞⠀⠧⠑⠉⠞⠕⠗⠀⠰⠭⠀⠯
+⠉⠕⠍⠃⠔⠫⠀⠾⠀⠇⠑⠜⠝⠫⠀⠏⠜⠁⠍⠑⠞⠻⠎⠀⠰⠠⠺⠀⠯
+⠃⠊⠁⠎⠀⠰⠃⠀⠞⠕⠀⠽⠊⠑⠇⠙⠀⠉⠇⠁⠎⠎⠀⠎⠉⠕⠗⠑⠎⠲
+⠠⠐⠏⠒⠀⠠⠊⠍⠁⠛⠑⠀⠔⠏⠥⠞⠒⠀⠠⠁⠀⠼⠉⠃⠭⠼⠉⠃
+⠉⠕⠇⠕⠗⠀⠊⠍⠁⠛⠑⠀⠐⠣⠼⠉⠀⠡⠁⠝⠝⠑⠇⠎⠐⠜
+⠋⠇⠁⠞⠞⠢⠫⠀⠔⠞⠕⠀⠁⠀⠉⠕⠇⠥⠍⠝⠀⠧⠑⠉⠞⠕⠗⠀⠰⠭⠀⠷
+⠼⠉⠚⠛⠃⠀⠝⠥⠍⠃⠻⠎⠀⠞⠕⠞⠁⠇⠂⠀⠾⠀⠙⠊⠍⠢⠨⠝⠎
+⠼⠉⠚⠛⠃⠭⠼⠁⠲
+⠠⠐⠏⠒⠀⠠⠏⠜⠁⠍⠑⠞⠻⠎⠀⠸⠌⠀⠠⠺⠑⠊⠣⠞⠎⠀⠰⠠⠺⠒
+⠠⠁⠀⠺⠑⠊⠣⠞⠀⠍⠁⠞⠗⠊⠭⠀⠰⠠⠺⠀⠾⠀⠙⠊⠍⠢⠨⠝⠎
+⠼⠁⠚⠭⠼⠉⠚⠛⠃⠲
+⠠⠐⠏⠒⠀⠠⠃⠊⠁⠎⠀⠧⠑⠉⠞⠕⠗⠀⠰⠃⠒⠀⠠⠁
+⠏⠥⠗⠏⠇⠑⠤⠃⠕⠭⠫⠀⠧⠑⠉⠞⠕⠗⠀⠰⠃⠀⠾⠀⠙⠊⠍⠢⠨⠝⠎
+⠼⠁⠚⠭⠼⠁⠀⠁⠙⠙⠫⠀⠞⠕⠀⠮⠀⠍⠁⠞⠗⠊⠭⠀⠏⠗⠕⠙⠥⠉⠞⠲
+⠠⠐⠏⠒⠀⠠⠉⠇⠁⠎⠎⠊⠋⠊⠻⠀⠋⠥⠝⠉⠰⠝⠀⠋⠐⠣⠭⠂
+⠰⠠⠺⠐⠜⠒⠀⠠⠮⠀⠋⠥⠝⠉⠰⠝⠀⠋⠐⠣⠭⠂⠀⠰⠠⠺⠐⠜⠀⠐⠶
+⠰⠠⠺⠀⠰⠭⠀⠐⠖⠀⠰⠃⠂⠀⠳⠞⠏⠥⠞⠞⠬⠀⠁⠀⠧⠑⠉⠞⠕⠗⠀⠷
+⠙⠊⠍⠢⠨⠝⠀⠼⠁⠚⠭⠼⠁⠲
+⠠⠐⠏⠒⠀⠠⠉⠇⠁⠎⠎⠀⠎⠉⠕⠗⠑⠎⠀⠳⠞⠏⠥⠞⠒⠀⠼⠁⠚
+⠝⠥⠍⠻⠊⠉⠁⠇⠀⠧⠁⠇⠥⠑⠎⠀⠗⠑⠏⠗⠑⠎⠢⠞⠬⠀⠎⠉⠕⠗⠑⠎
+⠿⠀⠑⠁⠡⠀⠷⠀⠼⠁⠚⠀⠞⠜⠛⠑⠞⠀⠉⠇⠁⠎⠎⠑⠎⠲
+⠠⠓⠪⠀⠮⠀⠐⠏⠎⠀⠗⠑⠇⠁⠞⠑⠒⠀⠠⠮⠀⠔⠏⠥⠞⠀⠊⠍⠁⠛⠑
+⠧⠑⠉⠞⠕⠗⠀⠰⠭⠀⠷⠀⠎⠊⠵⠑⠀⠼⠉⠚⠛⠃⠭⠼⠁⠀⠊⠎
+⠍⠥⠇⠞⠊⠏⠇⠊⠫⠀⠃⠽⠀⠮⠀⠺⠑⠊⠣⠞⠀⠍⠁⠞⠗⠊⠭⠀⠰⠠⠺
+⠷⠀⠎⠊⠵⠑⠀⠼⠁⠚⠭⠼⠉⠚⠛⠃⠲⠀⠠⠮⠀⠗⠑⠎⠥⠇⠞⠬
+
+⠼⠁⠚⠭⠼⠁⠀⠧⠑⠉⠞⠕⠗⠀⠊⠎⠀⠁⠙⠙⠫⠀⠞⠕⠀⠮
+⠼⠁⠚⠭⠼⠁⠀⠃⠊⠁⠎⠀⠧⠑⠉⠞⠕⠗⠀⠰⠃⠂⠀⠏⠗⠕⠙⠥⠉⠬⠀⠁
+⠼⠁⠚⠭⠼⠁⠀⠳⠞⠏⠥⠞⠀⠧⠑⠉⠞⠕⠗⠀⠒⠞⠁⠔⠬⠀⠼⠁⠚
+⠉⠇⠁⠎⠎⠀⠎⠉⠕⠗⠑⠎⠲
+⠠⠿⠍⠥⠇⠁⠒⠀⠠⠮⠀⠇⠔⠑⠜⠀⠉⠇⠁⠎⠎⠊⠋⠊⠻⠀⠋⠥⠝⠉⠰⠝
+⠍⠁⠏⠎⠀⠁⠝⠀⠔⠏⠥⠞⠀⠧⠑⠉⠞⠕⠗⠀⠰⠭⠀⠯⠀⠺⠑⠊⠣⠞
+⠍⠁⠞⠗⠊⠭⠀⠰⠠⠺⠀⠞⠕⠀⠼⠁⠚⠀⠉⠇⠁⠎⠎⠀⠎⠉⠕⠗⠑⠎
+⠃⠽⠀⠍⠁⠞⠗⠊⠭⠀⠍⠥⠇⠞⠊⠏⠇⠊⠉⠁⠰⠝⠀⠏⠇⠥⠎⠀⠃⠊⠁⠎
+⠧⠑⠉⠞⠕⠗⠀⠰⠃⠲
+⠋⠐⠣⠭⠂⠀⠠⠺⠐⠜⠀⠐⠶⠀⠠⠺⠀⠭⠀⠐⠖⠀⠃
+
+</pre></div>
+<div class="col"><h2>Braille, BRF ASCII</h2><pre class="a">,SLIDE #EB4
+,? SLIDE PRES5TS ! P&gt;AMETRIC
+APPROA* = A L9E&gt; CLASSIFI] US+ !
+FUNC;N F&quot;&lt;X1 ;,W&quot;&gt; &quot;7 ;,W ;X &quot;6
+;B4 ,X VISUALIZES H[ AN IMAGE IS
+
+REPRES5T$ Z AN 9PUT VECTOR ;X &amp;
+COMB9$ ) LE&gt;N$ P&gt;AMET]S ;,W &amp;
+BIAS ;B TO YIELD CLASS SCORES4
+,&quot;P3 ,IMAGE 9PUT3 ,A #CBX#CB
+COLOR IMAGE &quot;&lt;#C *ANNELS&quot;&gt;
+FLATT5$ 9TO A COLUMN VECTOR ;X (
+#CJGB NUMB]S TOTAL1 ) DIM5.NS
+#CJGBX#A4
+,&quot;P3 ,P&gt;AMET]S _/ ,WEI&lt;TS ;,W3
+,A WEI&lt;T MATRIX ;,W ) DIM5.NS
+#AJX#CJGB4
+,&quot;P3 ,BIAS VECTOR ;B3 ,A
+PURPLE-BOX$ VECTOR ;B ) DIM5.NS
+#AJX#A ADD$ TO ! MATRIX PRODUCT4
+,&quot;P3 ,CLASSIFI] FUNC;N F&quot;&lt;X1
+;,W&quot;&gt;3 ,! FUNC;N F&quot;&lt;X1 ;,W&quot;&gt; &quot;7
+;,W ;X &quot;6 ;B1 \TPUTT+ A VECTOR (
+DIM5.N #AJX#A4
+,&quot;P3 ,CLASS SCORES \TPUT3 #AJ
+NUM]ICAL VALUES REPRES5T+ SCORES
+= EA* ( #AJ T&gt;GET CLASSES4
+,H[ ! &quot;PS RELATE3 ,! 9PUT IMAGE
+VECTOR ;X ( SIZE #CJGBX#A IS
+MULTIPLI$ BY ! WEI&lt;T MATRIX ;,W
+( SIZE #AJX#CJGB4 ,! RESULT+
+
+#AJX#A VECTOR IS ADD$ TO !
+#AJX#A BIAS VECTOR ;B1 PRODUC+ A
+#AJX#A \TPUT VECTOR 3TA9+ #AJ
+CLASS SCORES4
+,=MULA3 ,! L9E&gt; CLASSIFI] FUNC;N
+MAPS AN 9PUT VECTOR ;X &amp; WEI&lt;T
+MATRIX ;,W TO #AJ CLASS SCORES
+BY MATRIX MULTIPLICA;N PLUS BIAS
+VECTOR ;B4
+F&quot;&lt;X1 ,W&quot;&gt; &quot;7 ,W X &quot;6 B
+
+</pre><h2 style="margin-top:6px">Tactile PNG (Monarch)</h2><img class="tac" src="assets/tactile-052.png" alt="Tactile image"></div>
+</div></div>
+</body></html>

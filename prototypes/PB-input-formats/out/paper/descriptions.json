@@ -1,0 +1,262 @@
+{
+ "6": {
+  "has_visual": true,
+  "overview": "This slide page presents performance comparison tables (Tables 3, 4, and 5) on the ImageNet dataset for ResNet models versus baseline architectures, along with a visual diagram (Figure 5) comparing basic and bottleneck residual building blocks.",
+  "parts": [
+   "Figure 5 (Left): Basic residual block for ResNet-34 using a 64-d input, two stacked 3x3, 64 convolutional layers with ReLU activations, and an identity shortcut loop adding the input to the output before the final ReLU.",
+   "Figure 5 (Right): Bottleneck residual block for ResNet-50/101/152 using a 256-d input, three stacked convolutional layers (1x1, 64; 3x3, 64; and 1x1, 256) with ReLU activations, and an identity shortcut bypassing all three layers.",
+   "Table 3: Validation error rates (%) on ImageNet using 10-crop testing, comparing architectures like VGG-16, GoogLeNet, PReLU-net, plain-34, and ResNets of varying depths and shortcut options (A, B, C).",
+   "Table 4: Single-model error rates (%) on ImageNet validation set across various models.",
+   "Table 5: Ensemble top-5 error rates (%) on the ImageNet test set, featuring ResNet (ILSVRC'15)."
+  ],
+  "relationships": "Figure 5 illustrates how deeper networks (ResNet-50/101/152) use a 3-layer bottleneck block (1x1, 3x3, 1x1 convolutions) instead of the standard 2-layer block (3x3, 3x3) to reduce computational complexity while allowing deeper architectures. Tables 3, 4, and 5 demonstrate that deeper ResNet architectures consistently outperform shallow baselines and plain networks in top-1 and top-5 error rates.",
+  "math": [
+   {
+    "latex": "\\mathcal{F}",
+    "spoken_context": "The residual function represented by the stacked convolutional layers in Figure 5."
+   }
+  ],
+  "tables": [
+   {
+    "caption": "Table 3. Error rates (%, 10-crop testing) on ImageNet validation. VGG-16 is based on our test. ResNet-50/101/152 are of option B that only uses projections for increasing dimensions.",
+    "rows": [
+     [
+      "model",
+      "top-1 err.",
+      "top-5 err."
+     ],
+     [
+      "VGG-16 [41]",
+      "28.07",
+      "9.33"
+     ],
+     [
+      "GoogLeNet [44]",
+      " - ",
+      "9.15"
+     ],
+     [
+      "PReLU-net [13]",
+      "24.27",
+      "7.38"
+     ],
+     [
+      "plain-34",
+      "28.54",
+      "10.02"
+     ],
+     [
+      "ResNet-34 A",
+      "25.03",
+      "7.76"
+     ],
+     [
+      "ResNet-34 B",
+      "24.52",
+      "7.46"
+     ],
+     [
+      "ResNet-34 C",
+      "24.19",
+      "7.40"
+     ],
+     [
+      "ResNet-50",
+      "22.85",
+      "6.71"
+     ],
+     [
+      "ResNet-101",
+      "21.75",
+      "6.05"
+     ],
+     [
+      "ResNet-152",
+      "21.43",
+      "5.71"
+     ]
+    ]
+   },
+   {
+    "caption": "Table 4. Error rates (%) of single-model results on the ImageNet validation set (except \u2020 reported on the test set).",
+    "rows": [
+     [
+      "method",
+      "top-1 err.",
+      "top-5 err."
+     ],
+     [
+      "VGG [41] (ILSVRC'14)",
+      " - ",
+      "8.43\u2020"
+     ],
+     [
+      "GoogLeNet [44] (ILSVRC'14)",
+      " - ",
+      "7.89"
+     ],
+     [
+      "VGG [41] (v5)",
+      "24.4",
+      "7.1"
+     ],
+     [
+      "PReLU-net [13]",
+      "21.59",
+      "5.71"
+     ],
+     [
+      "BN-inception [16]",
+      "21.99",
+      "5.81"
+     ],
+     [
+      "ResNet-34 B",
+      "21.84",
+      "5.71"
+     ],
+     [
+      "ResNet-34 C",
+      "21.53",
+      "5.60"
+     ],
+     [
+      "ResNet-50",
+      "20.74",
+      "5.25"
+     ],
+     [
+      "ResNet-101",
+      "19.87",
+      "4.60"
+     ],
+     [
+      "ResNet-152",
+      "19.38",
+      "4.49"
+     ]
+    ]
+   },
+   {
+    "caption": "Table 5. Error rates (%) of ensembles. The top-5 error is on the test set of ImageNet and reported by the test server.",
+    "rows": [
+     [
+      "method",
+      "top-5 err. (test)"
+     ],
+     [
+      "VGG [41] (ILSVRC'14)",
+      "7.32"
+     ],
+     [
+      "GoogLeNet [44] (ILSVRC'14)",
+      "6.66"
+     ],
+     [
+      "VGG [41] (v5)",
+      "6.8"
+     ],
+     [
+      "PReLU-net [13]",
+      "4.94"
+     ],
+     [
+      "BN-inception [16]",
+      "4.82"
+     ],
+     [
+      "ResNet (ILSVRC'15)",
+      "3.57"
+     ]
+    ]
+   }
+  ],
+  "page": 6
+ },
+ "8": {
+  "has_visual": true,
+  "overview": "This slide page presents experimental analysis of ResNet architectures on CIFAR-10, PASCAL VOC, and MS COCO datasets, showing training curves in Figure 6, layer response standard deviations in Figure 7, and object detection performance tables.",
+  "parts": [
+   "Figure 6 (top plots): Three plots showing error (%) against iterations (1e4) on CIFAR-10. Left plot shows plain networks (20, 32, 44, 56 layers). Middle plot shows ResNets (20, 32, 44, 56, 110 layers). Right plot shows ResNets with 110 and 1202 layers. Dashed lines denote training error and bold lines denote testing error.",
+   "Figure 7 (middle-left plots): Two plots showing standard deviations (std) of layer responses against layer index on CIFAR-10 for plain-20, plain-56, ResNet-20, ResNet-56, and ResNet-110. Top plot shows original layer order; bottom plot ranks layer index by descending magnitude.",
+   "Table 7 (top-right table): Object detection mAP (%) on PASCAL VOC 2007/2012 test sets using baseline Faster R-CNN comparing VGG-16 and ResNet-101.",
+   "Table 8 (middle-right table): Object detection mAP (%) on COCO validation set using baseline Faster R-CNN comparing VGG-16 and ResNet-101."
+  ],
+  "relationships": "Figure 6 demonstrates that ResNets do not suffer from optimization difficulty as depth increases up to 110 layers, unlike plain networks. Figure 7 shows that ResNets generally have smaller layer response standard deviations than plain networks, supporting the idea that residual functions stay closer to zero. Tables 7 and 8 show that ResNet-101 outperforms VGG-16 on object detection tasks across VOC and COCO benchmarks.",
+  "math": [
+   {
+    "latex": "n = 200",
+    "spoken_context": "Parameter setting that leads to a 1202-layer network."
+   },
+   {
+    "latex": "10^3",
+    "spoken_context": "Referring to a 1000-layer network architecture."
+   },
+   {
+    "latex": "<0.1\\%",
+    "spoken_context": "Training error achieved by the 1202-layer network."
+   },
+   {
+    "latex": "3 \\times 3",
+    "spoken_context": "Convolutional layer filter size evaluated for layer responses."
+   }
+  ],
+  "tables": [
+   {
+    "caption": "Table 7. Object detection mAP (%) on the PASCAL VOC 2007/2012 test sets using baseline Faster R-CNN.",
+    "rows": [
+     [
+      "training data",
+      "07+12",
+      "07++12"
+     ],
+     [
+      "test data",
+      "VOC 07 test",
+      "VOC 12 test"
+     ],
+     [
+      "VGG-16",
+      "73.2",
+      "70.4"
+     ],
+     [
+      "ResNet-101",
+      "76.4",
+      "73.8"
+     ]
+    ]
+   },
+   {
+    "caption": "Table 8. Object detection mAP (%) on the COCO validation set using baseline Faster R-CNN.",
+    "rows": [
+     [
+      "metric",
+      "mAP@.5",
+      "mAP@[.5, .95]"
+     ],
+     [
+      "VGG-16",
+      "41.5",
+      "21.2"
+     ],
+     [
+      "ResNet-101",
+      "48.4",
+      "27.2"
+     ]
+    ]
+   }
+  ],
+  "page": 8
+ },
+ "11": {
+  "has_visual": false,
+  "overview": "",
+  "parts": [],
+  "relationships": "",
+  "math": [],
+  "tables": [],
+  "page": 11
+ }
+}

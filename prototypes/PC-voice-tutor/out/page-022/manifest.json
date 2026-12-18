@@ -1,0 +1,80 @@
+{
+ "voice": "Sulafat",
+ "model": "gemini-3.8-flash-tts",
+ "style": "calm, warm, unhurried, patient tutor speaking slowly and clearly",
+ "page": 22,
+ "lines": [
+  {
+   "i": 0,
+   "text": "This slide introduces the Nearest Neighbor classifier using examples of labeled training data and an unlabelled query image.",
+   "file": "../cache/b6bfe63f2fcf87ca37a9ee57fb9def8c.wav",
+   "seconds": 12.28,
+   "words": 18
+  },
+  {
+   "i": 1,
+   "text": "At the top sits the slide header titled First classifier: Nearest Neighbor.",
+   "file": "../cache/d8113432fa57ec6e6c9b9a4584582919.wav",
+   "seconds": 7.13,
+   "words": 12
+  },
+  {
+   "i": 2,
+   "text": "On the left, there is a set of five small images labeled deer, bird, plane, cat, and car, captioned as training data with labels.",
+   "file": "../cache/dc75bea764c995a7ed345e2d28f3b53c.wav",
+   "seconds": 16.51,
+   "words": 24
+  },
+  {
+   "i": 3,
+   "text": "On the right, there is a larger unlabelled image of a cat with a question mark above it, captioned as query data.",
+   "file": "../cache/6edb8769d253006bc8c10abbb730c141.wav",
+   "seconds": 9.31,
+   "words": 22
+  },
+  {
+   "i": 4,
+   "text": "Below these images, a distance metric represents a comparison between the query cat image and the training cat image.",
+   "file": "../cache/e313ce3d8ac0655fc091aca8fd0b4946.wav",
+   "seconds": 10.09,
+   "words": 19
+  },
+  {
+   "i": 5,
+   "text": "An arrow points from this image comparison to the real line symbol R.",
+   "file": "../cache/c89057ce12aa7970f2f321426270dcc5.wav",
+   "seconds": 7.65,
+   "words": 13
+  },
+  {
+   "i": 6,
+   "text": "Think of it like holding one card in your hand and pairing it up against each card in a stack to compare them.",
+   "file": "../cache/106511de982557ecaf977516845f2836.wav",
+   "seconds": 8.57,
+   "words": 23
+  },
+  {
+   "i": 7,
+   "text": "The distance metric function takes the query image and a training image as inputs and outputs a real number to measure dissimilarity.",
+   "file": "../cache/29395f587b8bb0b10aaa46a1d2bc3ce3.wav",
+   "seconds": 11.74,
+   "words": 22
+  },
+  {
+   "i": 8,
+   "text": "This process allows the Nearest Neighbor classifier to evaluate comparisons and identify the closest training sample for the unlabelled query data.",
+   "file": "../cache/ca8abfdfed84d0ccb008b68fda595e02.wav",
+   "seconds": 13.74,
+   "words": 21
+  }
+ ],
+ "stats": {
+  "calls": 9,
+  "cached": 0,
+  "chars": 1017,
+  "text_tokens": 206,
+  "audio_tokens": 2430,
+  "gen_seconds": 34.28,
+  "audio_seconds": 97.02
+ }
+}

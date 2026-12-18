@@ -16,6 +16,9 @@ Deck (built week by week): https://claude.ai/artifact/5pAztahoTtGhptmrfTEDRP. Th
 
 | 7 | Problem statement | problem | week-07.md §1 | Draft |
 | 7 | Design decisions with mechanism and evidence | design | week-07.md §2 | Yes |
+| 8–9 | Four prototypes, one per risk | prototypes | week-08-09.md | Yes |
+| 8–9 | Accuracy loop result 9/9, 0 false alarms | accuracy | PD-accuracy-loop/ | Yes |
+| 8–9 | Cost per input (page, video hour, voice) | costs | week-08-09.md | Yes |
 
 ## Slides to add or change
 - A **team** slide: roles, why each person, how roles changed. Needs team-charter.md.

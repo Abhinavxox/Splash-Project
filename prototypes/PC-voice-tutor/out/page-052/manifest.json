@@ -1,0 +1,80 @@
+{
+ "voice": "Sulafat",
+ "model": "gemini-3.8-flash-tts",
+ "style": "calm, warm, unhurried, patient tutor speaking slowly and clearly",
+ "page": 52,
+ "lines": [
+  {
+   "i": 0,
+   "text": "This slide explains the parametric approach for a linear classifier using a mathematical function.",
+   "file": "../cache/cdf841cf5ef9019520dd5adca372886a.wav",
+   "seconds": 8.8,
+   "words": 14
+  },
+  {
+   "i": 1,
+   "text": "On the left, a thirty-two by thirty-two color image with three channels is flattened into a single column input vector named x, containing three thousand seventy-two numbers.",
+   "file": "../cache/ee9ded2fc26b2a23ab84ef36d515b469.wav",
+   "seconds": 14.54,
+   "words": 27
+  },
+  {
+   "i": 2,
+   "text": "Next to it sits a weight matrix named W, with dimensions ten by three thousand seventy-two.",
+   "file": "../cache/e6aa7d6d18acde3bcda5cd4ff9a829b8.wav",
+   "seconds": 8.75,
+   "words": 16
+  },
+  {
+   "i": 3,
+   "text": "Further to the right, a purple-boxed bias vector named b has dimensions ten by one.",
+   "file": "../cache/4293063be92fd9d405263804cb85473e.wav",
+   "seconds": 8.0,
+   "words": 15
+  },
+  {
+   "i": 4,
+   "text": "At the far right, the output is a ten by one vector containing ten numerical class scores.",
+   "file": "../cache/f36a685748d855dc4cba29a585db86e2.wav",
+   "seconds": 9.42,
+   "words": 17
+  },
+  {
+   "i": 5,
+   "text": "The process multiplies the input vector x by the weight matrix W, and then adds the bias vector b to that result.",
+   "file": "../cache/23d0eb9d12e234ade9ddbd1d0abec975.wav",
+   "seconds": 11.3,
+   "words": 22
+  },
+  {
+   "i": 6,
+   "text": "Think of it like passing a long list of numbers through a machine that adjusts them and hands you ten final score tallies.",
+   "file": "../cache/9bb63feb7f94bce2266e050d6fa37dc4.wav",
+   "seconds": 10.03,
+   "words": 23
+  },
+  {
+   "i": 7,
+   "text": "The full function is written as f of x and W equals W times x plus b.",
+   "file": "../cache/563f741cbcad252ab47bdfd875066e2c.wav",
+   "seconds": 9.0,
+   "words": 17
+  },
+  {
+   "i": 8,
+   "text": "Understanding this helps us see how raw image numbers transform directly into class predictions.",
+   "file": "../cache/d4f8bd4a04c597fa855e70524f84c371.wav",
+   "seconds": 8.66,
+   "words": 14
+  }
+ ],
+ "stats": {
+  "calls": 9,
+  "cached": 0,
+  "chars": 936,
+  "text_tokens": 200,
+  "audio_tokens": 2216,
+  "gen_seconds": 33.66,
+  "audio_seconds": 88.5
+ }
+}

@@ -13,3 +13,7 @@ prototype/.venv/
 prototype/out/
 __pycache__/
 prototype/.env
+
+# Third-party samples and generated audio (regenerate with scripts)
+prototypes/PB-input-formats/samples/
+prototypes/PC-voice-tutor/out/cache/
