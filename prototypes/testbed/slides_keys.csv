@@ -1,0 +1,21 @@
+id,source_image,source_name,question,key
+slide-cs231n-p022,prototype/out/lecture2-full/images/page-022.png,"CS231n Lecture 2 (Li & Adeli, 2023), slide image file page-022 (printed number 22)","What word is written above the third training image from the left, in the row of five labelled training images?",plane
+slide-cs231n-p023,prototype/out/lecture2-full/images/page-023.png,"CS231n Lecture 2 (Li & Adeli, 2023), slide image file page-023 (printed number 23)","In the L1 distance worked example, what number do the pixel-wise absolute differences add up to?",456
+slide-cs231n-p030,prototype/out/lecture2-full/images/page-030.png,"CS231n Lecture 2 (Li & Adeli, 2023), slide image file page-030 (printed number 30)",Which values of K are shown in the three maps? List them.,1;;3;;5
+slide-cs231n-p031,prototype/out/lecture2-full/images/page-031.png,"CS231n Lecture 2 (Li & Adeli, 2023), slide image file page-031 (printed number 31)",Which distance is drawn with a circle: L1 or L2?,L2||Euclidean
+slide-cs231n-p033,prototype/out/lecture2-full/images/page-033.png,"CS231n Lecture 2 (Li & Adeli, 2023), slide image file page-033 (printed number 33)",What web address is printed under the map?,vision.stanford.edu/teaching/cs231n-demos/knn
+slide-cs231n-p040,prototype/out/lecture2-full/images/page-040.png,"CS231n Lecture 2 (Li & Adeli, 2023), slide image file page-040 (printed number 40)",How many folds are in each row of the cross-validation figure (not counting the test block)?,5
+slide-cs231n-p052,prototype/out/lecture2-full/images/page-052.png,"CS231n Lecture 2 (Li & Adeli, 2023), slide image file page-052 (printed number 53)",What size is the weight matrix W in the linear classifier figure?,10x3072
+slide-cs231n-p060,prototype/out/lecture2-full/images/page-060.png,"CS231n Lecture 2 (Li & Adeli, 2023), slide image file page-060 (printed number 61)",Which three classifier lines are labelled in the scatter plot?,airplane;;car;;deer
+slide-cs231n-p070,prototype/out/lecture2-full/images/page-070.png,"CS231n Lecture 2 (Li & Adeli, 2023), slide image file page-070 (printed number 71)","In the table of class scores, what score does the car image get for the car class?",4.9
+slide-cs231n-p080,prototype/out/lecture2-full/images/page-080.png,"CS231n Lecture 2 (Li & Adeli, 2023), slide image file page-080 (printed number 81)",What is the loss written for the third (frog) image?,12.9
+slide-gatech-p002,prototype/out/gatech-cv02/images/page-002.png,"Georgia Tech CV lecture 02 (Hays), slide image file page-002",Which Szeliski section is listed for filtering?,3.2
+slide-gatech-p003,prototype/out/gatech-cv02/images/page-003.png,"Georgia Tech CV lecture 02 (Hays), slide image file page-003",What notation is written for the point in the 2D image?,"p=[x,y]"
+slide-gatech-p005,prototype/out/gatech-cv02/images/page-005.png,"Georgia Tech CV lecture 02 (Hays), slide image file page-005",Whose name is given as the author of the figure?,Forsyth
+slide-gatech-p006,prototype/out/gatech-cv02/images/page-006.png,"Georgia Tech CV lecture 02 (Hays), slide image file page-006",Which two things are listed as lost in projective geometry?,length;;angles
+slide-gatech-p007,prototype/out/gatech-cv02/images/page-007.png,"Georgia Tech CV lecture 02 (Hays), slide image file page-007",What is listed as preserved?,straight lines
+slide-gatech-p010,prototype/out/gatech-cv02/images/page-010.png,"Georgia Tech CV lecture 02 (Hays), slide image file page-010",How many vanishing points are drawn on the vanishing line?,2||two
+slide-gatech-p011,prototype/out/gatech-cv02/images/page-011.png,"Georgia Tech CV lecture 02 (Hays), slide image file page-011","Where is the vertical vanishing point, according to its label?",infinity
+slide-gatech-p012,prototype/out/gatech-cv02/images/page-012.png,"Georgia Tech CV lecture 02 (Hays), slide image file page-012",What coordinates are written under the camera center?,"(0,0,0)"
+slide-gatech-p014,prototype/out/gatech-cv02/images/page-014.png,"Georgia Tech CV lecture 02 (Hays), slide image file page-014",What value of y' is computed in the 2D pinhole demo's formula box?,0.75
+slide-gatech-p015,prototype/out/gatech-cv02/images/page-015.png,"Georgia Tech CV lecture 02 (Hays), slide image file page-015",How is the image plane labelled in the upper house diagram?,z=-f

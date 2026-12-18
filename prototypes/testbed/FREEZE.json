@@ -1,0 +1,28 @@
+{
+ "tag": "testbed-v1",
+ "frozen": "2026-12-18",
+ "items": 100,
+ "manifest_sha256": "9427c7a380c422238b7a49694595495d27976f96098757e1d175845002e7e751",
+ "slides_keys_sha256": "71330188bd6a025760ab1dcc3eb9a6208d64e3ccb68d053550da40cb18746f82",
+ "images_sha256": "4e47416e97f549fadd19555443758d551b119bc2a94339265e575c9ecf481ccd",
+ "prompts_and_code_sha256": {
+  "describe.py (describe prompt + schema)": "77b795c33b5caa0820f6c6b67cbd5d62c8ba6137c19cc34268d14acebd8036fd",
+  "loop.py (PD loop prompts)": "1f9483afe466325ae7dd4ab2aab4b3da6f994b5965d9ab2b407b00cfe1d7798f",
+  "run_eval.py (answer prompt + scoring rules)": "10ab9f56c6f215a9602d79bd7b5fde19cca24accef730c386053e15c0fa3a2fd",
+  "critic.py (critic prompt)": "8fdc2a496e83068d98696beae618f9d4730f53b93b04f19762e2ff778fe27267"
+ },
+ "models": {
+  "describe_loop_answer": "gemini-3.6-flash",
+  "critic": "gemini-3.8-flash"
+ },
+ "price_usd_per_1M": {
+  "in": 0.75,
+  "out": 3.75,
+  "valid_through": "2026-12-31",
+  "from_2027": {
+   "in": 1.5,
+   "out": 7.5
+  },
+  "read": "2026-12-18 https://ai.google.dev/gemini-api/docs/pricing"
+ }
+}
