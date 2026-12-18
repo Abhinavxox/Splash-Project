@@ -19,6 +19,11 @@ Deck (built week by week): https://claude.ai/artifact/5pAztahoTtGhptmrfTEDRP. Th
 | 8–9 | Four prototypes, one per risk | prototypes | week-08-09.md | Yes |
 | 8–9 | Accuracy loop result 9/9, 0 false alarms | accuracy | PD-accuracy-loop/ | Yes |
 | 8–9 | Cost per input (page, video hour, voice) | costs | week-08-09.md | Yes |
+| 10 | How Lectern works (flow) | arch | week-10.md | Yes |
+| 10 | Accuracy loop algorithm | algo | prototype/check.py | Yes |
+| 10 | Vercel now, AWS to scale | deploy | docs/deployment-architecture.md | Yes |
+| 10 | Test bed design | testbed | prototypes/testbed/ | Results pending |
+| 10 | User test plan | usertest | docs/user-test-plan.md | Plan only |
 
 ## Slides to add or change
 - A **team** slide: roles, why each person, how roles changed. Needs team-charter.md.
