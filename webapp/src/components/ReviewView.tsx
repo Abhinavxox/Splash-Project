@@ -19,7 +19,7 @@ export function ReviewView({ name, page }: Props) {
   useEffect(() => { appMode().then((m) => setDemo(m === 'demo')) }, [])
 
   if (error) return <p className="error" role="alert">{error}</p>
-  if (!items) return <p role="status">Loading the review list…</p>
+  if (!items) return <p className="state loading" role="status">Loading the review list…</p>
 
   const pending = items.filter((i) => i.needs_review)
   const shown = showAll ? items : pending
@@ -85,7 +85,7 @@ function Editor({ name, page, onSaved }: { name: string; page: number; onSaved: 
   useEffect(() => { if (slide) heading.current?.focus() }, [slide])
 
   if (error) return <p className="error" role="alert">{error}</p>
-  if (!lecture || !slide) return <p role="status">Loading the slide…</p>
+  if (!lecture || !slide) return <p className="state loading" role="status">Loading the slide…</p>
 
   async function save(approve: boolean) {
     if (!overview.trim()) { setError('The overview cannot be empty.'); return }

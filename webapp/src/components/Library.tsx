@@ -56,7 +56,26 @@ export function Library({ onOpen }: Props) {
           about any slide, and get the lecture in braille. It works with the screen reader you already use.</p>
       </section>
 
-      <section aria-labelledby="up-h" className="card">
+      <section aria-labelledby="list-h">
+        <h2 id="list-h" style={{ marginTop: 0 }}>Open a lecture</h2>
+        {items === null && !error && <p className="state loading" role="status">Loading lectures…</p>}
+        {items?.length === 0 && <p className="empty">No lectures yet. Add a PDF below and it will appear here.</p>}
+        {items && items.length > 0 && (
+          <ul className="lectures">
+            {[...items].sort((a, b) => Number(b.name === EXAMPLE_LECTURE) - Number(a.name === EXAMPLE_LECTURE)).map((l) => (
+              <li key={l.name}>
+                <button className="lecture-card" onClick={() => onOpen(l.name)}>
+                  <span className="t">{l.title}{l.name === EXAMPLE_LECTURE && <span className="ex-tag">Example</span>}</span>
+                  <span className="m">{l.slides} {l.kind === 'youtube' ? 'frames' : 'slides'}{l.braille ? ' · braille ready' : ''}{l.checked ? ` · ${l.checked} checked` : ''}{l.narrated ? ` · ${l.narrated} with narration` : ''}{l.needs_review ? ` · ${l.needs_review} need a person` : ''}</span>
+                  <span className="m folder">Folder: {l.name}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section aria-labelledby="up-h" className="add">
         <h2 id="up-h">Add a lecture</h2>
         <form onSubmit={upload}>
           <fieldset className="kinds">
@@ -91,25 +110,6 @@ export function Library({ onOpen }: Props) {
         {demo && <p className="hint" role="note">{DEMO_MESSAGE}</p>}
       </section>
 
-      <section aria-labelledby="list-h">
-        <h2 id="list-h">Open a lecture</h2>
-        {items === null && !error && <p>Loading lectures…</p>}
-        {items?.length === 0 && <p>No lectures yet. Add a PDF above.</p>}
-        {items && items.length > 0 && (
-          <ul className="lectures">
-            {[...items].sort((a, b) => Number(b.name === EXAMPLE_LECTURE) - Number(a.name === EXAMPLE_LECTURE)).map((l) => (
-              <li key={l.name}>
-                <button className="lecture-card" onClick={() => onOpen(l.name)}>
-                  <span className="t">{l.title}</span>
-                  {l.name === EXAMPLE_LECTURE && <span className="ex-tag">Example</span>}
-                  <span className="m">{l.slides} {l.kind === 'youtube' ? 'frames' : 'slides'}{l.braille ? ' · braille ready' : ''}{l.checked ? ` · ${l.checked} checked` : ''}{l.narrated ? ` · ${l.narrated} with narration` : ''}{l.needs_review ? ` · ${l.needs_review} need a person` : ''}</span>
-                  <span className="m folder">Folder: {l.name}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
     </>
   )
 }

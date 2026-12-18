@@ -104,3 +104,36 @@ To avoid cognitive overload, the app never shows everything at once.
 - The full app runs on one machine (127.0.0.1). A read-mostly demo is hosted on Vercel.
 - Uploading a PDF calls the Gemini API and costs money; the price is not set yet (M4).
 - Automated accessibility checks find only part of the problems; a screen reader walk-through and real users are still needed.
+
+## Design pass (Dec 18, 2026)
+
+Goal: calm, plain and professional, not decorative. One column, no boxes. Only `webapp/src/index.css` and small markup changes; no back-end or API change.
+
+### Principles
+1. One job per screen, one reading column (40 to 46rem), generous whitespace.
+2. Hierarchy from type size, weight and space, not from boxes or shadows. Thin rules separate sections.
+3. One restrained accent (blue) for links, the primary button and the current item. Green and red appear only with words ("Checked", "Needs a person"), never as the only signal.
+4. Visible focus: 3px ring with a contrasting halo, in all themes. Buttons and links at least 44px tall.
+5. Motion only for a small loading spinner, and none with `prefers-reduced-motion`. No autoplay.
+
+### Tokens
+| Group | Values |
+|---|---|
+| Colour, light | bg #fbfaf7, ink #1c1b19, muted #5a5750, rule #e3e0d8, control border #85817a, accent #0b5cad (hover #084a8d), ok #1d6b3a, bad #a31b00 |
+| Colour, dark (system) | bg #171716, ink #ecebe7, muted #aaa79f, accent #86b9ff, ok #7fd49a, bad #ff9580, focus #ffd24a |
+| High contrast | yellow #ff0 on black, focus cyan #0ff, thicker badge bar; checked against AAA |
+| Spacing (--s1..--s8) | 4, 8, 12, 16, 24, 32, 48, 72 px |
+| Type (base 18px, scales with the text size setting up to 200%) | 14, 16, 18, 21, 26, 34 px; headings weight 650, tight tracking; balanced wrapping |
+| Radius | 8px controls; pills for example questions |
+
+### What changed per screen
+- **Library:** the page now reads title, then the lecture list, then "Add a lecture" (people open lectures far more often than they upload). Lecture rows are full-width with title, example tag, a muted details line and an arrow; hover tint. Welcome guide lost its box: large heading, outlined step numbers, one primary and one quiet button. Empty and loading states have their own styles.
+- **Explain:** quieter slide label, larger gaps between sections, table and formula spacing, current slide marked by an accent bar and the word "(current)". Small line icons on the four tool tabs (hidden from screen readers).
+- **Accuracy badge and report:** green bar with green words when all claims are supported; tinted red panel when a person must check; per-claim verdict colours with words.
+- **Ask:** example questions as pills, quieter question text, answers keep the same live-region behaviour.
+- **Listen:** current line has a tint and bar, player row aligned, hints muted.
+- **Braille, Review, Settings, Help:** same spacing scale; Help steps use a numbered outline list; Review list rows and editor rule; Settings controls at 44px.
+- **States:** loading spinner (static when motion is reduced), dashed empty state, tinted error with a word label.
+
+### Checks
+npm test 36/36, lint clean, `tsc -b` clean, build ok, Python 80/80. axe-core (WCAG 2.0/2.1 A and AA plus best practices; AAA colour contrast in high contrast): 0 violations on 10 screens (library with welcome, library, Explain, Ask, Listen, Braille, Review list, Review editor, Settings, Help) in light, dark, high contrast and 200% text. Screenshots: `prototypes/WEEK10-screens/design-pass/before/` (light, dark) and `after/` (light, dark, high, size200). Still not tested with a screen reader or blind users.
