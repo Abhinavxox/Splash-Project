@@ -46,6 +46,20 @@ Use **one rate for everyone** unless you can justify option D. Different "salari
 
 **Labour cost = total hours × rate.** Add one row per person to Step 6.
 
+## How to estimate past hours (when nothing was logged)
+
+Count the things you can prove, then multiply by a time each, agreed by the team. Mark the row "estimated" and keep the counts as the source.
+
+| Activity | Count from evidence | Time each (team agrees) | Hours |
+|---|---|---|---|
+| Papers read and summarised | number of summaries in `investigation-dossier/` or `research/summaries/` | e.g. [ ] h | |
+| Outreach emails written | rows in the outreach log | e.g. [ ] min | |
+| Interviews | from the recordings | recording length + preparation | |
+| Meetings | calendar or chat | duration × attendees | |
+| Code and docs | commits and files per person | not reliable alone; use only to cross-check | |
+
+The work differs by person, so the hours will too. That is fine as long as each number traces back to counts.
+
 ## Step 3. Meetings and other people's time
 
 | Meeting | Date | Our attendees | Duration | Their side (who bears the cost) |
