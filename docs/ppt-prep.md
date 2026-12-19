@@ -28,3 +28,11 @@ Deck (built week by week): https://claude.ai/artifact/5pAztahoTtGhptmrfTEDRP. Th
 ## Slides to add or change
 - A **team** slide: roles, why each person, how roles changed. Needs team-charter.md.
 - On **history**: add "week 4 hypotheses" and "instructor time → student access".
+
+## Added Dec 19 (lead's answers)
+- **Survey slide:** show the survey questions and the real answers. The lead supplies the answers and the HTML form that was sent. No mock answers.
+- **Takeaway slide (rubric reflection):** "We did good for the community while working under pressure, with limited time and resources, and still performed well." This is what the team takes from the project.
+- **What makes Lectern good (team rubric draft):** simple but powerful design; room to scale and deploy to other uses; flexible, adjusts to an institution's needs.
+- **What we'd do differently:** pick a problem whose users we could reach (reaching blind people was the hardest and most painful part); learn from the engineering-process mistakes and not repeat them.
+- **Who pays:** the university, once Lectern is shown reliable and accurate; it can be adjusted to their specifications.
+- **Compliance slide/Q&A:** see docs/compliance-notes.md.
