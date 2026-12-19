@@ -46,3 +46,6 @@ You are helping the SPLASH team (COMP 8117, University of Windsor, Fall 2026) re
 - Meetings and surveys will be added week by week, with their dates and files.
 
 Output files: `docs/weekly-log/week-NN.md`, updates to the checklist and decisions log. Keep the writing plain and short.
+
+## Final presentation guidelines (Dec 19)
+The instructor email is in docs/splash-guide-checklist.md, items FP-01 to FP-19. Check each week and each slide against them. Key rules: evidence over claims; never present end-of-project reconstructions (weekly log, UML, MOCKUP files) as records kept at the time; 15 min + 5 Q&A.
