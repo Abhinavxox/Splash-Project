@@ -25,19 +25,43 @@ import describe
 MAX_ROUNDS = 2
 WORKERS = 6
 
+CLAIM_TYPES = ["number", "label", "relation", "math", "inference", "general"]
 CLAIM_SCHEMA = {"type": "object", "properties": {"claims": {"type": "array", "items": {"type": "object", "properties": {
     "id": {"type": "string"}, "text": {"type": "string"},
-    "type": {"type": "string", "enum": ["number", "label", "relation", "math", "general"]}},
+    "type": {"type": "string", "enum": CLAIM_TYPES}},
     "required": ["id", "text", "type"]}}}, "required": ["claims"]}
 VERDICT_SCHEMA = {"type": "object", "properties": {
     "verdict": {"type": "string", "enum": ["supported", "wrong", "not_checkable"]},
     "evidence": {"type": "string"}}, "required": ["verdict", "evidence"]}
+BATCH_SCHEMA = {"type": "object", "properties": {"verdicts": {"type": "array", "items": {"type": "object", "properties": {
+    "id": {"type": "string"},
+    "verdict": {"type": "string", "enum": ["supported", "wrong", "not_checkable"]},
+    "evidence": {"type": "string"}}, "required": ["id", "verdict", "evidence"]}}}, "required": ["verdicts"]}
 
-EXTRACT_SYS = """You split a description of a lecture slide into atomic claims. One claim = one fact that can be true or false on its own (one number, one label, one relationship, one formula, one general statement). Copy the wording of the description; do not add, judge or fix anything. type: number (a quantity, dimension, count, value), label (a title, caption, or name written on the slide), relation (what connects to / points to / is inside / is computed from what), math (a formula or the meaning of a formula), general (a statement about the world or about a concept that is not read directly off the slide). Number ids c1, c2, ... Cover the whole description, including every table cell value as part of a table claim."""
+FACTUAL = ("number", "label", "relation", "math")
+BATCH_SIZE = 25  # claims per checking call; one call carries the image once instead of once per claim
+THINKING = "low"  # thinking level of the real model for every call here (see gemini_llm)
 
-CHECK_SYS = """You are an independent fact checker for a lecture-slide description that a blind student will rely on. You see the slide image and ONE claim from the description. You did not write the description. Judge the claim against the slide image only.
-Checklist: (1) numbers match the slide exactly; (2) labels and titles match the text on the slide exactly; (3) relationships (what connects to / points to / is computed from what) are as drawn; (4) math is correct (recompute sums and products yourself, formula matches); (5) nothing is invented: the claim must not state anything absent from the slide; (6) a colour word that carries no meaning on the slide is meaningless, but a claim that only reports a colour that is visibly true is not wrong.
-Verdict: supported = the slide shows it; wrong = the slide contradicts it OR the claim states something that is not on the slide (invented); not_checkable = the slide neither shows nor contradicts it (for example a general fact about the world). Evidence: one or two sentences quoting what the slide shows."""
+EXTRACT_SYS = """You split a description of a lecture slide into atomic claims. One claim = one fact that can be true or false on its own. Copy the wording of the description; do not add, judge or fix anything. Number ids c1, c2, ...
+type:
+- number: a quantity, dimension, count or value read off the slide. For chart or table data, make one claim per row or per series (all its values together), not one per cell.
+- label: a title, caption, heading or name that the description says is written on the slide.
+- relation: what connects to / points to / is inside / is computed from what; also a trend over several points.
+- math: a formula or the meaning of a formula.
+- inference: an explanation, definition, role, function, terminology or interpretation that is not printed on the slide (including any sentence that starts "Interpretation:").
+- general: a statement about the world that is not about this slide at all.
+Do not make a separate claim for a restatement of a fact already claimed. Cover the whole description, including every table or chart value. When the description calls chart data a "table", the claim is about the data, not about the word "table"."""
+
+CHECK_SYS = """You are an independent fact checker for a lecture-slide description that a blind student will rely on. You see the slide image and a numbered list of claims from the description. You did not write the description. Judge every claim against the slide image only and return one verdict per claim id.
+Standards by claim type:
+- number: a printed value must match exactly. A value that is not printed but is given as approximate ("about", "~") is supported if it is within about 5 percent of the axis span of where the data point is drawn. Recompute sums, differences and products yourself.
+- label: the text must match what is written on the slide. Words in brackets or after "Interpretation:" that gloss a label are not part of the label and are not judged as quotation.
+- relation: connections, directions, positions and trends must be as drawn. A trend word such as "steadily" or "continuously" is wrong if any step reverses. A letter label marks the thing it touches; judge claims about which thing a label marks.
+- math: the formula must match the slide, including which symbol every subscript, superscript, bar, hat or prime attaches to and how much it covers.
+- inference: an explanation of what a shown thing is or does. Supported if it is consistent with what the slide shows and with standard knowledge of the subject. The fact that the slide does not contain the same words is NOT a reason for wrong. Wrong if the slide contradicts it, or if it presents a specific number, measurement, parameter value, name or result as part of this slide (for example "the slide states ...") and the slide shows nothing of the kind: that is invented. not_checkable only if it is a general explanation the slide gives no basis for either way.
+- general: not_checkable unless the slide settles it.
+For every type: judge the facts and ignore container words (a description may call chart data a "table"; that is not an error). A claim is wrong if the slide contradicts it or the claim asserts specific content of the slide (a value, label, element or statement) that is not on the slide; "the slide states X" when it does not is wrong, not not_checkable.
+Verdict: supported, wrong, or not_checkable (the slide neither shows nor contradicts it). Evidence: one or two sentences saying what the slide shows."""
 
 WEB_SYS = """You verify ONE general (non-slide) statement from a lecture-slide description using Google Search. Give verdict supported (search results confirm it), wrong (search results contradict it) or not_checkable (cannot confirm). Reply as JSON only: {"verdict": "...", "evidence": "..."}."""
 
@@ -55,18 +79,21 @@ def description_text(d):
     out.append(f"Relationships: {d.get('relationships', '')}")
     out += [f"Math: {m['latex']} -- {m['spoken_context']}" for m in d.get("math", [])]
     for t in d.get("tables", []):
-        out.append(f"Table '{t['caption']}': " + " | ".join(",".join(r) for r in t["rows"]))
+        out.append(f"Data '{t['caption']}': " + " | ".join(",".join(r) for r in t["rows"]))
     return "\n".join(out)
 
 
-def gemini_llm(client, model=None):
-    """The real model call, with retries on transient errors."""
+def gemini_llm(client, model=None, thinking=THINKING):
+    """The real model call, with retries on transient errors. thinking: the Gemini thinking level for
+    these calls (checking is read-and-compare work; the default level costs several times more output tokens)."""
     from google.genai import types
     model = model or describe.MODELS["gemini"]
 
     def llm(system, text, schema=None, image=None, search=False):
         parts = ([types.Part.from_bytes(data=image, mime_type="image/png")] if image else []) + [text]
         cfg = dict(system_instruction=system)
+        if thinking:
+            cfg.update(thinking_config=types.ThinkingConfig(thinking_level=thinking))
         if schema:
             cfg.update(response_mime_type="application/json", response_json_schema=schema)
         if search:
@@ -121,25 +148,39 @@ def extract_claims(llm, usage, desc):
     return reply["claims"]
 
 
-def check_claim(llm, usage, image, claim):
-    v, _ = _call(llm, usage, CHECK_SYS, f"Claim ({claim['type']}): {claim['text']}", VERDICT_SCHEMA, image=image)
-    v = {**v, "source": "slide", "urls": []}
-    if claim["type"] == "general" and v["verdict"] == "not_checkable":  # source first; the web only for general facts
-        text, u = _call(llm, usage, WEB_SYS, f"Statement: {claim['text']}", search=True)
-        m = re.search(r"\{.*\}", text, re.S)
-        try:
-            wv = json.loads(m.group(0))
-        except Exception:
-            wv = {"verdict": "not_checkable", "evidence": "The web reply could not be read."}
-        v = {"verdict": wv.get("verdict", "not_checkable"), "evidence": wv.get("evidence", ""),
-             "source": "web", "urls": u.get("urls", [])}
-    return v
+def web_check(llm, usage, claim):
+    text, u = _call(llm, usage, WEB_SYS, f"Statement: {claim['text']}", search=True)
+    m = re.search(r"\{.*\}", text, re.S)
+    try:
+        wv = json.loads(m.group(0))
+    except Exception:
+        wv = {"verdict": "not_checkable", "evidence": "The web reply could not be read."}
+    return {"verdict": wv.get("verdict", "not_checkable"), "evidence": wv.get("evidence", ""),
+            "source": "web", "urls": u.get("urls", [])}
+
+
+def check_batch(llm, usage, image, claims):
+    """One call: the image once plus up to BATCH_SIZE claims. A claim the reply leaves out is
+    not_checkable (never silently supported)."""
+    listing = "\n".join(f"{c['id']} ({c['type']}): {c['text']}" for c in claims)
+    reply, _ = _call(llm, usage, CHECK_SYS, f"Claims:\n{listing}", BATCH_SCHEMA, image=image)
+    by_id = {v.get("id"): v for v in reply.get("verdicts", [])}
+    out = []
+    for c in claims:
+        v = by_id.get(c["id"])
+        out.append({"verdict": v["verdict"], "evidence": v.get("evidence", "")} if v
+                   else {"verdict": "not_checkable", "evidence": "The checker returned no verdict for this claim."})
+    return [{**v, "source": "slide", "urls": []} for v in out]
 
 
 def check_claims(llm, usage, image, desc):
     claims = extract_claims(llm, usage, desc)
+    batches = [claims[i:i + BATCH_SIZE] for i in range(0, len(claims), BATCH_SIZE)]
     with ThreadPoolExecutor(WORKERS) as ex:
-        verdicts = list(ex.map(lambda c: check_claim(llm, usage, image, c), claims))
+        verdicts = [v for b in ex.map(lambda b: check_batch(llm, usage, image, b), batches) for v in b]
+    for i, (c, v) in enumerate(zip(claims, verdicts)):
+        if c["type"] == "general" and v["verdict"] == "not_checkable":  # source first; the web only for general facts
+            verdicts[i] = web_check(llm, usage, c)
     return [{**c, **v} for c, v in zip(claims, verdicts)]
 
 
@@ -166,11 +207,14 @@ def check_slide(llm, image_path, desc, slide_text="", max_rounds=MAX_ROUNDS):
     for rnd in range(max_rounds + 1):
         claims = check_claims(llm, usage, image, cur)
         wrong = [c for c in claims if c["verdict"] == "wrong"]
-        rounds.append({"round": rnd, "n_wrong": len(wrong), "wrong": [c["text"] for c in wrong]})
+        rounds.append({"round": rnd, "n_claims": len(claims), "n_wrong": len(wrong), "wrong": [c["text"] for c in wrong],
+                       "wrong_detail": [{"text": c["text"], "type": c["type"], "evidence": c["evidence"]} for c in wrong]})
         if not wrong or rnd == max_rounds:
             break
         cur = rewrite(llm, usage, image, cur, wrong)
-    flagged = [c for c in claims if c["verdict"] != "supported"]
+    # An inference or general claim the slide cannot settle is not a reason to call a person; an unconfirmed
+    # factual claim (number, label, relation, math) or any claim the slide contradicts is.
+    flagged = [c for c in claims if c["verdict"] == "wrong" or (c["verdict"] == "not_checkable" and c["type"] in FACTUAL)]
     reasons = []
     if flagged:
         reasons.append(f"{len(flagged)} claim(s) the check could not confirm from the slide")

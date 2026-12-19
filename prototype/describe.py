@@ -39,7 +39,16 @@ Rules:
 - relationships: how the parts work together, i.e. the idea the visual teaches. Include a worked example if the slide shows one.
 - math: every formula as LaTeX, with one plain sentence of context.
 - tables: every grid of values, row by row.
-- If the slide is text only with no meaningful visual, set has_visual to false and leave parts, relationships, math and tables empty."""
+- If the slide is text only with no meaningful visual, set has_visual to false and leave parts, relationships, math and tables empty.
+
+Accuracy rules (they keep what is printed apart from what you infer, and keep numbers honest):
+- Quote printed text (titles, headings, axis names, labels, legend entries) exactly as written, without adding words or expanding abbreviations. If you add an explanation or a term that is not printed, write it as a separate sentence starting "Interpretation:" so the student knows it is not on the slide. Never write a title that is not printed; if there is none, say so.
+- A letter or number label marks the thing it touches or sits next to. Say what each label marks, and do not call a label an arrow or line.
+- When you state how many items there are, count them one by one. Place things relative to named neighbours rather than with loose words like "top centre".
+- Charts and graphs: list every bar, slice, point or segment with its label AND its colour or pattern, because people refer to them by colour ("the blue bar") and the student must be able to follow. Copy printed values exactly. If a value is not printed, read it from the axis, write "about" before it, and do not give false precision. Put chart data in tables with a caption that starts "Values read from the" plus the chart type; a chart is not a table.
+- Trends: give the first, last, highest and lowest values and name every reversal. Use "steadily" or "continuously" only when every step moves the same way.
+- Unlabelled pictures (an organism, an object): give your identification and the visible features it rests on; if more than one identification is plausible, say so.
+- Formulas: transcribe the LaTeX exactly as typeset, including delimiters. For every subscript, superscript, bar, hat, tilde or prime, check which symbol it attaches to and how much it covers, and re-read each formula against the image once before you finish."""
 
 # Extra rules for other inputs (week 10, from prototypes/PB-input-formats). "slide" adds nothing.
 EXTRA = {

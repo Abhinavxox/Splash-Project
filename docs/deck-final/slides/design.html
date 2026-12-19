@@ -1,0 +1,16 @@
+<section id="design">
+<p class="who">Abhinav · 1 min</p>
+<p class="eyebrow">Engineering design, before code</p>
+<h2>Each choice, and why it should work</h2>
+<table style="font-size:24px">
+<tr><th>Choice</th><th>Why it helps</th><th>How we knew</th><th>Rejected</th></tr>
+<tr><td>Iterative method</td><td>Accuracy was the unknown; short loops catch errors early</td><td>No published accuracy for lecture diagrams</td><td>One big build</td></tr>
+<tr><td>Web app + hosted back end</td><td>A link on any device; works with the user’s own screen reader</td><td>Screen readers are the main tool (AFB)</td><td>Installed app</td></tr>
+<tr><td>AI writes, SAS checks</td><td>Removes the manual step; a person catches AI errors</td><td>SAS describes by hand; 3% described</td><td>Fully manual or fully automatic</td></tr>
+<tr><td>Separate checker</td><td>Blind users can’t see a wrong description</td><td>Models hallucinate (#14, #15)</td><td>Trust one pass</td></tr>
+<tr><td>Braille as BRF</td><td>Embossers and the Monarch read it directly</td><td>APH documentation</td><td>Own format</td></tr>
+<tr><td>Video: frames + captions</td><td>About 4× fewer tokens than the whole video</td><td>Measured in P-B</td><td>Whole video</td></tr>
+</table>
+<p class="src">docs/weekly-log/week-07.md · prototypes/PB-input-formats/DESIGN.md</p>
+<aside>Abhinav. This is the start of my main part: the design and algorithm. Each row has a reason and what we rejected.</aside>
+</section>

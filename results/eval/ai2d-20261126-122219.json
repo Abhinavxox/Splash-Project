@@ -1,0 +1,959 @@
+{
+ "dataset": "lmms-lab-encoder/ai2d",
+ "describer": "gemini-3.6-flash",
+ "answerer": "gemini-3.6-flash",
+ "accuracy": 0.9,
+ "seconds": 45.0,
+ "items": [
+  {
+   "idx": 0,
+   "question": "which of these define dairy item",
+   "options": [
+    "c",
+    "D",
+    "b",
+    "a"
+   ],
+   "gold": "1",
+   "pred": "1",
+   "correct": 1.0,
+   "seconds": 21.9,
+   "usage": {
+    "input_tokens": 1352,
+    "output_tokens": 2647
+   },
+   "error": null
+  },
+  {
+   "idx": 1,
+   "question": "which of these define oil",
+   "options": [
+    "b",
+    "a",
+    "d",
+    "k"
+   ],
+   "gold": "3",
+   "pred": "3",
+   "correct": 1.0,
+   "seconds": 14.5,
+   "usage": {
+    "input_tokens": 1352,
+    "output_tokens": 2090
+   },
+   "error": null
+  },
+  {
+   "idx": 2,
+   "question": "According to the given food chain what would happen if phytoplankton decreases?",
+   "options": [
+    "Seal population will become extinct",
+    "Fish population would decrease.",
+    "Whale population would decrease.",
+    "Penguin population would increase."
+   ],
+   "gold": "1",
+   "pred": "1",
+   "correct": 1.0,
+   "seconds": 13.0,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 1716
+   },
+   "error": null
+  },
+  {
+   "idx": 3,
+   "question": "According to the given food chain, which is the smallest organism?",
+   "options": [
+    "krill",
+    "whale",
+    "Phytoplankton",
+    "leopard"
+   ],
+   "gold": "2",
+   "pred": "2",
+   "correct": 1.0,
+   "seconds": 12.3,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 1488
+   },
+   "error": null
+  },
+  {
+   "idx": 4,
+   "question": "Based on the given diagram answer the following question. What would happen to the elephant seal population if there were no whales?",
+   "options": [
+    "Increase",
+    "None of these",
+    "Neither increase nor decrease",
+    "Decrease"
+   ],
+   "gold": "0",
+   "pred": "0",
+   "correct": 1.0,
+   "seconds": 12.7,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 1587
+   },
+   "error": null
+  },
+  {
+   "idx": 5,
+   "question": "Based on the given diagram, the penguin is a",
+   "options": [
+    "Decomposer",
+    "Predator",
+    "Herbivore",
+    "Plant"
+   ],
+   "gold": "1",
+   "pred": "1",
+   "correct": 1.0,
+   "seconds": 12.6,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 1541
+   },
+   "error": null
+  },
+  {
+   "idx": 6,
+   "question": "The diagram below shows a food chain. If the smaller toothed whales ate all the leopard seals, the population of krills would most likely.",
+   "options": [
+    "remain the same",
+    "decrease",
+    "increase",
+    "NA"
+   ],
+   "gold": "2",
+   "pred": "1",
+   "correct": 0.0,
+   "seconds": 11.9,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 1443
+   },
+   "error": null
+  },
+  {
+   "idx": 7,
+   "question": "What could happen that would increase the number of krill?",
+   "options": [
+    "increase in phytoplankton",
+    "decrease in penguins",
+    "increase in fish",
+    "increase in birds"
+   ],
+   "gold": "0",
+   "pred": "0",
+   "correct": 1.0,
+   "seconds": 12.5,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 1714
+   },
+   "error": null
+  },
+  {
+   "idx": 8,
+   "question": "What event will probably cause the elephant seal population to increase?",
+   "options": [
+    "an increase in whales",
+    "a decrease in penguins",
+    "a decrease in birds",
+    "an increase in fish"
+   ],
+   "gold": "3",
+   "pred": "3",
+   "correct": 1.0,
+   "seconds": 8.8,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 1110
+   },
+   "error": null
+  },
+  {
+   "idx": 9,
+   "question": "Which animal is at the top of this food chain?",
+   "options": [
+    "leopard seal",
+    "baleen whale",
+    "smaller toothed whales",
+    "penguins"
+   ],
+   "gold": "2",
+   "pred": "2",
+   "correct": 1.0,
+   "seconds": 16.1,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 1661
+   },
+   "error": null
+  },
+  {
+   "idx": 10,
+   "question": "Which would be most directly affected if all the baleen whales were removed?",
+   "options": [
+    "phytoplankton",
+    "smaller toothed whales",
+    "penguins",
+    "birds"
+   ],
+   "gold": "1",
+   "pred": "1",
+   "correct": 1.0,
+   "seconds": 9.3,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 1729
+   },
+   "error": null
+  },
+  {
+   "idx": 11,
+   "question": "In the diagram which letter shows the Adulte?",
+   "options": [
+    "C",
+    "A",
+    "D",
+    "B"
+   ],
+   "gold": "0",
+   "pred": "0",
+   "correct": 1.0,
+   "seconds": 7.5,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 755
+   },
+   "error": null
+  },
+  {
+   "idx": 12,
+   "question": "What stage in the diagram corresponds to letter D?",
+   "options": [
+    "oeuf",
+    "pupae",
+    "chrysalide",
+    "chenille"
+   ],
+   "gold": "2",
+   "pred": "2",
+   "correct": 1.0,
+   "seconds": 8.2,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 807
+   },
+   "error": null
+  },
+  {
+   "idx": 13,
+   "question": "Larvae turn into what form?",
+   "options": [
+    "Ovums",
+    "Exoskeletons",
+    "Eggs",
+    "Adults"
+   ],
+   "gold": "3",
+   "pred": "3",
+   "correct": 1.0,
+   "seconds": 7.9,
+   "usage": {
+    "input_tokens": 1404,
+    "output_tokens": 761
+   },
+   "error": null
+  },
+  {
+   "idx": 14,
+   "question": "This diagram shows the life cycle of an insect. What is the order of the insect's life stages, from youngest to oldest?",
+   "options": [
+    "B-A-C",
+    "C-A-B",
+    "A-B-C",
+    "B-C-A"
+   ],
+   "gold": "2",
+   "pred": "2",
+   "correct": 1.0,
+   "seconds": 10.0,
+   "usage": {
+    "input_tokens": 1404,
+    "output_tokens": 950
+   },
+   "error": null
+  },
+  {
+   "idx": 15,
+   "question": "Which stage is egg here ?",
+   "options": [
+    "C",
+    "B",
+    "D",
+    "A"
+   ],
+   "gold": "3",
+   "pred": "3",
+   "correct": 1.0,
+   "seconds": 8.7,
+   "usage": {
+    "input_tokens": 1404,
+    "output_tokens": 884
+   },
+   "error": null
+  },
+  {
+   "idx": 16,
+   "question": "which stage is adult here ?",
+   "options": [
+    "D",
+    "B",
+    "C",
+    "A"
+   ],
+   "gold": "2",
+   "pred": "2",
+   "correct": 1.0,
+   "seconds": 7.5,
+   "usage": {
+    "input_tokens": 1404,
+    "output_tokens": 817
+   },
+   "error": null
+  },
+  {
+   "idx": 17,
+   "question": "What is the expanded part of a leaf or petal?",
+   "options": [
+    "blade",
+    "cordate",
+    "none of the above",
+    "petiole"
+   ],
+   "gold": "0",
+   "pred": "0",
+   "correct": 1.0,
+   "seconds": 10.7,
+   "usage": {
+    "input_tokens": 1344,
+    "output_tokens": 1333
+   },
+   "error": null
+  },
+  {
+   "idx": 18,
+   "question": "What is the region that represents the centriole?",
+   "options": [
+    "k",
+    "b",
+    "a",
+    "d"
+   ],
+   "gold": "0",
+   "pred": "0",
+   "correct": 1.0,
+   "seconds": 20.4,
+   "usage": {
+    "input_tokens": 1395,
+    "output_tokens": 2899
+   },
+   "error": null
+  },
+  {
+   "idx": 19,
+   "question": "What is the region that represents the vacuole?",
+   "options": [
+    "d",
+    "c",
+    "a",
+    "f"
+   ],
+   "gold": "3",
+   "pred": "3",
+   "correct": 1.0,
+   "seconds": 18.2,
+   "usage": {
+    "input_tokens": 1395,
+    "output_tokens": 2374
+   },
+   "error": null
+  },
+  {
+   "idx": 20,
+   "question": "Where the double-layered membrane enclosing the nucleus of a cell is known as?",
+   "options": [
+    "Cytoplasm",
+    "Nuclear membrane",
+    "Mitochondria",
+    "Vacuole"
+   ],
+   "gold": "1",
+   "pred": "1",
+   "correct": 1.0,
+   "seconds": 12.6,
+   "usage": {
+    "input_tokens": 1395,
+    "output_tokens": 1598
+   },
+   "error": null
+  },
+  {
+   "idx": 21,
+   "question": "What does the bird feed on/",
+   "options": [
+    "zooplankton",
+    "grass",
+    "predator fish",
+    "none of the above"
+   ],
+   "gold": "2",
+   "pred": "2",
+   "correct": 1.0,
+   "seconds": 9.1,
+   "usage": {
+    "input_tokens": 1388,
+    "output_tokens": 1002
+   },
+   "error": null
+  },
+  {
+   "idx": 22,
+   "question": "What does the carnivore fish feed on?",
+   "options": [
+    "grass",
+    "herbivore fish",
+    "plankton",
+    "none of the above"
+   ],
+   "gold": "1",
+   "pred": "1",
+   "correct": 1.0,
+   "seconds": 8.3,
+   "usage": {
+    "input_tokens": 1388,
+    "output_tokens": 923
+   },
+   "error": null
+  },
+  {
+   "idx": 23,
+   "question": "What is at the highest of the food chain in this diagram?",
+   "options": [
+    "shrimp",
+    "hawk",
+    "small fish",
+    "big fish"
+   ],
+   "gold": "1",
+   "pred": "1",
+   "correct": 1.0,
+   "seconds": 7.5,
+   "usage": {
+    "input_tokens": 1388,
+    "output_tokens": 922
+   },
+   "error": null
+  },
+  {
+   "idx": 24,
+   "question": "What is at the lowest of the food chain in this diagram?",
+   "options": [
+    "shrimp",
+    "big fish",
+    "hawk",
+    "small fish"
+   ],
+   "gold": "0",
+   "pred": "0",
+   "correct": 1.0,
+   "seconds": 7.8,
+   "usage": {
+    "input_tokens": 1388,
+    "output_tokens": 883
+   },
+   "error": null
+  },
+  {
+   "idx": 25,
+   "question": "Which of the following correctly characterizes energy flow in the diagram?",
+   "options": [
+    "Fish to bird",
+    "Bird to krill",
+    "Fish to krill",
+    "None of these"
+   ],
+   "gold": "0",
+   "pred": "0",
+   "correct": 1.0,
+   "seconds": 7.3,
+   "usage": {
+    "input_tokens": 1388,
+    "output_tokens": 880
+   },
+   "error": null
+  },
+  {
+   "idx": 26,
+   "question": "Which organism sits at the bottom of the food chain seen above?",
+   "options": [
+    "Bird",
+    "None of these",
+    "Fish",
+    "Krill"
+   ],
+   "gold": "3",
+   "pred": "3",
+   "correct": 1.0,
+   "seconds": 7.7,
+   "usage": {
+    "input_tokens": 1388,
+    "output_tokens": 908
+   },
+   "error": null
+  },
+  {
+   "idx": 27,
+   "question": "What is a producer?",
+   "options": [
+    "B",
+    "A",
+    "C",
+    "D"
+   ],
+   "gold": "1",
+   "pred": "1",
+   "correct": 1.0,
+   "seconds": 10.2,
+   "usage": {
+    "input_tokens": 1359,
+    "output_tokens": 1258
+   },
+   "error": null
+  },
+  {
+   "idx": 28,
+   "question": "What is at the top of the food web?",
+   "options": [
+    "d",
+    "b",
+    "c",
+    "a"
+   ],
+   "gold": "0",
+   "pred": "0",
+   "correct": 1.0,
+   "seconds": 8.3,
+   "usage": {
+    "input_tokens": 1359,
+    "output_tokens": 1094
+   },
+   "error": null
+  },
+  {
+   "idx": 29,
+   "question": "What is energy",
+   "options": [
+    "sun",
+    "C",
+    "B",
+    "A"
+   ],
+   "gold": "0",
+   "pred": "0",
+   "correct": 1.0,
+   "seconds": 8.8,
+   "usage": {
+    "input_tokens": 1359,
+    "output_tokens": 973
+   },
+   "error": null
+  },
+  {
+   "idx": 30,
+   "question": "What would be directly affected if organism A was extinct?",
+   "options": [
+    "none",
+    "B",
+    "D",
+    "C"
+   ],
+   "gold": "1",
+   "pred": "1",
+   "correct": 1.0,
+   "seconds": 8.2,
+   "usage": {
+    "input_tokens": 1359,
+    "output_tokens": 971
+   },
+   "error": null
+  },
+  {
+   "idx": 31,
+   "question": "What would happen if oragnism D disappeared?",
+   "options": [
+    "everything would stay the same",
+    "B would decrease",
+    "C would increase",
+    "you can't predict"
+   ],
+   "gold": "2",
+   "pred": "2",
+   "correct": 1.0,
+   "seconds": 11.8,
+   "usage": {
+    "input_tokens": 1359,
+    "output_tokens": 1601
+   },
+   "error": null
+  },
+  {
+   "idx": 32,
+   "question": "What would happen if organism A disappeared?",
+   "options": [
+    "you can't predict it",
+    "c would increase",
+    "d would be extinct",
+    "b would decrease"
+   ],
+   "gold": "3",
+   "pred": "3",
+   "correct": 1.0,
+   "seconds": 8.1,
+   "usage": {
+    "input_tokens": 1359,
+    "output_tokens": 934
+   },
+   "error": null
+  },
+  {
+   "idx": 33,
+   "question": "What would happen to organism A if organism B increased?",
+   "options": [
+    "decrease",
+    "increase",
+    "can't predict",
+    "stay the same"
+   ],
+   "gold": "0",
+   "pred": "0",
+   "correct": 1.0,
+   "seconds": 7.8,
+   "usage": {
+    "input_tokens": 1359,
+    "output_tokens": 1000
+   },
+   "error": null
+  },
+  {
+   "idx": 34,
+   "question": "What would happen to organism c if organism b increased?",
+   "options": [
+    "decrease",
+    "increase",
+    "can't predict",
+    "stay same"
+   ],
+   "gold": "1",
+   "pred": "1",
+   "correct": 1.0,
+   "seconds": 8.7,
+   "usage": {
+    "input_tokens": 1359,
+    "output_tokens": 1035
+   },
+   "error": null
+  },
+  {
+   "idx": 35,
+   "question": "How many stages are in this cycle?",
+   "options": [
+    "2",
+    "4",
+    "5",
+    "3"
+   ],
+   "gold": "1",
+   "pred": "1",
+   "correct": 1.0,
+   "seconds": 9.5,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 934
+   },
+   "error": null
+  },
+  {
+   "idx": 36,
+   "question": "How many stages are shown in the diagram?",
+   "options": [
+    "none of the above",
+    "5",
+    "4",
+    "6"
+   ],
+   "gold": "2",
+   "pred": "2",
+   "correct": 1.0,
+   "seconds": 5.3,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 789
+   },
+   "error": null
+  },
+  {
+   "idx": 37,
+   "question": "Mealworms are the larva of various beetles of the genus Tenebrio. Which stage represents the mealworm?",
+   "options": [
+    "D",
+    "B",
+    "C",
+    "A"
+   ],
+   "gold": "1",
+   "pred": "3",
+   "correct": 0.0,
+   "seconds": 8.3,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 1081
+   },
+   "error": null
+  },
+  {
+   "idx": 38,
+   "question": "What is the stage after egg?",
+   "options": [
+    "adult",
+    "pupa",
+    "mealworm",
+    "none of the above"
+   ],
+   "gold": "2",
+   "pred": "3",
+   "correct": 0.0,
+   "seconds": 8.7,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 1029
+   },
+   "error": null
+  },
+  {
+   "idx": 39,
+   "question": "What stage comes after egg?",
+   "options": [
+    "beetle",
+    "caterpillar",
+    "pupa",
+    "mealworm"
+   ],
+   "gold": "3",
+   "pred": "1",
+   "correct": 0.0,
+   "seconds": 7.9,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 1088
+   },
+   "error": null
+  },
+  {
+   "idx": 40,
+   "question": "During which step is the egg  released from the egg mass?",
+   "options": [
+    "C",
+    "D",
+    "A",
+    "E"
+   ],
+   "gold": "2",
+   "pred": "2",
+   "correct": 1.0,
+   "seconds": 8.8,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 1113
+   },
+   "error": null
+  },
+  {
+   "idx": 41,
+   "question": "In the diagram it show the growth of a frog, does stage C show?",
+   "options": [
+    "tadpole with head",
+    "Tadpoles with legs",
+    "mouth",
+    "Young frog"
+   ],
+   "gold": "1",
+   "pred": "1",
+   "correct": 1.0,
+   "seconds": 8.0,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 951
+   },
+   "error": null
+  },
+  {
+   "idx": 42,
+   "question": "The diagram depicts the life cycle of:",
+   "options": [
+    "Frog",
+    "Pestisides",
+    "Insecticides",
+    "Insects"
+   ],
+   "gold": "0",
+   "pred": "0",
+   "correct": 1.0,
+   "seconds": 12.2,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 1295
+   },
+   "error": null
+  },
+  {
+   "idx": 43,
+   "question": "What is shown by stage E?",
+   "options": [
+    "egg mass",
+    "larva",
+    "tadpole",
+    "adult frog"
+   ],
+   "gold": "0",
+   "pred": "0",
+   "correct": 1.0,
+   "seconds": 8.5,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 1012
+   },
+   "error": null
+  },
+  {
+   "idx": 44,
+   "question": "Which stage is next to the Egg Mass?",
+   "options": [
+    "Young Frog",
+    "Tadpole",
+    "Adult Frog",
+    "Frog"
+   ],
+   "gold": "1",
+   "pred": "1",
+   "correct": 1.0,
+   "seconds": 7.9,
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 973
+   },
+   "error": null
+  },
+  {
+   "idx": 45,
+   "question": "How many stages are in the development of a mosquito?",
+   "options": [
+    "2",
+    "4",
+    "1",
+    "0"
+   ],
+   "gold": "1",
+   "pred": "1",
+   "correct": 1.0,
+   "seconds": 8.2,
+   "usage": {
+    "input_tokens": 1388,
+    "output_tokens": 1002
+   },
+   "error": null
+  },
+  {
+   "idx": 46,
+   "question": "What stage is represents the egg?",
+   "options": [
+    "D",
+    "C",
+    "A",
+    "B"
+   ],
+   "gold": "0",
+   "pred": "2",
+   "correct": 0.0,
+   "seconds": 7.1,
+   "usage": {
+    "input_tokens": 1388,
+    "output_tokens": 803
+   },
+   "error": null
+  },
+  {
+   "idx": 47,
+   "question": "How many quarters see the half moon?",
+   "options": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ],
+   "gold": "2",
+   "pred": "2",
+   "correct": 1.0,
+   "seconds": 15.2,
+   "usage": {
+    "input_tokens": 1380,
+    "output_tokens": 2055
+   },
+   "error": null
+  },
+  {
+   "idx": 48,
+   "question": "What is the new moon in the diagram?",
+   "options": [
+    "A",
+    "none of the above",
+    "C",
+    "B"
+   ],
+   "gold": "3",
+   "pred": "3",
+   "correct": 1.0,
+   "seconds": 15.2,
+   "usage": {
+    "input_tokens": 1380,
+    "output_tokens": 2080
+   },
+   "error": null
+  },
+  {
+   "idx": 49,
+   "question": "Which letter shows the lunar phase that occurs when the Moon is completely illuminated as seen from the Earth?",
+   "options": [
+    "D",
+    "A",
+    "B",
+    "E"
+   ],
+   "gold": "3",
+   "pred": "3",
+   "correct": 1.0,
+   "seconds": 17.7,
+   "usage": {
+    "input_tokens": 1380,
+    "output_tokens": 2508
+   },
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+:root{--ink:#16181D;--paper:#FBFAF7;--soft:#F1EFEA;--muted:#4F5562;--line:#DEDAD1;--accent:#0B5CAD;--warn:#B23A0E;--night:#14213D;--nightText:#C9D6EA}
+section{padding:128px;background:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;font-size:28px;line-height:1.45;display:flex;flex-direction:column}
+section.dark{background:var(--night);color:var(--paper)}
+section.accent{background:var(--accent);color:var(--paper)}
+section.foot{padding:128px 128px 160px}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;font-weight:700;letter-spacing:-.01em}
+h1{font-size:120px;line-height:1.02}
+h2{font-size:72px;line-height:1.08;margin-bottom:48px}
+h3{font-size:32px;line-height:1.2;margin-bottom:12px}
+p{margin:0}
+.eyebrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:24px}
+section.dark .eyebrow,section.accent .eyebrow{color:#9CC3F0}
+.lead{font-size:44px;line-height:1.3;color:var(--muted);max-width:1500px}
+section.dark .lead{color:var(--nightText)}
+.body{color:var(--muted)}
+.src{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:var(--muted)}
+section.dark .src{color:var(--nightText)}
+.row{display:flex;gap:32px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.card{border-top:4px solid var(--ink);padding-top:20px}
+.card p{font-size:26px;color:var(--muted)}
+.card.blue{border-top-color:var(--accent)}
+.card.warn{border-top-color:var(--warn)}
+.big{font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;font-weight:700;line-height:1;color:var(--ink);margin-bottom:12px}
+.big.blue{color:var(--accent)}
+.big.warn{color:var(--warn)}
+.small{font-size:24px;color:var(--muted)}
+.box{background:var(--soft);border-radius:12px;padding:24px 28px}
+.box p{font-size:26px}
+.tag{display:inline-block;font-size:24px;font-weight:600;padding:2px 14px;border-radius:999px;border:2px solid currentColor}
+.tag.met{color:#17663A}
+.tag.no{color:var(--warn)}
+.tag.part{color:#8A5A00}
+table{border-collapse:collapse;width:100%;font-size:26px}
+th{text-align:left;font-weight:600;color:var(--muted);border-bottom:2px solid var(--ink);padding:10px 14px}
+td{border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top}
+.quote{font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;line-height:1.15;font-weight:600;max-width:1600px}
+.node{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:16px 20px;text-align:center;font-size:26px;font-weight:600}
+.node.blue{border-color:var(--accent);background:#E7F0FB;color:var(--night)}
+.node.warn{border-color:var(--warn);background:#FBE9E3;color:var(--ink)}
+.step{display:flex;gap:24px;align-items:flex-start}
+.dot{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:26px}
+.dot.blue{background:var(--accent)}
+.fade-in{animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.who{position:absolute;right:128px;top:64px;font-size:24px;font-weight:600;color:var(--muted);font-family:'Space Grotesk',Arial,sans-serif}
+section.dark .who{color:var(--nightText)}
+.flow{display:flex;align-items:stretch;gap:12px}
+.flow .node{flex:1;display:flex;flex-direction:column;justify-content:center}
+.arrow{flex:none;align-self:center;font-size:32px;color:var(--muted)}
+.node .small{font-weight:400;margin-top:6px}
+.col2{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.ph{color:var(--warn);font-weight:600}
+.shot{width:100%;height:330px;object-fit:contain;background:var(--soft);border-radius:10px;margin-bottom:12px}
+.grid2x2{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+.mini h3{font-size:28px;margin-bottom:6px}
+.mini p{font-size:24px;color:var(--muted)}

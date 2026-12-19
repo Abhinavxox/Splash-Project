@@ -1,0 +1,22 @@
+<section id="tbresults">
+<p class="who">Aakriti · 1 min</p>
+<p class="eyebrow">Test bed v1 results</p>
+<h2>93% correct; the loop barely helped</h2>
+<div class="col2" style="grid-template-columns:1.4fr 1fr">
+<table style="font-size:24px">
+<tr><th>Type</th><th>Items</th><th>Without loop</th><th>With loop</th></tr>
+<tr><td>Science diagrams</td><td>30</td><td>93%</td><td>93%</td></tr>
+<tr><td>Charts</td><td>30</td><td>87%</td><td>90%</td></tr>
+<tr><td>Equations</td><td>20</td><td>95%</td><td>95%</td></tr>
+<tr><td>Our lecture slides</td><td>20</td><td>100%</td><td>100%</td></tr>
+<tr><td><b>Overall (95% range)</b></td><td>100</td><td><b>93% (86–97)</b></td><td><b>94% (88–97)</b></td></tr>
+</table>
+<div style="display:flex;flex-direction:column;gap:22px">
+<div><p class="big warn" style="font-size:56px">15×</p><p class="small">loop cost: $0.11 vs $0.007 per item, for 1 of 7 failures fixed</p></div>
+<div><p class="big warn" style="font-size:56px">6%</p><p class="small">loop precision as a detector: too many false alarms</p></div>
+<div><p class="big blue" style="font-size:56px">25 / 27</p><p class="small">week 11 stricter checker: planted errors caught, 0 false alarms</p></div>
+</div>
+</div>
+<p class="src">prototypes/testbed/RESULTS.md · one run · public datasets, no UWindsor material yet</p>
+<aside>Aakriti. The ranges overlap, so we don’t claim the loop helps. That finding drove week 11’s root-cause fix rather than a patch.</aside>
+</section>

@@ -1,0 +1,13 @@
+<section id="algo">
+<p class="who">Abhinav · 1 min</p>
+<p class="eyebrow">The core algorithm</p>
+<h2>The accuracy loop, step by step</h2>
+<div style="display:flex;flex-direction:column;gap:26px">
+<div class="step"><div class="dot">1</div><div><h3>Extract</h3><p class="body">Split each description into single claims: numbers, labels, relations, math. Example lecture: 57 claims.</p></div></div>
+<div class="step"><div class="dot">2</div><div><h3>Check against the slide</h3><p class="body">A separate call sees the slide image and each claim: supported, wrong, or can’t tell.</p></div></div>
+<div class="step"><div class="dot">3</div><div><h3>Fix and recheck</h3><p class="body">Rewrite only the wrong claims from the slide, then check again. At most 2 rounds.</p></div></div>
+<div class="step"><div class="dot blue">4</div><div><h3>Flag for a person</h3><p class="body">Anything still unsure goes to SAS review before a student sees it. Narration lines go through the same check.</p></div></div>
+</div>
+<p class="src">prototype/check.py · prototype/narrate.py · prototypes/PD-accuracy-loop/DESIGN.md</p>
+<aside>Abhinav. Week 11 change: the checker became stricter and cheaper (factual claims only, low thinking): 25 of 27 planted errors caught, 0 false alarms in 5 runs, half the cost.</aside>
+</section>

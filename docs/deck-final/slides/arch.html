@@ -1,0 +1,20 @@
+<section id="arch">
+<p class="who">Abhinav · 1 min</p>
+<p class="eyebrow">System design</p>
+<h2>How Lectern works</h2>
+<div class="flow" style="margin-bottom:48px">
+<div class="node">Upload<span class="small">PDF, paper, YouTube link</span></div><span class="arrow">→</span>
+<div class="node">Split<span class="small">pages (poppler); frames + captions</span></div><span class="arrow">→</span>
+<div class="node blue">Describe<span class="small">gemini-3.6-flash, structured JSON</span></div><span class="arrow">→</span>
+<div class="node warn">Check every claim<span class="small">fix · recheck · flag</span></div><span class="arrow">→</span>
+<div class="node">SAS review<span class="small">only flagged slides</span></div>
+</div>
+<div class="grid4">
+<div class="card blue"><h3>Explain</h3><p>Overview, parts, how they relate; spoken math (MathML); real tables</p></div>
+<div class="card blue"><h3>Ask</h3><p>Follow-up questions answered from that slide only; says when it can’t</p></div>
+<div class="card blue"><h3>Listen</h3><p>Calm narration from the checked text; optional, never autoplays</p></div>
+<div class="card blue"><h3>Braille</h3><p>BRF via liblouis, UEB grade 2, 32 cells; tactile images</p></div>
+</div>
+<p class="src">prototype/ (Python: describe, check, narrate, braille, server) · webapp/ (React) · 80 back-end + 36 front-end tests</p>
+<aside>Abhinav. Walk left to right. The red box is what makes it accuracy-first. Accessibility checker: 0 problems on 10 screens in light, dark, high contrast and 200% text.</aside>
+</section>

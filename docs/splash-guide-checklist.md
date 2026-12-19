@@ -48,25 +48,25 @@ Update this table every time a week file is written. Status changes only when a 
 
 | ID | Requirement (from the email) | Status | Evidence we have | What's missing / risk |
 |---|---|---|---|---|
-| FP-01 | Focus on what we learned in engineering skills (learning outcomes) | Partial | decisions-log.md, weekly log, reflection scaffolds | Deck is a week-by-week chronology; must be rebuilt around learning outcomes and selected examples |
-| FP-02 | Engineering process, with evidence it was really followed | Partial | Iterative loops: prototypes → test bed v1 → week 11 checker re-test; git history | Must not claim a named method we can't show in the timeline; say "iterative" and show the dated commits |
+| FP-01 | Focus on what we learned in engineering skills (learning outcomes) | Done | Final deck (26 slides) built around process, decisions, evidence and learning; concepts slide; what-changed slide | Each person still rewrites their own reflection |
+| FP-02 | Engineering process, with evidence it was really followed | Done | Engineering process slide: 6 phases with artifact and decision each; git history; decisions log; frozen test bed | Weekly log is a reconstruction; said openly |
 | FP-03 | Team organization | Partial | Team composition (P3-02), roles per week (to confirm) | Roles weeks 4–10 unconfirmed; git shows almost all commits by one person; needs an honest explanation |
 | FP-04 | Software lifecycle management | Partial | Git history, tests (80 + 36), CI-free deploy on push, decisions log, version-frozen test bed | No issue tracker or release tags; say so |
-| FP-05 | Engineering reasoning: how we found the problem, stakeholders, solution | Partial | week-03 to week-07 logs, SAS interview, stakeholder table, problem statement | Problem statement still a draft; real-user evidence thin |
-| FP-06 | Which course concepts we applied, with evidence | Missing | — | A slide mapping 4–6 concepts (requirements, stakeholders, iterative prototyping, V&V, cost estimation, risk) to one artifact each |
-| FP-07 | Show the artifacts and **why** we made each (e.g. justify an SRS) | Partial | Requirements table, UML, DESIGN.md files, test plans, deployment architecture | No formal SRS: justify why a requirements table + design docs instead; one "artifact → why" slide |
+| FP-05 | Engineering reasoning: how we found the problem, stakeholders, solution | Done | Problem statement, how-we-found-it, reading, SAS interview summary, stakeholder and user slides | — |
+| FP-06 | Which course concepts we applied, with evidence | Done | Concepts → artifacts slide (6 concepts, one artifact each) | — |
+| FP-07 | Show the artifacts and **why** we made each (e.g. justify an SRS) | Done | Requirements slide says why a table instead of a formal SRS; concepts slide "why we made it" column | — |
 | FP-08 | **Artifacts made at the end to look like process will be obvious** | **Risk** | — | Weekly log, UML, mock hours register and reflection scaffolds were written Dec 16–18. Present them as end-of-project reconstructions, never as records kept at the time. Do not show the MOCKUP files as evidence |
-| FP-09 | Challenges (technical, organizational) and how we resolved them: what worked, what didn't, why | Partial | GPU pivot; ER feedback; braille backslash bug; position-words bug; accuracy loop barely helped and cost 15×; no survey replies | One slide of 3–4 real challenges with worked / didn't / why |
+| FP-09 | Challenges (technical, organizational) and how we resolved them: what worked, what didn't, why | Done | Trade-offs and challenges slide; constraints slide | — |
 | FP-10 | Demo the prototype | Done | Live site, all tabs checked Dec 18 | Rehearse; backup video; uploads only on laptop |
-| FP-11 | Validation: show it actually solves the problem | **Missing** | Test bed v1 93% (accuracy only) | No blind student or SAS staff has used it; user test plan not run. Say so plainly |
-| FP-12 | Cost and impact | Partial | Per-lecture and monthly cost (week-10.md, deployment-architecture.md); API spend so far ≈ $14.40 | Impact not measured; hours are MOCKUP until each person replaces them |
+| FP-11 | Validation: show it actually solves the problem | Partial | Test bed v1 93%; user session P1 (blind student): correct with Lectern, failed with PDF alone, SUS 75 (results/user-tests/P1-session.md) | One participant; keys not committed before; reviewer session R1 pending |
+| FP-12 | Cost and impact | Partial | Per-lecture and monthly cost; API spend ≈ $14.40; P1 understanding 4 vs 1 | Team hours left out by decision (they varied per person); impact measured on one person only |
 | FP-13 | How our understanding of software engineering evolved | Partial | Reflection scaffolds (not yet rewritten) | Each person's own reflection; one slide with 2–3 shifts |
-| FP-14 | Assumptions we reconsidered | Partial | "Save instructors time" → "student access"; GPU idea dropped; student-first → SAS-first; "AI checker fixes accuracy" → it barely helped | Put these on one slide with the evidence that changed each |
-| FP-15 | Practices we improved; what we'd do differently | Missing | — | e.g. log weekly from day one, track hours live, test with users earlier, spread commits across members |
-| FP-16 | Limitations; objectives met and unmet, and why | Partial | Critic notes in every week file | One honest slide: met (R1–R5 built, accuracy measured) / unmet (user validation, UWindsor material, real hours) |
-| FP-17 | Justify trade-offs | Partial | Design decisions table (week 7), frames+captions vs whole video, loop cost vs accuracy, Vercel vs AWS | One slide with 3–4 trade-offs and why |
-| FP-18 | Show real difficulties, not what we think the grader wants | Partial | Critic notes, test bed limits | Keep the failures in the deck |
-| FP-19 | 15 minutes + 5 Q&A; select the most meaningful examples | **Missing** | Deck is 25 slides | Cut to about 12–14 slides; timed rehearsal |
+| FP-14 | Assumptions we reconsidered | Done | What-changed slide: four assumptions given up | — |
+| FP-15 | Practices we improved; what we'd do differently | Done | What-changed slide: reachable users, weekly logging, earlier user tests | — |
+| FP-16 | Limitations; objectives met and unmet, and why | Done | Met/unmet slide | Update after more sessions |
+| FP-17 | Justify trade-offs | Done | Design decisions slide (with "rejected" column); trade-offs slide | — |
+| FP-18 | Show real difficulties, not what we think the grader wants | Done | Failures kept: loop barely helped, braille bug, narration bug, reaching blind users, ambiguous P1 question | — |
+| FP-19 | 15 minutes + 5 Q&A; select the most meaningful examples | Partial | Final deck 26 slides (team chose more detail, speak fast) | Timed rehearsal; move 3–5 slides to appendix if over time |
 
 ## To-do by owner
 

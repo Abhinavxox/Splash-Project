@@ -1,0 +1,3 @@
+timestamp,dataset,offset,n,describer,answerer,accuracy,seconds,errors,note
+20261126-122219,ai2d,0,50,gemini-3.6-flash,gemini-3.6-flash,0.900,45.0,0,baseline
+20261126-122300,chartqa,0,50,gemini-3.6-flash,gemini-3.6-flash,0.880,40.2,0,baseline (rescored: % and ratio forms accepted)

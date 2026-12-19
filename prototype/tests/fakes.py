@@ -35,8 +35,13 @@ class FakeLlm:
                 claims.append({"id": "c2", "text": f"There is an {self.bad} arrow.", "type": "relation"})
             return {"claims": claims}, u
         if system is check.CHECK_SYS:
-            wrong = self.bad in text
-            return {"verdict": "wrong" if wrong else "supported", "evidence": "slide says otherwise" if wrong else "on the slide"}, u
+            verdicts = []
+            for line in text.split("Claims:\n")[1].splitlines():
+                cid, claim = line.split(" (", 1)
+                wrong = self.bad in claim
+                verdicts.append({"id": cid, "verdict": "wrong" if wrong else "supported",
+                                 "evidence": "slide says otherwise" if wrong else "on the slide"})
+            return {"verdicts": verdicts}, u
         if system is check.REWRITE_SYS:
             d = json.loads(text.split("Current description JSON:\n")[1].split("\n\nWrong claims")[0])
             if self.fixable:

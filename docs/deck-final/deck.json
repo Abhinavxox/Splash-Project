@@ -1,0 +1,81 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-19T21:15:53Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Lectern — 15-minute defense",
+ "order": [
+  "cover",
+  "stmt",
+  "problem",
+  "research",
+  "heard",
+  "advisor",
+  "stakeholders",
+  "users",
+  "reqs",
+  "constraints",
+  "lifecycle",
+  "process",
+  "design",
+  "arch",
+  "protos",
+  "algo",
+  "demo",
+  "tbdesign",
+  "tbresults",
+  "valid",
+  "cost",
+  "deploy",
+  "tradeoffs",
+  "concepts",
+  "changed",
+  "close"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "Intro and the problem (Abhinav)",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Finding the problem, stakeholders, users and requirements (Shrijana, Aakriti)",
+   "start": "problem"
+  },
+  "s3": {
+   "description": "Constraints, engineering process and resources (Khemraj, Abhinav, Shrijana)",
+   "start": "constraints"
+  },
+  "s4": {
+   "description": "Design, algorithm and demo (Abhinav)",
+   "start": "design"
+  },
+  "s5": {
+   "description": "Evidence: tests, cost, deployment, trade-offs (Aakriti, Khemraj)",
+   "start": "tbdesign"
+  },
+  "s6": {
+   "description": "What we learned (all)",
+   "start": "concepts"
+  }
+ },
+ "faces": {
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

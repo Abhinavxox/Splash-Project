@@ -1,0 +1,17 @@
+<section id="deploy">
+<p class="who">Khemraj · 1 min</p>
+<p class="eyebrow">Deployment</p>
+<h2>Vercel now. AWS to scale.</h2>
+<div class="col2">
+<div class="box"><h3>Vercel today</h3><p class="body">React site and a Python function for Ask. The example lecture is bundled with checks, narration and braille. Redeploys on every push.</p><p class="small" style="margin-top:16px">Uploads run on a laptop: they need poppler, liblouis, ffmpeg and minutes-long calls.</p></div>
+<div>
+<h3>AWS design</h3>
+<div class="flow" style="flex-wrap:wrap;gap:10px;margin:12px 0 20px">
+<div class="node">CloudFront + S3</div><div class="node">API Gateway + Lambda</div><div class="node">S3 → SQS queue</div><div class="node blue">Fargate workers</div><div class="node">DynamoDB</div>
+</div>
+<p class="body">500 lectures a month: about $4 of AWS compute; the AI model is over 99% of the cost.</p>
+</div>
+</div>
+<p class="src">docs/deployment-architecture.md · AWS designed and costed, not built · compute time assumed</p>
+<aside>Khemraj. Privacy: a real deployment needs a paid Gemini key (Google uses free-tier data); no student identity is stored. See docs/compliance-notes.md.</aside>
+</section>

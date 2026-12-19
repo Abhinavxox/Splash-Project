@@ -1,0 +1,15 @@
+<section id="tradeoffs">
+<p class="who">Khemraj · 1 min</p>
+<p class="eyebrow">Trade-offs and challenges</p>
+<h2>What worked, what didn’t, and why</h2>
+<table style="font-size:24px">
+<tr><th>Challenge</th><th>What we did</th><th>Result</th></tr>
+<tr><td>Reaching blind people</td><td>14 emails, SAS, ACB Students, survey</td><td><span class="tag part">Partly</span> few replies; hardest part of the project</td></tr>
+<tr><td>Braille ate backslashes</td><td>The round-trip check found it</td><td><span class="tag met">Fixed</span> 136 of 136 numbers survive</td></tr>
+<tr><td>Accuracy loop barely helped</td><td>Found the root cause, not a patch</td><td><span class="tag met">Fixed</span> stricter checker, half the cost</td></tr>
+<tr><td>Narration added positions</td><td>Narrate from the checked description</td><td><span class="tag met">Fixed</span> 25 lines, 0 wrong</td></tr>
+<tr><td>Vercel can’t run braille tools</td><td>Live site for demo; uploads on laptop; AWS designed</td><td><span class="tag part">Trade-off</span> AWS not built</td></tr>
+</table>
+<p class="src">prototypes/P2-braille/TEST-REPORT.md · prototypes/testbed/ · prototypes/PC-voice-tutor/DESIGN.md</p>
+<aside>Khemraj. Trade-offs: frames plus captions over whole video (4× cheaper, small accuracy risk); AI plus SAS check over fully manual or fully automatic; Vercel now, AWS later. Each failure here was real; keep them in.</aside>
+</section>
