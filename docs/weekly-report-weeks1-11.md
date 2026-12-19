@@ -191,6 +191,20 @@ Our first framing, saving instructors' preparation time, gave way to student acc
 | P-C: calm voice tutor | 9 lines and about 1.5 minutes of audio per slide | $1.17 per 50 slides |
 | P-D: accuracy loop | 9 of 9 planted errors caught, 0 false alarms on 59 correct claims | $2.56–8.13 per 50 slides |
 
+
+**What the prototypes looked like**
+
+![P-A: one slide shown as original, explanation, braille (Unicode and BRF) and tactile image](../prototypes/WEEK10-screens/report-img/pa.png){width=100%}
+
+
+![P-B: a research paper page described with its tables and figure](../prototypes/WEEK10-screens/report-img/pb.png){width=100%}
+
+
+![P-C: the narration player with play, speed and transcript](../prototypes/WEEK10-screens/report-img/pc.png){width=100%}
+
+
+![P-D: the accuracy loop and a slide with three planted errors flagged](../prototypes/WEEK10-screens/report-img/pd.png){width=100%}
+
 **Problems found:** narration added positions not in the description; equations inside paper text were missed; no blind person had used any prototype.
 
 **What each person did**
@@ -250,6 +264,35 @@ Our first framing, saving instructors' preparation time, gave way to student acc
 | Shrijana Karki | M2 sessions, student voice | M2 sessions and student-voice summary; defense point 5. | results/m2-comprehension.md (planned). | Proposed |
 | Aakriti Mainali | M1 results, traceability, rubric | M1 results, traceability, results summary, team rubric. | results/m1-accuracy.md, results/summary.md (planned). | Proposed |
 | Khemraj Adhikari | Hypotheses, risks, Q1, scaling | Hypotheses final, risks, Q1 checks, scaling strategy. | docs/hypotheses-final.md, scaling section (planned). | Proposed |
+
+
+# Demo: how Lectern works, step by step
+
+Live at lectern-abhinavxoxs-projects.vercel.app. This is the flow we show in the defense.
+
+**1. Open a lecture.** The library lists lectures; the example lecture is marked. Uploads (PDF, paper, YouTube link) run on our laptop server.
+
+![Library: lectures and Add a lecture](../prototypes/WEEK10-screens/report-img/library-returning.png){width=100%}
+
+**2. Explain.** Each slide opens with the accuracy badge ("Checked: 27 claims, all supported"), then an overview, the parts, how they relate, spoken math and real tables a screen reader can move through.
+
+![Explain tab for slide 23](../prototypes/WEEK10-screens/report-img/explain.png){width=100%}
+
+**3. Ask.** The student asks a follow-up question; the answer comes only from that slide and says so when the slide doesn't have it. Example: "What is the final L1 distance?" → "456".
+
+![Ask tab with ready-made questions](../prototypes/WEEK10-screens/report-img/ask.png){width=100%}
+
+**4. Listen.** Optional calm narration with transcript and speed control; it never starts by itself, so the screen reader stays in charge.
+
+![Listen tab](../prototypes/WEEK10-screens/report-img/listen.png){width=100%}
+
+**5. Braille.** Download the BRF file for the Monarch or an embosser, plus tactile images.
+
+![Braille tab](../prototypes/WEEK10-screens/report-img/braille.png){width=100%}
+
+**6. SAS review.** Slides the checker could not confirm are listed for SAS staff to correct and approve before a student sees them.
+
+![SAS review editor](../prototypes/WEEK10-screens/report-img/review-editor.png){width=100%}
 
 
 # Still to do before the defense
