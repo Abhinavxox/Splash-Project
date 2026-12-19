@@ -1,0 +1,31 @@
+MOCK EXAMPLE ONLY. Aakriti must read every line and change anything that is not exactly what she did before using it.
+
+Individual reflective report
+
+Aakriti Mainali
+
+University of Windsor
+
+My contribution
+
+In this investigation I read and summarized six papers. Most of them were about agile project success and the work of project managers. I shared my key points with the team when we grouped the findings into themes. I also helped with the methodology part of the investigation and explained it in our video as the field reporter. In the video I also presented what teams should do based on our findings.
+
+My reasoning
+
+While reading my papers I noticed one pattern very early. Three of my papers asked only managers and none of the engineers. The two success factor papers studied 10 agile managers each and the estimation paper studied managers in Jordan. So the engineer side was missing in all of them. I wrote this down in my summaries because I felt it was a gap that our interviews should fill. This later became one of the main points in our gap analysis.
+
+I also looked at how the papers connect. The GenAI paper said project managers use AI as an assistant and not as a replacement. The Scrum paper also said AI tools save time on repetitive work for every role. So I thought AI would change both roles and not only the engineers. My interview ideas were about whether professionals trust AI for important project decisions. This idea went into our question on how AI tools change the work of engineers and managers. Both professionals said AI helps with routine work but the judgement still has to come from people.
+
+Some of my papers were weak. The Scrum paper was mostly the opinion of the author. The estimation paper had a small sample from one country. I still kept them as support but I told the team they should not be our main evidence.
+
+How we tested the hypothesis
+
+Our hypothesis was that the roles would differ in decision making and performance but be similar in skills. To test it the team compared the papers with the interviews theme by theme. From my side the success factor papers said communication and collaboration are core for a project. The interviews said the same thing. So the skills part of our hypothesis was confirmed. The decision part was only partly right because both professionals said decisions are made together. What surprised me was estimation. My paper showed managers making the same estimation mistakes again and again. But Professional B said estimates are wrong all the time and that this is normal. The real problem is when people hide it instead of raising it early.
+
+How we verified the work
+
+I checked the numbers in my summaries again with the original pdf. For example the 90 percent result and the 59.70 percent result. I also checked the names of the authors and the journal for each paper. For the video I checked that the numbers I say match the paper exactly. These were the 80 plus papers scanned and the 28 papers used and the two professionals. Before we submitted the whole team read the final paper together.
+
+Declaration of AI use
+
+I wrote my paper summaries myself. The team used an AI assistant called Claude for parts of the shared work. This is described in the team disclosure at the end of our article.

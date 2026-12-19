@@ -1,0 +1,25 @@
+Individual reflective report
+
+Abhinav Pandey
+
+University of Windsor
+
+My contribution
+
+I took a big part in the team discussions and the planning. I helped from the start with taking the papers and reading them. I was part of deciding the themes and the questions we should ask and whom we should ask them to. I set up the interview with Professional B and did it together with Nishan. I also tried to keep the team work moving so everyone knew what was left.
+
+My reasoning
+
+Our topic was engineers vs managers so i wanted search words that point to a role like engineering manager or technical lead. For each of my six papers i asked one thing. Does it say something about engineers and managers or only about software. I kept the papers that had real data from both sides like the protected developer paper and the security workshop paper. I said no to the LLM paper and the agility without chaos paper at first because one was only about AI and the other had no data. Later we used them a little as weak support. We had five possible themes and i thought how the roles talk was part of who decides so we merged them into four. At the end of every summary i wrote a question for a professional and some of them became real interview questions. For whom to ask i wanted one engineer and one person who had been on both sides as an engineer and a leader.
+
+How we tested the hypothesis
+
+Before reading we thought the roles would differ in who decides and how performance is judged but be similar in skills. To test it we put what the papers say next to what the professionals said for each theme. It was partly right. Skills were similar. But decisions were made together and not split. Performance used the same words but managers look at this sprint and engineers look at the code later. Many papers only asked managers and i think that is why theory looked so clean.
+
+How we verified the work
+
+I checked numbers and quotes against the pdf with page numbers. We added the doi for each paper where possible and used the published version when a preprint was published. We made sure the methodology says what we really did. We removed all names and companies from the transcripts. We checked that the paper and the video and the transcripts use the same numbers and details. Before submitting we checked the page count and that every reference is cited and the team read the paper one last time.
+
+Declaration of AI use
+
+I used an AI assistant called Claude. It helped define the themes and drafted the first version of the paper sections from our summaries and interviews. It rewrote sentences for our writing rules and made the LaTeX version. It looked up doi numbers and helped remove names from a transcript. It also drafted this report from my notes. I reviewed all of it and changed what did not match our work. I wrote my paper summaries myself. The same disclosure is at the end of our article.
