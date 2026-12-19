@@ -70,3 +70,19 @@ The instructor wants learning and evidence, not a chronology. 13 slides, about 1
 2. Lead decides when to run Track A and adds the Track B person.
 3. Build the 13-slide deck from section 3; fill slide 8 with whatever evidence exists.
 4. Two timed rehearsals, backup video.
+
+## Final deck as built (Dec 19)
+
+Deck: https://claude.ai/artifact/6bfWpJKU17NZeZmAspQQ9i (21 slides, detailed; speak fast). The 25-slide week-by-week deck stays as the Q&A appendix.
+
+| Part | Slides | Presenter |
+|---|---|---|
+| Intro and problem statement | 1 cover, 2 problem statement | Abhinav |
+| How we found the problem, reading, what we heard, process | 3–5, 7 | Shrijana |
+| Requirements | 6 | Aakriti |
+| Design, system, prototypes, algorithm, demo | 8–12 | Abhinav |
+| Test bed design and results, validation with people, concepts | 13–15, 19 | Aakriti |
+| Cost, deployment, trade-offs | 16–18 | Khemraj |
+| What changed; met and unmet | 20, 21 | Shrijana; Khemraj then Abhinav |
+
+Presenter split is a proposal; team to confirm. Placeholders on the slides (red): survey answers, user-session results, team hours, "no blind student has tested it" line.
