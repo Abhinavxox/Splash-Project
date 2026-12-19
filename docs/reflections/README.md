@@ -1,5 +1,19 @@
 # Individual reflective reports
 
+## Where everything is
+
+| Member | Reflection draft (ER1–Final) | Reading notes (their paper share) |
+|---|---|---|
+| Abhinav Pandey | [drafts/abhinav-reflection-draft.md](drafts/abhinav-reflection-draft.md) | [../research/reading-notes/abhinav.md](../research/reading-notes/abhinav.md) (#1–29) |
+| Shrijana Karki | [drafts/shrijana-reflection-draft.md](drafts/shrijana-reflection-draft.md) | [../research/reading-notes/shrijana.md](../research/reading-notes/shrijana.md) (#30–57) |
+| Aakriti Mainali | [drafts/aakriti-reflection-draft.md](drafts/aakriti-reflection-draft.md) | [../research/reading-notes/aakriti.md](../research/reading-notes/aakriti.md) (#58–87) |
+| Khemraj Adhikari | [drafts/khemraj-reflection-draft.md](drafts/khemraj-reflection-draft.md) | [../research/reading-notes/khemraj.md](../research/reading-notes/khemraj.md) (#88–116) |
+
+**The drafts are scaffolds prepared with Claude.** Each member rewrites theirs in their own words, fills every `[confirm]`, and commits the final version here as `<name>-final.md` from their own GitHub account. Reflection is individual and graded (10%).
+
+Combined research summary: [../research/reading-notes/README.md](../research/reading-notes/README.md).
+
+
 One file per person per milestone: `docs/reflections/<name>-<milestone>.md` (e.g. `khemraj-final.md`).
 
 - **Write your own.**
