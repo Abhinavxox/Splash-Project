@@ -2,22 +2,37 @@
 <p class="who">Abhinav</p>
 <p class="eyebrow">System design</p>
 <h2>How Lectern works</h2>
-<div class="flow" style="margin-bottom:14px;margin-top:-10px">
-<div class="node">Upload<span class="small">PDF, paper, book or YouTube link</span></div><span class="arrow">→</span>
-<div class="node">Plan<span class="small">one call finds the chapters; you pick</span></div><span class="arrow">→</span>
-<div class="node warn">Explain + check<span class="small">batches of 8 pages, one at a time</span></div><span class="arrow">→</span>
-<div class="node">Narration<span class="small">optional, checked line by line</span></div><span class="arrow">→</span>
-<div class="node">Braille + text<span class="small">BRF file, all descriptions</span></div><span class="arrow">→</span>
-<div class="node blue">Download<span class="small">or open each slide as it is ready</span></div>
+<div class="paths">
+<div class="node in" style="grid-column:1;grid-row:1">Lecture slides<span class="small">PDF</span></div><span class="arrow" style="grid-column:2;grid-row:1">→</span>
+<div class="node in" style="grid-column:3;grid-row:1">Plan chapters<span class="small">finds chapters and the cost</span></div>
+<div class="node in" style="grid-column:1;grid-row:2">Paper or book<span class="small">PDF</span></div><span class="arrow" style="grid-column:2;grid-row:2">→</span>
+<div class="node in" style="grid-column:3;grid-row:2">Pick pages<span class="small">only figures, tables, equations</span></div>
+<div class="node in" style="grid-column:1;grid-row:3">YouTube link<span class="small">video</span></div><span class="arrow" style="grid-column:2;grid-row:3">→</span>
+<div class="node in" style="grid-column:3;grid-row:3">Frames + captions<span class="small">up to 12 frames, English captions</span></div>
+<svg class="join" viewBox="0 0 70 300" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 45 C40 45 30 150 70 150 M0 150 L70 150 M0 255 C40 255 30 150 70 150" fill="none" stroke="#4F5562" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+<div class="node warn tall" style="grid-column:5">Explain + check<span class="small">batches of 8 pages, one at a time</span></div><span class="arrow tall-a" style="grid-column:6">→</span>
+<div class="node tall" style="grid-column:7">Narration<span class="small">optional, checked line by line</span></div><span class="arrow tall-a" style="grid-column:8">→</span>
+<div class="node tall" style="grid-column:9">Braille + text<span class="small">BRF file, all descriptions</span></div><span class="arrow tall-a" style="grid-column:10">→</span>
+<div class="node blue tall" style="grid-column:11">Download<span class="small">or open each slide as it is ready</span></div>
 </div>
-<p style="font-size:28px;margin:0 0 22px">Slides the check can’t confirm are marked for SAS to review before a student gets them.</p>
+<style>
+#arch .paths{display:grid;grid-template-columns:210px 34px 300px 70px 1fr 34px 1fr 34px 1fr 34px 1fr;grid-template-rows:repeat(3,96px);row-gap:16px;column-gap:0;align-items:stretch;margin:0 0 22px}
+#arch td{padding:7px 14px}
+#arch .paths .node{display:flex;flex-direction:column;justify-content:center;padding:10px 16px;font-size:24px;line-height:1.2}
+#arch .paths .node .small{font-size:19px;margin-top:6px;line-height:1.25}
+#arch .paths .arrow{align-self:center;text-align:center;font-size:28px}
+#arch .paths .join{grid-column:4;grid-row:1/4;width:70px;height:100%}
+#arch .paths .tall{grid-row:1/4}
+#arch .paths .tall-a{grid-row:1/4}
+</style>
+<p style="font-size:26px;margin:0 0 18px">Slides the check can’t confirm are marked for SAS to review before a student gets them.</p>
 <h3 style="margin:0 0 8px">Limits</h3>
 <table style="font-size:22px;line-height:1.1">
 <tr><td><b>File size</b></td><td>Up to 200 MB per PDF (a large textbook)</td></tr>
 <tr><td><b>Chapters</b></td><td>The planner reads the first 400 pages; pages after that are grouped 10 at a time</td></tr>
+<tr><td><b>Cost</b></td><td>Estimated before you start: about 6 cents a page, about 10 cents with narration</td></tr>
 <tr><td><b>Batches</b></td><td>8 pages each, up to 15 minutes each; a failed batch is retried on its own</td></tr>
-<tr><td><b>Papers</b></td><td>Only pages with figures, tables or equations are described</td></tr>
-<tr><td><b>YouTube</b></td><td>Up to 12 frames and the English captions; no chapters</td></tr>
 <tr><td><b>Where it runs</b></td><td>New uploads on our laptop server; the live site shows the example lecture</td></tr>
 </table>
 <p class="src">prototype/ (server, jobs, run, describe, check, narrate, braille) · webapp/ (React) · automated tests</p>
