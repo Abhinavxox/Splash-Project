@@ -5,6 +5,7 @@ import type { Settings } from '../settings'
 import { BraillePanel } from './BraillePanel'
 import { ListenPanel } from './ListenPanel'
 import { SlideView } from './SlideView'
+import { lectureText, save } from '../downloads'
 
 interface Props {
   name: string
@@ -57,6 +58,9 @@ export function LectureView({ name, page, mode, settings, onNavigate, onBack }: 
       <div className="lecture-head">
         <button className="link back" onClick={onBack}>All lectures</button>
         <h1 className="lecture-title">{lecture.title}</h1>
+        <button type="button" className="secondary-btn dl-all"
+          onClick={() => save(new Blob([lectureText(lecture)], { type: 'text/plain;charset=utf-8' }), `${name}-descriptions.txt`)}>
+          Download all descriptions (text)</button>
         <nav className="modes" aria-label="Lecture tools">
           <ul>
             {MODES.map((m) => (

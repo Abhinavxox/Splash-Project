@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lectern: proposal and review request</title>
+<style>
+@page { size: Letter; margin: 0; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif; color: #1b1f2a; font-size: 10.5pt; line-height: 1.45; }
+.page { width: 8.5in; height: 11in; padding: .6in .65in; position: relative; overflow: hidden; break-after: page; }
+.page:last-child { break-after: auto; }
+.kicker { color: #2a4f9a; font-weight: 700; letter-spacing: .12em; font-size: 8.5pt; text-transform: uppercase; }
+h1 { font-size: 30pt; margin: .1em 0 .2em; color: #17233d; line-height: 1.1; }
+h2 { font-size: 17pt; margin: .1em 0 .5em; color: #17233d; }
+h3 { font-size: 11pt; margin: .9em 0 .3em; color: #2a4f9a; }
+p { margin: .35em 0 .6em; }
+.lead { font-size: 13pt; color: #334; }
+.cover { background: #17233d; color: #fff; }
+.cover h1 { color: #fff; font-size: 46pt; margin-top: 1.6in; }
+.cover .lead { color: #d6def0; font-size: 15pt; max-width: 6in; }
+.cover .kicker { color: #9fb6e8; }
+.cover .foot { position: absolute; bottom: .6in; left: .65in; right: .65in; color: #b9c5df; font-size: 10pt; border-top: 1px solid #3b4d75; padding-top: 12px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.card { background: #f3f6fb; border-radius: 8px; padding: 11px 13px; }
+.card b.t { display: block; color: #17233d; font-size: 11pt; margin-bottom: 3px; }
+.big { font-size: 26pt; font-weight: 800; color: #2a4f9a; line-height: 1; }
+img.shot { width: 100%; border: 1px solid #ccd3df; border-radius: 6px; display: block; }
+.cap { font-size: 8.5pt; color: #667; margin-top: 4px; }
+.flow { display: flex; gap: 6px; align-items: stretch; margin: 10px 0 6px; }
+.flow div { flex: 1; background: #eef2f8; border-radius: 6px; padding: 8px; font-size: 9pt; text-align: center; }
+.flow div.hl { background: #2a4f9a; color: #fff; }
+.flow span { align-self: center; color: #2a4f9a; font-weight: 700; }
+.braille { font-family: 'Apple Braille', 'Segoe UI Symbol', sans-serif; font-size: 15pt; line-height: 1.35; background: #fff; border: 1px solid #ccd3df; border-radius: 6px; padding: 8px 10px; }
+.mono { font-family: Menlo, monospace; font-size: 9.5pt; background: #fff; border: 1px solid #ccd3df; border-radius: 6px; padding: 8px 10px; white-space: pre; }
+.quote { border-left: 4px solid #2a4f9a; background: #f3f6fb; padding: 8px 12px; font-style: italic; }
+table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+th, td { text-align: left; padding: 5px 7px; border-bottom: 1px solid #dde2ea; vertical-align: top; }
+th { background: #eef2f8; }
+.honest { background: #fff6e5; border-left: 4px solid #d08a00; padding: 9px 12px; border-radius: 4px; }
+.q { border-bottom: 1px solid #ccd3df; padding: 7px 0 26px; }
+.q b { color: #17233d; }
+.scale { color: #667; font-size: 9pt; }
+.pn { position: absolute; bottom: .35in; right: .65in; font-size: 8pt; color: #889; }
+</style></head><body>
+
+<!-- 1. Cover -->
+<section class="page cover">
+<div class="kicker">Proposal and review request</div>
+<h1>Lectern</h1>
+<p class="lead">Accurate explanations of lecture diagrams, charts and formulas for blind and low vision students, checked before a student sees them, with braille ready for your embosser or display.</p>
+<p style="margin-top:.5in;color:#d6def0;max-width:6in">We are a student team at the University of Windsor (COMP 8117). We built a working tool and would value your honest review: would this help you and your students, and what would it need before you could rely on it?</p>
+<div class="foot">Try it: <b style="color:#fff">lectern-abhinavxoxs-projects.vercel.app</b> &nbsp;·&nbsp; Team: Abhinav Pandey, Shrijana Karki, Aakriti Mainali, Khemraj Adhikari &nbsp;·&nbsp; December 2026</div>
+</section>
+
+<!-- 2. Problem + what it does -->
+<section class="page">
+<div class="kicker">The problem</div>
+<h2>A screen reader reads the words. The lesson is often in the picture.</h2>
+<div class="grid3">
+<div class="card"><b class="t">Skipped</b>A diagram, chart or formula without a written description is skipped, or read as just "image".</div>
+<div class="card"><b class="t">By hand</b>Today, accessibility staff write those descriptions themselves, one visual at a time.</div>
+<div class="card"><b class="t">Must be right</b>AI can describe images, but it can get details wrong, and a blind student can't see the slide to notice.</div>
+</div>
+
+<div class="kicker" style="margin-top:22px">What Lectern does</div>
+<h2>Upload a lecture. Get checked explanations, narration and braille.</h2>
+<div class="flow">
+<div>Upload a lecture PDF, paper or YouTube link</div><span>→</span>
+<div>Explain every visual: values, relationships, steps, math</div><span>→</span>
+<div class="hl"><b>Check every claim</b> against the slide; fix or flag</div><span>→</span>
+<div>Staff review only the flagged slides</div><span>→</span>
+<div>Student gets Explain, Listen, Braille</div>
+</div>
+<p class="cap">The checker is a separate step that looks at the slide and confirms each claim one by one. Anything it can't confirm is sent to a person before release.</p>
+
+<h3>What the student gets</h3>
+<div class="grid3">
+<div class="card"><b class="t">Explain</b>Overview, the parts, how they relate, spoken math and real tables. Works with NVDA, JAWS and VoiceOver.</div>
+<div class="card"><b class="t">Listen</b>An optional calm narration that explains what the data means. Never starts on its own; 0.75× to 3× speed.</div>
+<div class="card"><b class="t">Braille</b>A standard .brf file (Unified English Braille, grade 2, 32 cells per line) for an embosser or a braille display.</div>
+</div>
+<h3>What support staff get</h3>
+<div class="card">A <b>Review</b> view that lists only the slides the checker could not confirm. Staff correct the text, approve, and release. The goal is to remove the writing from scratch, not the human check.</div>
+<div class="pn">2</div>
+</section>
+
+<!-- 3. Example: slide 23 -->
+<section class="page">
+<div class="kicker">A real example · Stanford CS231n, lecture 2, slide 23</div>
+<h2>The slide, and what Lectern says about it</h2>
+<img class="shot" src="img/page-023.png" style="width:78%;margin:0 auto">
+<p class="cap" style="text-align:center">The original slide. A screen reader would say almost nothing useful here.</p>
+<div class="grid2" style="margin-top:8px">
+<div>
+<img class="shot" src="img/02-explain-slide23-accuracy-badge.png" style="height:3.3in;object-fit:cover;object-position:top">
+<p class="cap">Explain view. The badge reads "27 claims, all supported": every claim was confirmed against the slide.</p>
+</div>
+<div>
+<h3 style="margin-top:0">What the narration says</h3>
+<div class="quote">"…each cell of the training image matrix is subtracted from the corresponding cell of the test image matrix, taking the absolute value of each result." … "All 16 values in the difference matrix … are added together to give the score of 456."</div>
+<p class="cap">It explains what the numbers mean and how they connect, not where things sit on the slide.</p>
+<h3>Braille for the same slide</h3>
+<div class="braille">⠠⠁⠝⠀⠜⠗⠪⠀⠇⠁⠃⠑⠇⠫⠀⠄⠁⠙⠙⠄⠀⠏⠕⠔⠞⠎⠀⠞⠕⠀⠮<br>⠞⠕⠞⠁⠇⠀⠎⠥⠍⠀⠼⠙⠑⠋⠲</div>
+<p class="cap">"An arrow labelled 'add' points to the total sum 456." In the .brf file this is <span style="font-family:Menlo">&gt;R[ LABEL$ 'ADD' PO9TS TO ! TOTAL SUM #DEF4</span></p>
+</div>
+</div>
+<div class="pn">3</div>
+</section>
+
+<!-- 4. Braille + review -->
+<section class="page">
+<div class="kicker">Braille</div>
+<h2>Print on your own embosser, or read on a display</h2>
+<div class="grid2">
+<div>
+<p>Each lecture comes with a <b>.brf</b> file: the standard braille-ready format used by embossers and refreshable braille displays.</p>
+<table>
+<tr><th>Setting</th><th>Value</th></tr>
+<tr><td>Code</td><td>Unified English Braille (UEB), grade 2</td></tr>
+<tr><td>Line width</td><td>32 cells (fits the APH Monarch and standard paper)</td></tr>
+<tr><td>Format</td><td>North American braille ASCII (.brf)</td></tr>
+<tr><td>Made with</td><td>liblouis, the open-source translator used by many screen readers</td></tr>
+</table>
+<p style="margin-top:10px">To emboss: download the .brf from the Braille tab and send it to your embosser with its usual software. Line width and code can be changed if your embosser or students use different settings.</p>
+<p>We check the braille by translating it back to print and comparing: <b>136 of 136</b> numbers survived on the example lecture.</p>
+</div>
+<div>
+<div class="mono">,SLIDE #BB4
+,? SLIDE 9TRODUCES ! ,NE&gt;E/
+,NEI&lt;BOR CLASSIFI] US+ VISUAL
+EXAMPLES ( LABEL$ TRA9+ DATA &amp;
+AN UNLABELL$ QU]Y IMAGE4 ...</div>
+<p class="cap">The start of the .brf file as your embosser receives it.</p>
+<div class="braille" style="font-size:13pt">⠠⠎⠇⠊⠙⠑⠀⠼⠃⠃⠲<br>⠠⠹⠀⠎⠇⠊⠙⠑⠀⠔⠞⠗⠕⠙⠥⠉⠑⠎⠀⠮⠀⠠⠝⠑⠜⠑⠌<br>⠠⠝⠑⠊⠣⠃⠕⠗⠀⠉⠇⠁⠎⠎⠊⠋⠊⠻⠀⠥⠎⠬⠀⠧⠊⠎⠥⠁⠇</div>
+<p class="cap">The same lines as braille cells.</p>
+</div>
+</div>
+<div class="honest" style="margin-top:10px"><b>Not yet tested on a real device.</b> We did not have an embosser or a Monarch. If you can emboss one page or load it on a display and tell us how it came out, that would help us a great deal. Math is in UEB, not yet Nemeth.</div>
+
+<div class="kicker" style="margin-top:20px">For support staff</div>
+<h2>Review only what the checker couldn't confirm</h2>
+<img class="shot" src="img/05-review-flagged-slide-and-editor.png" style="height:2.9in;object-fit:cover;object-position:top">
+<p class="cap">Review view: a flagged slide with the explanation open for correction before approval.</p>
+<div class="pn">4</div>
+</section>
+
+<!-- 5. Accuracy, honestly -->
+<section class="page">
+<div class="kicker">Accuracy</div>
+<h2>How accurate is it? Measured, not promised.</h2>
+<p>We cannot guarantee that every explanation is perfect, and no AI tool honestly can. What we can do is <b>measure</b> it, <b>check every claim</b>, and <b>keep a person in the loop</b> for anything uncertain.</p>
+<div class="grid3" style="margin:12px 0">
+<div class="card"><div class="big">93 / 100</div>test questions answered correctly using only Lectern's explanation, graded strictly</div>
+<div class="card"><div class="big">90%</div>of the facts on 20 real lecture slides covered (165 of 183)</div>
+<div class="card"><div class="big">25 / 25</div>narration lines confirmed against the checked explanation</div>
+</div>
+<table>
+<tr><th>Kind of visual</th><th>Correct</th></tr>
+<tr><td>Science diagrams</td><td>28 of 30</td></tr>
+<tr><td>Charts</td><td>26 of 30</td></tr>
+<tr><td>Equations</td><td>19 of 20</td></tr>
+<tr><td>Real lecture slides</td><td>20 of 20</td></tr>
+</table>
+<p class="cap">How we graded: each question has a known answer. A separate model answers from Lectern's explanation alone, and a different model grades it with strict rules: every part must be present, numbers and formulas must match exactly, one wrong detail fails the answer, and if in doubt it is wrong.</p>
+
+<h3>With a blind student</h3>
+<p>One blind student using VoiceOver tried it. With Lectern they understood 4 of 5 points about a slide; with the PDF alone, 1 of 5. They also told us the check badge was unclear and that they would rather receive material from SAS after it is reviewed. That is the model we propose.</p>
+
+<div class="honest"><b>Where it stands today.</b> The live site works fully on an example lecture, so you can try Explain, Listen, Braille and Review now. Processing your own lectures currently runs on our machine, so send us a lecture and we will return the results. Only one blind student has tested it so far. The checking step costs about $2.80 USD per 50-page lecture in AI fees.</div>
+<div class="pn">5</div>
+</section>
+
+<!-- 6. Review form -->
+<section class="page">
+<div class="kicker">Your review</div>
+<h2>Would this help you? Please tell us honestly.</h2>
+<p>Try the live site (<b>lectern-abhinavxoxs-projects.vercel.app</b>, open the example lecture, slide 23), then answer whatever you can. Short answers are fine. Reply by email, or write on this page and send a photo.</p>
+<div class="q"><b>1. Your role.</b> <span class="scale">SAS / accessibility staff · blind or low vision student · instructor · other</span></div>
+<div class="q"><b>2. Would Lectern save you work or help your students?</b> <span class="scale">Not at all · a little · a lot. Why?</span></div>
+<div class="q"><b>3. Was the slide 23 explanation correct and clear?</b> Anything missing or confusing?</div>
+<div class="q"><b>4. What level of accuracy would you need before you'd use it?</b> Would reviewing only flagged slides be enough, or would you check every slide?</div>
+<div class="q"><b>5. Braille.</b> Which embosser or display do you use? If you could emboss or load the .brf, how did it come out?</div>
+<div class="q"><b>6. What would stop you from using it?</b> <span class="scale">(privacy, cost, math braille, file types, workflow…)</span></div>
+<div class="q"><b>7. If we changed one thing, what should it be?</b></div>
+<div class="q" style="border:none"><b>8. May we quote your answers?</b> <span class="scale">No · yes, without my name · yes, with my name or organization</span></div>
+<p class="cap" style="margin-top:6px">Thank you. Your answers are only used to improve this project, as you allow above.</p>
+<div class="pn">6</div>
+</section>
+</body></html>

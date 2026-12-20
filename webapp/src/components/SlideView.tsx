@@ -26,7 +26,10 @@ export function SlideView({ slide, settings, focusOnShow, lecture = '', onSlide 
 
       <section aria-labelledby={`ov-${slide.page}`} className="card">
         <h3 id={`ov-${slide.page}`}>Overview</h3>
-        <p>{d.overview}</p>
+        {d.overview.trim()
+          ? <p>{d.overview}</p>
+          : <p>Nothing to explain here: this {slide.title.startsWith('At ') ? 'frame shows no diagram, chart or formula' : 'page has no diagram, chart or formula'}.
+              {settings.slideText && slide.text.trim() && ' Its words are below.'}</p>}
       </section>
 
       {full && d.has_visual && d.parts.length > 0 && (

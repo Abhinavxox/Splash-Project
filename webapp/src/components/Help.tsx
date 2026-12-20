@@ -27,6 +27,17 @@ export function Help() {
         <li>The slide list is a navigation region named “Slides”. The current slide is marked “current”.</li>
         <li>When you choose another slide, the reader moves to its heading.</li>
       </ul>
+      <h2>Adding big lectures and books</h2>
+      <p>Choose the PDF, then Lectern reads the page titles once and proposes the chapters. Keep all of them or only the ones
+        you need, and choose whether to make narration. Pages are then explained and checked 8 at a time, and each slide opens
+        as soon as its batch is done. If a batch fails, retry it without starting over.</p>
+      <ul>
+        <li>Files up to 200 MB.</li>
+        <li>Chapters are found in the first 400 pages; later pages are grouped 10 at a time.</li>
+        <li>Each batch of 8 pages may take up to 15 minutes.</li>
+        <li>For research papers, only pages with figures, tables or equations are explained.</li>
+        <li>YouTube: up to 12 frames and the English captions.</li>
+      </ul>
       <h2>Please know</h2>
       <ul>
         <li>Descriptions and answers are made by an AI model and can be wrong.</li>

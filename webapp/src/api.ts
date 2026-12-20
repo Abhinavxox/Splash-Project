@@ -31,7 +31,12 @@ export interface ReviewItem {
   lecture: string; lecture_title: string; page: number; title: string; overview: string
   reasons: string[]; needs_review: boolean; status: 'pending' | 'approved'; edited: boolean; checked: boolean
 }
-export type UploadKind = 'pdf' | 'paper' | 'youtube' 
+export type UploadKind = 'pdf' | 'paper' | 'youtube'
+export interface Section { title: string; pages: number[] }
+export interface Plan { name: string; kind: 'pdf' | 'paper'; pages: number; total_pages: number; sections: Section[]; source: 'ai' | 'fixed'; cost_per_page: number; narration_per_page: number; batch_size: number }
+export interface Batch { pages: number[]; status: 'waiting' | 'running' | 'done' | 'failed'; error: string }
+export interface JobState { status: 'running' | 'done' | 'partly' | 'failed' | 'stopped'; total: number; done: number; narrate: boolean; narrated: number; narrate_total: number; progress: number; current: string; batches: Batch[]; narration_failed: { page: number; error: string }[]; seconds: number }
+
 export interface BrailleCheck { page: string; numbers: string; numbers_lost: string; words: string; words_lost: string }
 export interface BrailleInfo { brf: string; preview: string; graphics: string[]; check: BrailleCheck[] }
 export interface LectureSummary { name: string; title: string; slides: number; braille: boolean; kind?: string; checked?: number; narrated?: number; needs_review?: number }
@@ -103,6 +108,26 @@ export const api = {
     call<{ name: string }>(`/api/upload?filename=${enc(file.name)}&kind=${kind}`, {
       method: 'POST', headers: { 'Content-Type': 'application/pdf' }, body: file,
     }),
+  // Sends the PDF and gets back the proposed chapters. onProgress: share of the file sent (0–1).
+  plan: (file: File, kind: 'pdf' | 'paper', onProgress: (sent: number) => void) =>
+    new Promise<Plan>((resolve, reject) => {
+      const x = new XMLHttpRequest()
+      x.open('POST', `/api/plan?filename=${enc(file.name)}&kind=${kind}`)
+      x.setRequestHeader('Content-Type', 'application/pdf')
+      x.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(e.loaded / e.total) }
+      x.upload.onload = () => onProgress(1)
+      x.onerror = () => reject(new Error('The app server is not reachable. Is server.py running?'))
+      x.onload = () => {
+        let body: Plan & { error?: string } = {} as Plan
+        try { body = JSON.parse(x.responseText) } catch { /* not JSON */ }
+        if (x.status >= 200 && x.status < 300 && body.sections) resolve(body)
+        else reject(new Error(body.error || `Request failed (${x.status}).`))
+      }
+      x.send(file)
+    }),
+  startJob: (name: string, pages: number[], narrate: boolean) =>
+    call<JobState>(`/api/jobs/${enc(name)}`, json({ pages, narrate })),
+  job: (name: string) => call<JobState>(`/api/jobs/${enc(name)}`),
   uploadUrl: (url: string) => call<{ name: string }>('/api/upload-url', json({ url })),
   // each returns the updated slide
   check: (name: string, page: number) => call<Slide>(`/api/lectures/${enc(name)}/check`, json({ page })),

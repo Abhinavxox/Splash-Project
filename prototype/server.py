@@ -15,6 +15,9 @@ API (all JSON, 127.0.0.1 only):
   GET  /api/review                            every slide with its check state, for the SAS review view
   GET  /api/config                            {mode: "full"}; the Vercel copy says "demo"
   POST /api/upload?filename=x.pdf&kind=pdf|paper   body: the PDF bytes -> runs run.py (with the accuracy check)
+  POST /api/plan?filename=x.pdf&kind=pdf|paper     body: the PDF -> chapters and batches, nothing described yet
+  POST /api/jobs/<name>                       {pages, narrate} -> start the batches in the background
+  GET  /api/jobs/<name>                       progress: slides done, each batch's status
   POST /api/upload-url                        {url} a YouTube address -> frames + captions -> lecture
   GET  /files/<name>/<path>                   images and braille files of a lecture
   GET  /                                      the React app (webapp/dist)
@@ -28,6 +31,7 @@ import json
 import pathlib
 import re
 import subprocess
+import jobs
 import sys
 import tempfile
 import urllib.parse
@@ -43,7 +47,7 @@ import review
 HERE = pathlib.Path(__file__).parent
 DIST = HERE.parent / "webapp" / "dist"
 NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,80}$")
-MAX_UPLOAD = 60 * 1024 * 1024  # 60 MB
+MAX_UPLOAD = 200 * 1000 * 1000  # 200 MB: a large textbook; each batch is still only 8 pages
 
 
 class ApiError(Exception):
@@ -163,7 +167,19 @@ def braille_info(d, name):
             "check": checks}
 
 
-def make_handler(out_root, client=None, backend=None, runner=None, llm=None, tts=None, video_runner=None):
+def pdf_texts(pdf):
+    """Text of every page in one pdftotext call (pages are separated by form feeds)."""
+    out = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
+    return {i + 1: t for i, t in enumerate(out.split("\f")) if i < page_total(pdf)}
+
+
+def page_total(pdf):
+    info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True, check=True).stdout
+    return int(next(l.split()[-1] for l in info.splitlines() if l.startswith("Pages:")))
+
+
+def make_handler(out_root, client=None, backend=None, runner=None, llm=None, tts=None, video_runner=None,
+                 batch_runner=None):
     out_root = pathlib.Path(out_root).resolve()
     speech = {}
 
@@ -262,6 +278,66 @@ def make_handler(out_root, client=None, backend=None, runner=None, llm=None, tts
                 return self._json(200, {"mode": "full"})
             if method == "GET" and parts == ["api", "review"]:
                 return self._json(200, review_items(out_root))
+            if method == "POST" and parts == ["api", "plan"]:
+                q = urllib.parse.parse_qs(url.query)
+                fname = pathlib.Path(q.get("filename", ["lecture.pdf"])[0]).name
+                stem = re.sub(r"[^A-Za-z0-9_.-]", "_", pathlib.Path(fname).stem)[:60] or "lecture"
+                data = self._body(MAX_UPLOAD)
+                if data[:4] != b"%PDF":
+                    raise ApiError(400, "That file is not a PDF.")
+                kind = q.get("kind", ["pdf"])[0]
+                if kind not in ("pdf", "paper"):
+                    raise ApiError(400, "Kind must be pdf or paper.")
+                d = out_root / stem
+                if jobs.Job.is_running(d):
+                    raise ApiError(409, "A file with this name is being processed right now. Wait for it, or rename the file.")
+                d.mkdir(parents=True, exist_ok=True)
+                (d / f"{stem}.pdf").write_bytes(data)
+                try:
+                    texts = pdf_texts(d / f"{stem}.pdf")
+                except (subprocess.SubprocessError, StopIteration, ValueError):
+                    raise ApiError(400, "This PDF could not be read.")
+                if kind == "paper":
+                    keep, _ = inputs.select_paper_pages(str(d / f"{stem}.pdf"), len(texts), max_pages=10**6)
+                    if not keep:
+                        raise ApiError(400, "No page of this paper has a figure, table or equation to describe.")
+                    texts = {p: texts[p] for p in keep}
+                try:
+                    model = get_llm()
+                except ApiError:
+                    model = None
+                p = jobs.plan(texts, model)
+                p.update(name=stem, kind=kind, total_pages=page_total(d / f"{stem}.pdf"))
+                (d / "plan.json").write_text(json.dumps(p, indent=2))
+                return self._json(200, p)
+            if parts[:2] == ["api", "jobs"] and len(parts) == 3:
+                d = (out_root / parts[2]).resolve()
+                if not NAME_RE.match(parts[2]) or d.parent != out_root or not (d / f"{parts[2]}.pdf").exists():
+                    raise ApiError(404, "No uploaded file with that name.")
+                if method == "GET":
+                    st = jobs.load_job(d)
+                    if st is None:
+                        raise ApiError(404, "Nothing has been started for this file.")
+                    return self._json(200, jobs.public(st, jobs.Job.is_running(d)))
+                if method == "POST":
+                    b = json.loads(self._body() or b"{}")
+                    plan_ = json.loads((d / "plan.json").read_text()) if (d / "plan.json").exists() else {}
+                    allowed = {p for s in plan_.get("sections", []) for p in s["pages"]}
+                    pages = [int(x) for x in b.get("pages", [])]
+                    if not pages or not set(pages) <= allowed:
+                        raise ApiError(400, "Choose at least one chapter.")
+                    narrate_page = None
+                    if b.get("narrate"):
+                        llm_, tts_ = get_llm(), get_tts()
+                        narrate_page = lambda pg: narrate.narrate_slide(llm_, tts_, d, pg)
+                    job = jobs.Job(d, d / f"{parts[2]}.pdf", pages, kind=plan_.get("kind", "pdf"),
+                                   narrate=bool(b.get("narrate")), narrate_page=narrate_page,
+                                   run_batch=batch_runner)
+                    try:
+                        job.start()
+                    except RuntimeError as e:
+                        raise ApiError(409, str(e))
+                    return self._json(202, jobs.public(job.state, True))
             if method == "POST" and parts == ["api", "upload-url"]:
                 b = json.loads(self._body() or b"{}")
                 try:

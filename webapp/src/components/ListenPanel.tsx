@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api, appMode, DEMO_MESSAGE, type Slide } from '../api'
+import { joinWavs, save } from '../downloads'
 
 interface Props { lecture: string; slide: Slide; onSlide: (s: Slide) => void }
 
@@ -49,6 +50,19 @@ export function ListenPanel({ lecture, slide, onSlide }: Props) {
     setPlaying(true)
   }
 
+  const [saving, setSaving] = useState(false)
+  async function download() {
+    setSaving(true)
+    try {
+      save(await joinWavs(lines.map((l) => l.audio)), `${lecture}-slide-${slide.page}-narration.wav`)
+      setMsg('Audio saved. It has every line of this slide, read by the Gemini voice.')
+    } catch (e) {
+      setMsg((e as Error).message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
   async function make() {
     if ((await appMode()) === 'demo') { setMsg(DEMO_MESSAGE); return }
     setBusy(true)
@@ -95,6 +109,11 @@ export function ListenPanel({ lecture, slide, onSlide }: Props) {
                 {SPEEDS.map((s) => <option key={s} value={s}>{s}x</option>)}
               </select>
             </div>
+            <p className="row">
+              <button type="button" className="secondary-btn" disabled={saving} onClick={download}>
+                {saving ? 'Preparing audio…' : 'Download audio (WAV)'}
+              </button>
+            </p>
             <p className="hint">Line {current + 1} of {lines.length} · about {Math.round(n.audio_seconds / 60 * 10) / 10} minutes at normal speed.
               {' '}The voice is slow, so try 1.5x.</p>
           </section>

@@ -69,6 +69,8 @@ def main():
     ap.add_argument("--paper", action="store_true",
                     help="research paper: describe only pages with figures, tables or equations (inputs.py)")
     ap.add_argument("--no-check", action="store_true", help="skip the accuracy check (check.py)")
+    ap.add_argument("--merge", action="store_true",
+                    help="batch mode: add these pages to the lecture already in --out instead of replacing it")
     ap.add_argument("--offline", default=None, help="descriptions JSON, skips the API (testing only)")
     args = ap.parse_args()
 
@@ -87,6 +89,8 @@ def main():
 
     n_pages = page_count(str(pdf))
     pages = parse_pages(args.pages, n_pages)
+    if args.merge and not args.pages:
+        raise SystemExit("--merge needs --pages.")
     if args.paper and not args.pages:
         pages, scores = inputs.select_paper_pages(str(pdf), n_pages)
         print(f"paper: describing pages {pages} of {n_pages}", file=sys.stderr)
@@ -129,12 +133,16 @@ def main():
                 errors.append((slide["page"], err))
 
     # Slide manifest for the web app (server.py): title, text and image per slide.
-    (out / "slides.json").write_text(json.dumps(
-        [{"page": s["page"], "title": s["title"], "text": s["text"],
-          "image": f"images/{pathlib.Path(s['image']).name}"} for s in slides], indent=2))
+    # With --merge, slides from earlier batches stay; these pages replace their old entries.
+    rows = {s["page"]: {"page": s["page"], "title": s["title"], "text": s["text"],
+                        "image": f"images/{pathlib.Path(s['image']).name}"} for s in slides}
+    if args.merge and (out / "slides.json").exists():
+        old = {s["page"]: s for s in json.loads((out / "slides.json").read_text())}
+        rows = {**old, **rows}
+    (out / "slides.json").write_text(json.dumps([rows[p] for p in sorted(rows)], indent=2))
 
     if offline is None and not args.no_check and describe.BACKEND == "gemini":
-        reports = check.run_checks(check.gemini_llm(client), out, log=lambda m: print(m, file=sys.stderr))
+        reports = check.run_checks(check.gemini_llm(client), out, pages=set(pages), log=lambda m: print(m, file=sys.stderr))
         n_flag = sum(r["needs_human_check"] for r in reports.values())
         print(f"checked {len(reports)} slides, {n_flag} need a person", file=sys.stderr)
         for sl in slides:  # a fix round may have rewritten a description on disk
@@ -142,8 +150,18 @@ def main():
             if f.exists():
                 sl["description"] = json.loads(f.read_text())
     if args.paper:
-        (out / "source.json").write_text(json.dumps({"kind": "paper", "pages_described": [s["page"] for s in slides],
+        described = [s["page"] for s in slides]
+        if args.merge and (out / "source.json").exists():
+            described = sorted(set(described) | set(json.loads((out / "source.json").read_text()).get("pages_described", [])))
+        (out / "source.json").write_text(json.dumps({"kind": "paper", "pages_described": described,
                                                       "pages_total": n_pages}, indent=2))
+    n_run = len(slides)  # pages described in this run (a batch, with --merge)
+    if args.merge:  # the HTML page covers every slide done so far, not only this batch
+        slides = []
+        for row in json.loads((out / "slides.json").read_text()):
+            f = out / "descriptions" / f"page-{row['page']:03d}.json"
+            if f.exists():
+                slides.append({**row, "image": str(out / row["image"]), "description": json.loads(f.read_text())})
     html_path = out / f"{name}-accessible.html"
     display = name.split("_")[-1] if name.startswith("http") else name
     build_html.build(display.replace("_", " ").replace("-", " "), slides, html_path)
@@ -158,12 +176,12 @@ def main():
         if new:
             w.writerow(["timestamp", "pdf", "pages", "mode", "model", "seconds",
                         "input_tokens", "output_tokens", "cost_usd", "failed_pages"])
-        w.writerow([datetime.datetime.now().isoformat(timespec="seconds"), pdf.name, len(slides),
+        w.writerow([datetime.datetime.now().isoformat(timespec="seconds"), pdf.name, n_run,
                     "offline" if offline is not None else "live",
                     "-" if offline is not None else describe.MODELS[describe.BACKEND], seconds,
                     tokens_in, tokens_out, cost_s, ";".join(str(p) for p, _ in errors)])
 
-    print(f"\nWrote {html_path}\n{len(slides)} slides, {seconds}s, cost USD {cost_s}, {len(errors)} failed")
+    print(f"\nWrote {html_path}\n{n_run} slides, {seconds}s, cost USD {cost_s}, {len(errors)} failed")
 
 
 if __name__ == "__main__":

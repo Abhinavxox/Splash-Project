@@ -2,18 +2,24 @@
 <p class="who">Abhinav</p>
 <p class="eyebrow">System design</p>
 <h2>How Lectern works</h2>
-<div class="flow" style="margin-bottom:48px">
-<div class="node">Upload<span class="small">PDF, paper, YouTube link</span></div><span class="arrow">→</span>
-<div class="node">Split<span class="small">pages (poppler); frames + captions</span></div><span class="arrow">→</span>
-<div class="node blue">Describe<span class="small">gemini-3.6-flash, structured JSON</span></div><span class="arrow">→</span>
-<div class="node warn">Check every claim<span class="small">fix · recheck · flag</span></div><span class="arrow">→</span>
-<div class="node">SAS review<span class="small">only flagged slides</span></div>
+<div class="flow" style="margin-bottom:14px;margin-top:-10px">
+<div class="node">Upload<span class="small">PDF, paper, book or YouTube link</span></div><span class="arrow">→</span>
+<div class="node">Plan<span class="small">one call finds the chapters; you pick</span></div><span class="arrow">→</span>
+<div class="node warn">Explain + check<span class="small">batches of 8 pages, one at a time</span></div><span class="arrow">→</span>
+<div class="node">Narration<span class="small">optional, checked line by line</span></div><span class="arrow">→</span>
+<div class="node">Braille + text<span class="small">BRF file, all descriptions</span></div><span class="arrow">→</span>
+<div class="node blue">Download<span class="small">or open each slide as it is ready</span></div>
 </div>
-<div class="grid3">
-<div class="card blue"><h3>Explain</h3><p>Overview, parts, how they relate; spoken math (MathML); real tables</p></div>
-<div class="card blue"><h3>Listen</h3><p>Calm narration from the checked text; optional, never autoplays</p></div>
-<div class="card blue"><h3>Braille</h3><p>BRF via liblouis, UEB grade 2, 32 cells; tactile images</p></div>
-</div>
-<p class="src">prototype/ (Python: describe, check, narrate, braille, server) · webapp/ (React) · 97 automated tests</p>
-<aside>Abhinav. Walk left to right. The red box is what makes it accuracy-first. Accessibility checker: 0 problems on 10 screens in light, dark, high contrast and 200% text.</aside>
+<p style="font-size:28px;margin:0 0 22px">Slides the check can’t confirm are marked for SAS to review before a student gets them.</p>
+<h3 style="margin:0 0 8px">Limits</h3>
+<table style="font-size:22px;line-height:1.1">
+<tr><td><b>File size</b></td><td>Up to 200 MB per PDF (a large textbook)</td></tr>
+<tr><td><b>Chapters</b></td><td>The planner reads the first 400 pages; pages after that are grouped 10 at a time</td></tr>
+<tr><td><b>Batches</b></td><td>8 pages each, up to 15 minutes each; a failed batch is retried on its own</td></tr>
+<tr><td><b>Papers</b></td><td>Only pages with figures, tables or equations are described</td></tr>
+<tr><td><b>YouTube</b></td><td>Up to 12 frames and the English captions; no chapters</td></tr>
+<tr><td><b>Where it runs</b></td><td>New uploads on our laptop server; the live site shows the example lecture</td></tr>
+</table>
+<p class="src">prototype/ (server, jobs, run, describe, check, narrate, braille) · webapp/ (React) · automated tests</p>
+<aside>Abhinav. One straight line, left to right. The red box is what makes it accuracy-first. Big files are split: one cheap call reads the page titles and proposes chapters, the user picks, and pages run 8 at a time so one failure loses little and slides open as soon as their batch is done.</aside>
 </section>

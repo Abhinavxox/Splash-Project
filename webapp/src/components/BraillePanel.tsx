@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { api, type BrailleInfo } from '../api'
+import { save } from '../downloads'
 
 interface Props { lecture: string; initial: BrailleInfo | null }
 
@@ -64,10 +65,14 @@ export function BraillePanel({ lecture, initial }: Props) {
               <strong> {words - wordsLost} of {words} words</strong> came back.</p>
             <p className="hint">This checks the software. No braille reader has checked this output yet.</p>
           </div>
-          <details className="card plain">
-            <summary>Braille preview, as dots (for sighted checkers)</summary>
+          <section className="card" aria-labelledby="bp-h">
+            <h3 id="bp-h">The braille, as dots</h3>
+            <p className="hint">What the file contains, shown as braille cells. Useful for sighted staff and teachers who read braille.</p>
             <pre className="braille-preview" aria-label="Braille preview in Unicode braille cells">{info.preview}</pre>
-          </details>
+            <p><button type="button" className="secondary-btn"
+              onClick={() => save(new Blob([info.preview], { type: 'text/plain;charset=utf-8' }), info.brf.split('/').pop()!.replace(/\.brf$/i, '') + '-dots.txt')}>
+              Download dots (text file)</button></p>
+          </section>
           {info.graphics.length > 0 && (
             <details className="card plain">
               <summary>Tactile images for the Monarch's Tactile Viewer ({info.graphics.length})</summary>
