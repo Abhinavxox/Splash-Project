@@ -38,11 +38,6 @@ class Api(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.root = make_root()
-        cls.seen = []
-
-        def fake_call(client, image_bytes, text):
-            cls.seen.append(text)
-            return json.dumps({"answer": "It is 56.", "found_on_slide": True}), {"input_tokens": 1, "output_tokens": 1}
 
         def fake_runner(out_root, stem, data, kind="pdf"):
             shutil.copytree(out_root / "lec1", out_root / stem)
@@ -56,7 +51,7 @@ class Api(unittest.TestCase):
             return "youtube-abc"
 
         cls.llm = FakeLlm(bad="invented")
-        h = server.make_handler(cls.root, None, "gemini", ask_call=fake_call, runner=fake_runner,
+        h = server.make_handler(cls.root, None, "gemini", runner=fake_runner,
                                 llm=cls.llm, tts=fake_tts, video_runner=fake_video)
         cls.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h)
         cls.url = f"http://127.0.0.1:{cls.srv.server_address[1]}"
@@ -97,16 +92,6 @@ class Api(unittest.TestCase):
     def test_unknown_and_bad_names(self):
         for name in ("nope", "..", "lec1%2F..%2F..", "junk"):
             self.assertEqual(self.req(f"/api/lectures/{name}")[0], 404, name)
-
-    def test_ask_with_history(self):
-        hist = [{"question": "What grid?", "answer": "The test image."}]
-        code, body, _ = self.req("/api/lectures/lec1/ask", {"page": 23, "question": "Top left?", "history": hist})
-        self.assertEqual((code, body["answer"]), (200, "It is 56."))
-        self.assertIn("Student: What grid?\nYou: The test image.", self.seen[-1])
-
-    def test_ask_errors_in_plain_words(self):
-        code, body, _ = self.req("/api/lectures/lec1/ask", {"page": 23, "question": ""})
-        self.assertEqual((code, body["error"]), (400, "Please type a question first."))
 
     def test_braille_build_and_download(self):
         if not shutil.which("lou_translate"):

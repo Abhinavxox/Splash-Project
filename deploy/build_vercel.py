@@ -1,4 +1,4 @@
-"""Pack Lectern for Vercel: static React app + pre-built lecture data + an Ask function.
+"""Pack Lectern for Vercel: static React app + pre-built lecture data.
 
     prototype/.venv/bin/python deploy/build_vercel.py lecture2   # -> deploy/vercel-build/
 
@@ -63,21 +63,15 @@ def main(names):
         shutil.copytree(d / "images", pub / "files" / n / "images")
         if (d / "braille").is_dir():
             shutil.copytree(d / "braille", pub / "files" / n / "braille")
-        for sub in ("descriptions", "images"):  # what ask.py reads
-            shutil.copytree(d / sub, api / "_data" / n / sub)
     (pub / "data" / "config.json").write_text(json.dumps({"mode": "demo"}))
     (pub / "data" / "review.json").write_text(json.dumps([r for r in server.review_items(SRC) if r["lecture"] in names]))
-    (api / "_lib").mkdir(parents=True, exist_ok=True)
-    for f in ("ask.py", "describe.py"):
-        shutil.copy(ROOT / "prototype" / f, api / "_lib" / f)
-    shutil.copy(ROOT / "deploy" / "ask_function.py", api / "ask.py")
+    api.mkdir(parents=True, exist_ok=True)
     shutil.copy(ROOT / "deploy" / "disabled_function.py", api / "disabled.py")
     (OUT / "requirements.txt").write_text("google-genai\n")
     (OUT / "vercel.json").write_text(json.dumps({
         "outputDirectory": "public",
         "rewrites": [
             {"source": "/api/lectures", "destination": "/data/lectures.json"},
-            {"source": "/api/lectures/:name/ask", "destination": "/api/ask?name=:name"},
             {"source": "/api/lectures/:name/braille", "destination": "/api/disabled"},
             {"source": "/api/lectures/:name/check", "destination": "/api/disabled"},
             {"source": "/api/lectures/:name/narrate", "destination": "/api/disabled"},

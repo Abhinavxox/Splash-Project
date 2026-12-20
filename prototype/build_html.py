@@ -6,7 +6,6 @@ Per-student settings from docs/design-rationale.md:
   ERQ5  plain semantic HTML, one heading per slide, no plugin
   ERQ6  the original slide image kept, zoomable, for low vision readers
   ERQ10 brief/full depth setting, remembered between visits
-  ERQ11 "Ask about this slide" box (R2), answered by ask.py, read out via aria-live
 """
 import html
 import pathlib
@@ -61,13 +60,6 @@ def slide_html(page, title, text, d, image_path):
   {slide_text}
   <h3>Overview</h3><p>{e(d['overview'])}</p>
   {detail}
-  <form class="ask" data-page="{page}" onsubmit="return false">
-    <h3 id="ask-h-{page}">Ask about slide {page}</h3>
-    <label for="ask-q-{page}">Your question about this slide</label>
-    <input type="text" id="ask-q-{page}" maxlength="500" autocomplete="off">
-    <button type="submit">Ask</button>
-    <div class="answer" id="ask-a-{page}" aria-live="polite" aria-atomic="true"></div>
-  </form>
   <details class="img"><summary>Original slide image</summary>
     <a href="{img}" target="_blank"><img src="{img}" loading="lazy" alt="Original image of slide {page}. The description above gives its content."></a>
   </details>
@@ -140,24 +132,6 @@ select,input{{font:inherit}} #settings p{{margin:.4rem 0}}
     el.addEventListener('change',function(){{apply();st.textContent='Setting saved.';}});
   }});
   apply();
-  // R2: follow-up questions. Works only when the page is served by ask.py.
-  document.querySelectorAll('form.ask').forEach(function(f){{
-    var page=f.dataset.page, q=f.querySelector('input'), out=f.querySelector('.answer'), b=f.querySelector('button');
-    if(location.protocol==='file:'){{
-      out.textContent='Asking questions needs the local server: run python3 ask.py serve with this folder.';
-      q.disabled=true; b.disabled=true; return;
-    }}
-    f.addEventListener('submit',function(){{
-      if(!q.value.trim()){{out.textContent='Please type a question first.';return;}}
-      b.disabled=true; out.textContent='Getting the answer, please wait.';
-      fetch('/ask',{{method:'POST',headers:{{'Content-Type':'application/json'}},
-        body:JSON.stringify({{page:page,question:q.value}})}})
-      .then(function(r){{return r.json();}})
-      .then(function(j){{out.textContent=j.error?('Error: '+j.error):('Answer: '+j.answer);}})
-      .catch(function(){{out.textContent='Error: the local server did not answer.';}})
-      .then(function(){{b.disabled=false;}});
-    }});
-  }});
 }})();
 </script>
 </body>

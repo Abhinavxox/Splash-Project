@@ -17,8 +17,8 @@ export function Welcome({ onDone, onTry }: Props) {
   return (
     <section className="welcome" aria-labelledby="welcome-h">
       <h2 id="welcome-h" tabIndex={-1} ref={heading}>Welcome to Lectern</h2>
-      <p className="lead">Lectern turns lecture slides into words you can read with your screen reader, answers your
-        questions about them, and makes braille. Here is how it works.</p>
+      <p className="lead">Lectern turns lecture slides into words you can read with your screen reader
+        and makes braille. Here is how it works.</p>
       <ol className="onboard">
         <li>
           <span className="step">1</span>
@@ -31,11 +31,6 @@ export function Welcome({ onDone, onTry }: Props) {
         </li>
         <li>
           <span className="step">3</span>
-          <div><h3>Ask</h3><p>Ask a question about the slide you are on, or pick a ready-made one. You can ask
-            follow-ups. If the slide does not show the answer, Lectern says so.</p></div>
-        </li>
-        <li>
-          <span className="step">4</span>
           <div><h3>Braille</h3><p>Download the whole lecture as a braille file for your display or an APH Monarch.</p></div>
         </li>
       </ol>

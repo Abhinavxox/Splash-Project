@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { api, type Lecture, type Slide, type Turn } from '../api'
+import { api, type Lecture, type Slide } from '../api'
 import { lectureHash, type Mode } from '../routes'
 import type { Settings } from '../settings'
-import { AskPanel } from './AskPanel'
 import { BraillePanel } from './BraillePanel'
 import { ListenPanel } from './ListenPanel'
 import { SlideView } from './SlideView'
@@ -16,11 +15,10 @@ interface Props {
   onBack: () => void
 }
 
-const ICONS: Record<Mode, string> = {'explain': '<path d="M4 5h16M4 10h16M4 15h10"/>', 'ask': '<path d="M5 5h14v10H10l-4 4v-4H5z"/>', 'listen': '<path d="M4 14v-4h3l5-4v12l-5-4zM16 9a4 4 0 0 1 0 6"/>', 'braille': '<circle cx="8" cy="6" r="1.5"/><circle cx="16" cy="6" r="1.5"/><circle cx="8" cy="12" r="1.5"/><circle cx="16" cy="18" r="1.5"/>'}
+const ICONS: Record<Mode, string> = {'explain': '<path d="M4 5h16M4 10h16M4 15h10"/>', 'listen': '<path d="M4 14v-4h3l5-4v12l-5-4zM16 9a4 4 0 0 1 0 6"/>', 'braille': '<circle cx="8" cy="6" r="1.5"/><circle cx="16" cy="6" r="1.5"/><circle cx="8" cy="12" r="1.5"/><circle cx="16" cy="18" r="1.5"/>'}
 
 const MODES: { id: Mode; label: string }[] = [
   { id: 'explain', label: 'Explain' },
-  { id: 'ask', label: 'Ask' },
   { id: 'listen', label: 'Listen' },
   { id: 'braille', label: 'Braille' },
 ]
@@ -29,8 +27,6 @@ export function LectureView({ name, page, mode, settings, onNavigate, onBack }: 
   const [lecture, setLecture] = useState<Lecture | null>(null)
   const [error, setError] = useState('')
   const [moved, setMoved] = useState(false)
-  const [conversations, setConversations] = useState<Record<number, Turn[]>>({})
-  const askHeading = useRef<HTMLHeadingElement>(null)
   const listenArea = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -46,7 +42,6 @@ export function LectureView({ name, page, mode, settings, onNavigate, onBack }: 
   const current = slides.find((s) => s.page === page) ?? slides[0]
 
   useEffect(() => {
-    if (moved && mode === 'ask') askHeading.current?.focus()
     if (moved && mode === 'listen') listenArea.current?.querySelector('h2')?.focus()
   }, [moved, mode, current?.page])
 
@@ -88,9 +83,6 @@ export function LectureView({ name, page, mode, settings, onNavigate, onBack }: 
                     onClick={(e) => { e.preventDefault(); go(s.page, slideMode) }}>
                     <span className="num">{s.page}</span> {s.title}
                     {s.needs_review && <span className="badge"> · needs a person</span>}
-                    {(conversations[s.page]?.length ?? 0) > 0 && (
-                      <span className="badge"> · {conversations[s.page].length} asked</span>
-                    )}
                   </a>
                 </li>
               ))}
@@ -102,27 +94,9 @@ export function LectureView({ name, page, mode, settings, onNavigate, onBack }: 
           {mode === 'braille' && <BraillePanel lecture={name} initial={lecture.braille} />}
 
           {mode === 'explain' && (
-            <>
-              <SlideView slide={current} settings={settings} focusOnShow={moved} lecture={name} onSlide={updateSlide} />
-              <p className="cta">
-                <a className="button secondary" href={lectureHash(name, current.page, 'ask')} onClick={(e) => { e.preventDefault(); go(current.page, 'ask') }}>
-                  Ask a question about slide {current.page}
-                </a>
-              </p>
-            </>
+            <SlideView slide={current} settings={settings} focusOnShow={moved} lecture={name} onSlide={updateSlide} />
           )}
 
-          {mode === 'ask' && (
-            <article aria-labelledby="ask-slide-h">
-              <h2 id="ask-slide-h" tabIndex={-1} ref={askHeading}>
-                <span className="num">Slide {current.page} · Ask</span> {current.title}
-              </h2>
-              <p className="recap"><strong>In short:</strong> {current.description.overview}</p>
-              <AskPanel key={current.page} lecture={name} page={current.page}
-                turns={conversations[current.page] ?? []}
-                onTurns={(t) => setConversations((c) => ({ ...c, [current.page]: t }))} />
-            </article>
-          )}
 
           {mode === 'listen' && (
             <div ref={listenArea}><ListenPanel key={current.page} lecture={name} slide={current} onSlide={updateSlide} /></div>

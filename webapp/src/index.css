@@ -174,9 +174,6 @@ th { font-weight: 600; color: var(--muted); }
 
 .recap { color: var(--muted); border-left: 3px solid var(--line-strong); padding-left: var(--s4); margin: 0 0 var(--s5); }
 .recap strong { color: var(--ink); }
-.ask { border-top: 1px solid var(--line); padding-top: var(--s1); }
-.ask h3 { margin-top: var(--s4); }
-.ask-form label { display: block; margin-bottom: var(--s2); }
 .turns { list-style: none; padding: 0; margin: 0 0 var(--s5); }
 .turns li { padding: var(--s4) 0; border-bottom: 1px solid var(--line); }
 .turns p { margin: var(--s1) 0; }

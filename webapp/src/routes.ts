@@ -2,13 +2,12 @@
 //   #/                                library
 //   #/help                            help
 //   #/lecture/<name>/<page>           explain one slide
-//   #/lecture/<name>/<page>/ask       ask about one slide
 //   #/lecture/<name>/<page>/listen    optional spoken narration of one slide
 //   #/review                          SAS review: slides that need a person
 //   #/review/<name>/<page>            review one slide
 //   #/lecture/<name>/braille          braille for the lecture
 
-export type Mode = 'explain' | 'ask' | 'listen' | 'braille'
+export type Mode = 'explain' | 'listen' | 'braille'
 export type Route =
   | { view: 'library' }
   | { view: 'help' }
@@ -21,7 +20,7 @@ export function parseHash(hash: string): Route {
   if (hash === '#/settings') return { view: 'settings' }
   const r = hash.match(/^#\/review(?:\/([^/]+)\/(\d+))?$/)
   if (r) return { view: 'review', name: r[1] ? decodeURIComponent(r[1]) : null, page: r[2] ? Number(r[2]) : null }
-  const m = hash.match(/^#\/lecture\/([^/]+)(?:\/(braille|\d+)(?:\/(ask|listen))?)?$/)
+  const m = hash.match(/^#\/lecture\/([^/]+)(?:\/(braille|\d+)(?:\/(listen))?)?$/)
   if (!m) return { view: 'library' }
   const name = decodeURIComponent(m[1])
   if (m[2] === 'braille') return { view: 'lecture', name, page: null, mode: 'braille' }
@@ -31,7 +30,7 @@ export function parseHash(hash: string): Route {
 export function lectureHash(name: string, page: number | null, mode: Mode): string {
   const n = encodeURIComponent(name)
   if (mode === 'braille') return `#/lecture/${n}/braille`
-  return `#/lecture/${n}/${page ?? ''}${mode === 'ask' || mode === 'listen' ? `/${mode}` : ''}`.replace(/\/$/, '')
+  return `#/lecture/${n}/${page ?? ''}${mode === 'listen' ? `/${mode}` : ''}`.replace(/\/$/, '')
 }
 
 export function reviewHash(name: string | null, page: number | null): string {

@@ -52,8 +52,8 @@ export function Library({ onOpen }: Props) {
       {welcome && <Welcome onDone={() => setWelcome(false)} onTry={(h) => { location.hash = h }} />}
       <section className="hero" aria-labelledby="lib-h">
         <h1 id="lib-h">Lectern</h1>
-        <p className="lead">Open a lecture to hear what each diagram, chart and formula teaches, ask follow-up questions
-          about any slide, and get the lecture in braille. It works with the screen reader you already use.</p>
+        <p className="lead">Open a lecture to hear what each diagram, chart and formula teaches,
+          and get the lecture in braille. It works with the screen reader you already use.</p>
       </section>
 
       <section aria-labelledby="list-h">

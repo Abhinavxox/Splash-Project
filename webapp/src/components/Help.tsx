@@ -8,8 +8,6 @@ export function Help() {
       <ol className="steps">
         <li><h2>Explain</h2><p>What the slide teaches, in words: an overview first, then the parts, how they relate,
           formulas and tables. Choose “Brief” in Settings to hear only the overview.</p></li>
-        <li><h2>Ask</h2><p>Type a question about the slide you are on, then ask follow-ups. Answers use only what
-          is on that slide. If the slide does not show something, it says so.</p></li>
         <li><h2>Listen</h2><p>An optional spoken version of the slide, with a transcript. It never starts by itself.
           Press Play, pause any time, and set the speed from 0.75x to 3x. It says only what the description says.</p></li>
         <li><h2>Braille</h2><p>Make a braille file (Unified English Braille, grade 2) for the whole lecture and

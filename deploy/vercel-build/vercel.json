@@ -6,10 +6,6 @@
       "destination": "/data/lectures.json"
     },
     {
-      "source": "/api/lectures/:name/ask",
-      "destination": "/api/ask?name=:name"
-    },
-    {
       "source": "/api/lectures/:name/braille",
       "destination": "/api/disabled"
     },

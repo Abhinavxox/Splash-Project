@@ -8,7 +8,6 @@ Then open http://127.0.0.1:8000. Build the front end first: cd ../webapp && npm 
 API (all JSON, 127.0.0.1 only):
   GET  /api/lectures                          lectures in OUT (folders with descriptions/)
   GET  /api/lectures/<name>                   slides: title, text, description, MathML, image URL
-  POST /api/lectures/<name>/ask               {page, question, history:[{question, answer}]} -> {answer}
   POST /api/lectures/<name>/braille           {width} -> BRF, preview, tactile images, check
   POST /api/lectures/<name>/check             {page} -> accuracy check of that slide's description (model calls)
   POST /api/lectures/<name>/narrate           {page} -> checked script + speech for that slide (model calls)
@@ -20,7 +19,7 @@ API (all JSON, 127.0.0.1 only):
   GET  /files/<name>/<path>                   images and braille files of a lecture
   GET  /                                      the React app (webapp/dist)
 
-Uses the same code as the command line: describe.py, ask.py, braille.py, build_html.py.
+Uses the same code as the command line: describe.py, braille.py, build_html.py.
 """
 import argparse
 import csv
@@ -33,7 +32,6 @@ import sys
 import tempfile
 import urllib.parse
 
-import ask
 import braille
 import build_html
 import check
@@ -165,7 +163,7 @@ def braille_info(d, name):
             "check": checks}
 
 
-def make_handler(out_root, client=None, backend=None, ask_call=None, runner=None, llm=None, tts=None, video_runner=None):
+def make_handler(out_root, client=None, backend=None, runner=None, llm=None, tts=None, video_runner=None):
     out_root = pathlib.Path(out_root).resolve()
     speech = {}
 
@@ -228,17 +226,6 @@ def make_handler(out_root, client=None, backend=None, ask_call=None, runner=None
                     return self._json(200, list_lectures(out_root))
                 if method == "GET" and len(parts) == 3:
                     return self._json(200, lecture(out_root, parts[2]))
-                if method == "POST" and len(parts) == 4 and parts[3] == "ask":
-                    d = lecture_dir(out_root, parts[2])
-                    b = json.loads(self._body() or b"{}")
-                    try:
-                        r = ask.answer(client, backend, b.get("question"), b.get("page"), d,
-                                       call=ask_call, history=b.get("history"))
-                    except ask.AskError as e:
-                        ask.log(d, b.get("page"), b.get("question"), error=str(e))
-                        raise ApiError(400, str(e))
-                    ask.log(d, b.get("page"), b.get("question"), r)
-                    return self._json(200, {"answer": r["answer"], "found_on_slide": r["found_on_slide"]})
                 if method == "POST" and len(parts) == 4 and parts[3] in ("check", "narrate", "review"):
                     d = lecture_dir(out_root, parts[2])
                     b = json.loads(self._body(200_000) or b"{}")

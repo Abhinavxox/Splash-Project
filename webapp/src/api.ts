@@ -36,7 +36,6 @@ export interface BrailleCheck { page: string; numbers: string; numbers_lost: str
 export interface BrailleInfo { brf: string; preview: string; graphics: string[]; check: BrailleCheck[] }
 export interface LectureSummary { name: string; title: string; slides: number; braille: boolean; kind?: string; checked?: number; narrated?: number; needs_review?: number }
 export interface Lecture { name: string; title: string; slides: Slide[]; braille: BrailleInfo | null; source?: { kind: string; url?: string } }
-export interface Turn { question: string; answer: string }
 
 async function call<T>(url: string, init?: RequestInit): Promise<T> {
   let res: Response
@@ -99,8 +98,6 @@ export const api = {
     const lec = await call<Lecture>(`/api/lectures/${enc(name)}`)
     return (await appMode()) === 'demo' ? { ...lec, slides: lec.slides.map((s) => overlaySlide(name, s)) } : lec
   },
-  ask: (name: string, page: number, question: string, history: Turn[]) =>
-    call<{ answer: string; found_on_slide: boolean }>(`/api/lectures/${enc(name)}/ask`, json({ page, question, history })),
   braille: (name: string, width: number) => call<BrailleInfo>(`/api/lectures/${enc(name)}/braille`, json({ width })),
   upload: (file: File, kind: 'pdf' | 'paper' = 'pdf') =>
     call<{ name: string }>(`/api/upload?filename=${enc(file.name)}&kind=${kind}`, {
