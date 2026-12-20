@@ -1,0 +1,238 @@
+{
+ "model": "gemini-3.8-flash",
+ "slides": 20,
+ "facts": 183,
+ "covered": 165,
+ "coverage": 0.902,
+ "full_coverage_slides": 14,
+ "tokens": [
+  36727,
+  10976
+ ],
+ "per_slide": [
+  {
+   "id": "slide-cs231n-p022",
+   "facts": 7,
+   "covered": 7,
+   "missing": [],
+   "tokens": [
+    1654,
+    360
+   ]
+  },
+  {
+   "id": "slide-cs231n-p023",
+   "facts": 15,
+   "covered": 15,
+   "missing": [],
+   "tokens": [
+    2263,
+    1087
+   ]
+  },
+  {
+   "id": "slide-cs231n-p030",
+   "facts": 7,
+   "covered": 6,
+   "missing": [
+    "When K > 1 (e.g., K = 3, K = 5), some ambiguous regions can occur where there is a tie or no clear majority vote."
+   ],
+   "tokens": [
+    1775,
+    446
+   ]
+  },
+  {
+   "id": "slide-cs231n-p031",
+   "facts": 7,
+   "covered": 7,
+   "missing": [],
+   "tokens": [
+    1896,
+    383
+   ]
+  },
+  {
+   "id": "slide-cs231n-p033",
+   "facts": 7,
+   "covered": 6,
+   "missing": [
+    "The decision boundaries between classes are non-linear piecewise curves."
+   ],
+   "tokens": [
+    1701,
+    461
+   ]
+  },
+  {
+   "id": "slide-cs231n-p040",
+   "facts": 14,
+   "covered": 14,
+   "missing": [],
+   "tokens": [
+    1975,
+    844
+   ]
+  },
+  {
+   "id": "slide-cs231n-p052",
+   "facts": 10,
+   "covered": 10,
+   "missing": [],
+   "tokens": [
+    1776,
+    403
+   ]
+  },
+  {
+   "id": "slide-cs231n-p060",
+   "facts": 10,
+   "covered": 8,
+   "missing": [
+    "Images correspond to points in high-dimensional feature space.",
+    "Learned weight templates can be visualized as blurry images representing the corresponding class (e.g., airplane, car, deer)."
+   ],
+   "tokens": [
+    1871,
+    608
+   ]
+  },
+  {
+   "id": "slide-cs231n-p070",
+   "facts": 9,
+   "covered": 9,
+   "missing": [],
+   "tokens": [
+    2139,
+    799
+   ]
+  },
+  {
+   "id": "slide-cs231n-p080",
+   "facts": 8,
+   "covered": 8,
+   "missing": [],
+   "tokens": [
+    2169,
+    670
+   ]
+  },
+  {
+   "id": "slide-gatech-p002",
+   "facts": 13,
+   "covered": 4,
+   "missing": [
+    "Section 2.1 covers Geometric primitives and transformations (starts on page 36).",
+    "Subsection 2.1.1 covers 2D transformations (page 39).",
+    "Subsection 2.1.2 covers 3D transformations (page 43).",
+    "Subsection 2.1.3 covers 3D rotations (page 45).",
+    "Subsection 2.1.4 covers 3D to 2D projections (page 50).",
+    "Subsection 2.1.5 covers Lens distortions (page 62).",
+    "Section 2.2 covers Photometric image formation (page 64), including Lighting (2.2.1), Reflectance and shading (2.2.2), and Optics (2.2.3).",
+    "Section 2.3 covers The digital camera (page 78), including Sampling and aliasing (2.3.1), Color (2.3.2), and Compression (2.3.3).",
+    "Section 2.4 is Additional reading (page 98) and Section 2.5 is Exercises (page 99)."
+   ],
+   "tokens": [
+    1654,
+    854
+   ]
+  },
+  {
+   "id": "slide-gatech-p003",
+   "facts": 9,
+   "covered": 9,
+   "missing": [],
+   "tokens": [
+    1812,
+    458
+   ]
+  },
+  {
+   "id": "slide-gatech-p005",
+   "facts": 11,
+   "covered": 7,
+   "missing": [
+    "Objects A and B are located at the same distance from the image plane.",
+    "Object C is located closer to the projection center O than A and B, separated along the ground by uniform intervals marked d.",
+    "On the image plane, the projected height of A' is smaller than the projected height of C', even though object A and object C have similar physical heights, because C is closer to O.",
+    "On the image plane, the projected height ratio between B' and A' does not match their real-world height ratio."
+   ],
+   "tokens": [
+    1853,
+    705
+   ]
+  },
+  {
+   "id": "slide-gatech-p006",
+   "facts": 7,
+   "covered": 7,
+   "missing": [],
+   "tokens": [
+    1634,
+    362
+   ]
+  },
+  {
+   "id": "slide-gatech-p007",
+   "facts": 5,
+   "covered": 5,
+   "missing": [],
+   "tokens": [
+    1503,
+    223
+   ]
+  },
+  {
+   "id": "slide-gatech-p010",
+   "facts": 7,
+   "covered": 7,
+   "missing": [],
+   "tokens": [
+    1606,
+    333
+   ]
+  },
+  {
+   "id": "slide-gatech-p011",
+   "facts": 6,
+   "covered": 6,
+   "missing": [],
+   "tokens": [
+    1638,
+    329
+   ]
+  },
+  {
+   "id": "slide-gatech-p012",
+   "facts": 10,
+   "covered": 10,
+   "missing": [],
+   "tokens": [
+    2006,
+    463
+   ]
+  },
+  {
+   "id": "slide-gatech-p014",
+   "facts": 13,
+   "covered": 13,
+   "missing": [],
+   "tokens": [
+    1945,
+    729
+   ]
+  },
+  {
+   "id": "slide-gatech-p015",
+   "facts": 8,
+   "covered": 7,
+   "missing": [
+    "The slide is titled '3D Pinhole Interactive Demo'."
+   ],
+   "tokens": [
+    1857,
+    459
+   ]
+  }
+ ]
+}

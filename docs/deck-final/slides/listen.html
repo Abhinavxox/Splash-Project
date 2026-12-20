@@ -1,0 +1,20 @@
+<section id="listen">
+<p class="who">Aakriti</p>
+<p class="eyebrow">How we tested the narration</p>
+<h2>A calm voice that explains the data, not the picture</h2>
+<div class="col2" style="grid-template-columns:1.2fr 1fr;gap:56px">
+<div>
+<h3>What it says on slide 23</h3>
+<div class="box"><p class="body">“…each cell of the training image matrix is subtracted from the corresponding cell of the test image matrix, taking the absolute value of each result.” … “All 16 values in the difference matrix … are added together to give the score of 456.”</p></div>
+<p class="small" style="margin-top:14px">It tells the student what the numbers mean and how they connect, not where things sit on the slide.</p>
+</div>
+<div>
+<h3>How it is kept honest</h3>
+<p class="body" style="margin-bottom:12px">1. The script is written only from the checked explanation.<br>2. Every line is checked again against it.<br>3. A line that can’t be confirmed is dropped.</p>
+<p class="big blue" style="font-size:64px">25 of 25</p>
+<p class="small">narration lines confirmed on the 3 example slides; none dropped.</p>
+</div>
+</div>
+<p class="src">prototype/narrate.py · prototype/out/lecture2/narration/page-0xx.json</p>
+<aside>Aakriti. An early version added position words like “on the left” that the explanation never stated; we fixed it by narrating only from the checked text. The quote is lines 5 and 6 of the slide 23 script.</aside>
+</section>

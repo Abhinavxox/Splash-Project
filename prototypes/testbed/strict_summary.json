@@ -1,0 +1,74 @@
+{
+ "base": {
+  "by_type": {
+   "ai2d": {
+    "items": 30,
+    "v1_critic": 28,
+    "strict": 28
+   },
+   "chartqa": {
+    "items": 30,
+    "v1_critic": 26,
+    "strict": 26
+   },
+   "math": {
+    "items": 20,
+    "v1_critic": 19,
+    "strict": 19
+   },
+   "slide": {
+    "items": 20,
+    "v1_critic": 20,
+    "strict": 20
+   }
+  },
+  "total": [
+   100,
+   93,
+   93
+  ],
+  "strict_95": [
+   86,
+   97
+  ],
+  "changed": []
+ },
+ "loop": {
+  "by_type": {
+   "ai2d": {
+    "items": 30,
+    "v1_critic": 28,
+    "strict": 28
+   },
+   "chartqa": {
+    "items": 30,
+    "v1_critic": 27,
+    "strict": 27
+   },
+   "math": {
+    "items": 20,
+    "v1_critic": 19,
+    "strict": 19
+   },
+   "slide": {
+    "items": 20,
+    "v1_critic": 20,
+    "strict": 20
+   }
+  },
+  "total": [
+   100,
+   94,
+   94
+  ],
+  "strict_95": [
+   88,
+   97
+  ],
+  "changed": []
+ },
+ "tokens": [
+  57100,
+  4994
+ ]
+}

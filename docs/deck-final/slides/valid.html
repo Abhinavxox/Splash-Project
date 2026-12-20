@@ -1,25 +1,17 @@
 <section id="valid">
 <p class="who">Aakriti</p>
-<p class="eyebrow">Validation with people</p>
-<h2>One blind student, with and without Lectern</h2>
-<div class="col2">
-<div>
-<h3>Two kinds of evidence, rules fixed first</h3>
-<div style="display:flex;flex-direction:column;gap:18px;margin-top:12px">
-<div class="box"><p><b>Test session</b>: a blind or low vision student or SAS staff member, 8 tasks, 30 min, compared with the original PDF</p></div>
-<div class="box"><p><b>Expert review</b>: an accessibility reviewer checks each explanation against the slide and rates it</p></div>
-<div class="box"><p><b>Session P1</b> (blind student, VoiceOver): with Lectern, image question <b>correct</b>, own Ask question <b>correct</b>; with the PDF alone, “couldn’t get the pictures” and guessed. Understanding <b>4 vs 1</b>. SUS <b>75</b>. Wrong information taken: <b>0</b>.</p></div>
-<div class="box"><p><b>What it taught us:</b> the check badge isn’t understood; one task question was ambiguous; P1 would rather get it from SAS after checking. Reviewer session: <span class="ph">[to add]</span></p></div></div>
+<p class="eyebrow">Validation</p>
+<h2>A blind student, and an AI reviewer</h2>
+<div class="col2" style="grid-template-columns:1fr 1fr;gap:48px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="box"><h3>Blind student (P1), with VoiceOver</h3><p class="body">With Lectern: answered the image question correctly. With the PDF alone: “couldn’t get the pictures” and guessed. Understanding: <b>4 of 5</b> with Lectern, <b>1 of 5</b> with the PDF.</p></div>
+<div class="box"><h3>What P1 taught us</h3><p class="body">The check badge isn’t understood. One task question was unclear. P1 would rather get it from SAS after it is checked.</p></div>
 </div>
-<table style="font-size:24px">
-<tr><th>Measure</th><th>Counts as “it helps”</th></tr>
-<tr><td>Comprehension</td><td>More correct answers than with the PDF</td></tr>
-<tr><td>Wrong information taken</td><td>0</td></tr>
-<tr><td>Screen reader</td><td>All tasks without sighted help</td></tr>
-<tr><td>SAS staff</td><td>Release a lecture; time vs today</td></tr>
-<tr><td>Usability</td><td>SUS score, narration rating</td></tr>
-</table>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="box"><h3>AI reviewer (Flash Lite)</h3><p class="body">Compared Lectern’s explanation with the original slide, for 3 slides. Found <b>no wrong statements</b>.</p></div>
+<div class="box"><h3>But it missed what P1 noticed</h3><p class="body">P1 found slide 23 confusing: it “didn’t say which pixels”. The AI reviewer rated that slide 5 of 5. An AI check is not enough on its own: a person still reviews before release.</p></div>
 </div>
-<p class="src">results/user-tests/P1-session.md · docs/test-protocol.md · docs/session-and-review-guide.md</p>
-<aside>Aakriti. Answer keys are written before any session; with fewer than 5 people we report counts, not percentages. One person: counts, not percentages. Keys were not committed before the session; we say so. The PDF baseline was a different slide.</aside>
+</div>
+<p class="src">results/user-tests/P1-session.md · results/user-tests/ai-review/README.md</p>
+<aside>Aakriti. One student, so we report what happened, not percentages. The AI reviewer is a model, not a person; say so. Its miss is the point: it is why SAS review stays in the design.</aside>
 </section>
