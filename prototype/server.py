@@ -27,7 +27,9 @@ Uses the same code as the command line: describe.py, braille.py, build_html.py.
 import argparse
 import csv
 import http.server
+import hmac
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -394,6 +396,9 @@ def make_handler(out_root, client=None, backend=None, runner=None, llm=None, tts
 
         def _safe(self, method):
             try:
+                code = os.environ.get("LECTERN_ACCESS_CODE")
+                if method == "POST" and code and not hmac.compare_digest(self.headers.get("X-Access-Code", ""), code):
+                    raise ApiError(401, "Enter the access code to make changes.")
                 self._route(method)
             except ApiError as e:
                 self._json(e.code, {"error": str(e)})
@@ -441,12 +446,13 @@ def run_pdf(out_root, stem, data, kind="pdf"):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--out", default=str(HERE / "out"))
     args = ap.parse_args()
     backend, model, client = describe.load_backend()
     if not DIST.is_dir():
         print("note: webapp/dist not found; run `npm run build` in webapp/ (the API still works)", file=sys.stderr)
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(args.out, client, backend))
+    srv = http.server.ThreadingHTTPServer((args.host, args.port), make_handler(args.out, client, backend))
     print(f"backend {backend}, model {model}\nopen http://127.0.0.1:{args.port}  (Ctrl+C to stop)", file=sys.stderr)
     try:
         srv.serve_forever()

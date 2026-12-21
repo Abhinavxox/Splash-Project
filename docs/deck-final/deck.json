@@ -17,6 +17,7 @@
   "stmt",
   "problem",
   "research",
+  "existing",
   "heard",
   "advisor",
   "survey",
@@ -34,12 +35,8 @@
   "tbdesign",
   "tbresults",
   "listen",
-  "valid",
   "cost",
-  "deploy",
   "tradeoffs",
-  "concepts",
-  "changed",
   "close"
  ],
  "cover": "cover",
@@ -61,12 +58,12 @@
    "start": "design"
   },
   "s5": {
-   "description": "Evidence: tests, cost, deployment, trade-offs (Aakriti, Khemraj)",
+   "description": "Evidence: tests, cost, limitations (Aakriti, Khemraj, Shrijana)",
    "start": "tbdesign"
   },
   "s6": {
    "description": "What we learned (all)",
-   "start": "concepts"
+   "start": "close"
   }
  },
  "faces": {

@@ -42,13 +42,25 @@ export interface BrailleInfo { brf: string; preview: string; graphics: string[];
 export interface LectureSummary { name: string; title: string; slides: number; braille: boolean; kind?: string; checked?: number; narrated?: number; needs_review?: number }
 export interface Lecture { name: string; title: string; slides: Slide[]; braille: BrailleInfo | null; source?: { kind: string; url?: string } }
 
-async function call<T>(url: string, init?: RequestInit): Promise<T> {
+// The hosted server asks for an access code before anything that spends AI money.
+const CODE_KEY = 'lectern-access-code'
+const accessCode = () => localStorage.getItem(CODE_KEY) ?? ''
+function askCode(): boolean {
+  const c = window.prompt('Enter the access code for this Lectern server')
+  if (!c) return false
+  localStorage.setItem(CODE_KEY, c.trim())
+  return true
+}
+
+async function call<T>(url: string, init?: RequestInit, retried = false): Promise<T> {
   let res: Response
+  const withCode: RequestInit | undefined = init && { ...init, headers: { ...(init.headers as Record<string, string>), 'X-Access-Code': accessCode() } }
   try {
-    res = await fetch(url, init)
+    res = await fetch(url, withCode)
   } catch {
     throw new Error('The app server is not reachable. Is server.py running?')
   }
+  if (res.status === 401 && !retried && askCode()) return call<T>(url, init, true)
   const body = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(body.error || `Request failed (${res.status}).`)
   return body as T
@@ -109,17 +121,19 @@ export const api = {
       method: 'POST', headers: { 'Content-Type': 'application/pdf' }, body: file,
     }),
   // Sends the PDF and gets back the proposed chapters. onProgress: share of the file sent (0–1).
-  plan: (file: File, kind: 'pdf' | 'paper', onProgress: (sent: number) => void) =>
+  plan: (file: File, kind: 'pdf' | 'paper', onProgress: (sent: number) => void, retried = false): Promise<Plan> =>
     new Promise<Plan>((resolve, reject) => {
       const x = new XMLHttpRequest()
       x.open('POST', `/api/plan?filename=${enc(file.name)}&kind=${kind}`)
       x.setRequestHeader('Content-Type', 'application/pdf')
+      x.setRequestHeader('X-Access-Code', accessCode())
       x.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(e.loaded / e.total) }
       x.upload.onload = () => onProgress(1)
       x.onerror = () => reject(new Error('The app server is not reachable. Is server.py running?'))
       x.onload = () => {
         let body: Plan & { error?: string } = {} as Plan
         try { body = JSON.parse(x.responseText) } catch { /* not JSON */ }
+        if (x.status === 401 && !retried && askCode()) { api.plan(file, kind, onProgress, true).then(resolve, reject); return }
         if (x.status >= 200 && x.status < 300 && body.sections) resolve(body)
         else reject(new Error(body.error || `Request failed (${x.status}).`))
       }
