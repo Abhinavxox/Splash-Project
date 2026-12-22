@@ -105,8 +105,8 @@ Target: about 13 min 35 s of talking, inside 15 minutes. Read the line in quotes
 ### Slide 19 · Results (40 s)
 > We test on 100 questions with known answers, and a separate step answers them using only Lectern's explanation. We report accuracy and coverage separately. The new pipeline kept accuracy at 92 and raised coverage to almost 92 percent. Printed text improved a lot: the table-of-contents slide went from 4 of 13 facts to all of them. Diagrams didn't improve, and that's our weak spot.
 
-### Slide 20 · Team test (40 s)
-> And our team test on the same 100 cases, measured separately: 98 percent coverage, 93 percent accuracy, 95 percent on maths explanations and 90 percent on images, still the lowest. We also planted errors on 15 pages: the checker found all 15 wrong values and fixed 14. Khemraj.
+### Slide 20 · Team test (55 s)
+> And our team test on the same 100 cases, measured separately: 98 percent coverage, 93 percent accuracy, 95 percent on maths explanations and 90 percent on images, still the lowest. We also planted errors on 15 pages: the checker found all 15 wrong values and fixed 14. Last, we sent a review document and examples to four people in the SAS department. We could not meet before the new year, but two replied that it is very interesting and useful, and we meet in January, when they will connect us with CNIB to work on it together. Khemraj.
 
 ## If asked (not read aloud)
 
@@ -116,6 +116,6 @@ Target: about 13 min 35 s of talking, inside 15 minutes. Read the line in quotes
 
 **Results slide: how we tested and narration:** We test on 100 questions with known answers, and a separate step answers them using only Lectern's explanation. We report accuracy and coverage separately. The new pipeline kept accuracy at 92 and raised coverage to almost 92 percent. Printed text improved a lot: the table-of-contents slide went from 4 of 13 facts to all of them. Diagrams didn't improve, and that's our weak spot.
 
-**Team test:** And our team test on the same 100 cases, measured separately: 98 percent coverage, 93 percent accuracy, 95 percent on maths explanations and 90 percent on images, still the lowest. We also planted errors on 15 pages: the checker found all 15 wrong values and fixed 14. Khemraj.
+**Team test:** And our team test on the same 100 cases, measured separately: 98 percent coverage, 93 percent accuracy, 95 percent on maths explanations and 90 percent on images, still the lowest. We also planted errors on 15 pages: the checker found all 15 wrong values and fixed 14. Last, we sent a review document and examples to four people in the SAS department. We could not meet before the new year, but two replied that it is very interesting and useful, and we meet in January, when they will connect us with CNIB to work on it together. Khemraj.
 
 **What we met and didn't:** Thank you. We're happy to take questions.
