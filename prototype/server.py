@@ -135,6 +135,12 @@ def lecture(out_root, name, mathml=build_html.latex_to_mathml):
                 m["mathml"] = mathml(m.get("latex", ""))
             except Exception:  # pandoc missing or bad LaTeX: the client shows the LaTeX
                 m["mathml"] = None
+        for it in desc.get("items") or []:
+            if it.get("kind") == "equation":
+                try:
+                    it["mathml"] = mathml(it.get("latex") or it.get("text", ""))
+                except Exception:
+                    it["mathml"] = None
         info = manifest.get(page, {})
         slides.append({"page": page, "title": info.get("title") or f"Slide {page}",
                        "text": info.get("text", ""), "description": desc,

@@ -8,6 +8,7 @@
             page can show "12 of 98 slides" and a failed batch can be retried without starting over.
 """
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -142,10 +143,16 @@ class Job:
         job_path(self.d).write_text(json.dumps(self.state, indent=2))
 
     def _run_batch(self, pages):
-        cmd = [sys.executable, str(HERE / "run.py"), str(self.pdf), "--out", str(self.d),
-               "--pages", ",".join(map(str, pages)), "--merge"]
-        if self.kind == "paper":
-            cmd.append("--paper")
+        # Week 12: the structured pipeline (MinerU + Gemini + checker by id) is the default; LECTERN_PIPELINE=classic
+        # goes back to run.py. Narration runs later, page by page, from the same items.
+        if os.environ.get("LECTERN_PIPELINE", "structured") == "structured":
+            cmd = [sys.executable, str(HERE / "structured.py"), str(self.pdf), "--out", str(self.d),
+                   "--pages", ",".join(map(str, pages)), "--no-narrate"]
+        else:
+            cmd = [sys.executable, str(HERE / "run.py"), str(self.pdf), "--out", str(self.d),
+                   "--pages", ",".join(map(str, pages)), "--merge"]
+            if self.kind == "paper":
+                cmd.append("--paper")
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
         if r.returncode != 0:
             raise RuntimeError((r.stderr.strip().splitlines() or ["unknown error"])[-1])

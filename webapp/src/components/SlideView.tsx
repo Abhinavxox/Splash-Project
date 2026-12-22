@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import type { Slide } from '../api'
+import type { PageItem, Slide } from '../api'
 import { CheckBadge } from './CheckBadge'
 import type { Settings } from '../settings'
 
@@ -24,6 +24,7 @@ export function SlideView({ slide, settings, focusOnShow, lecture = '', onSlide 
 
       {lecture && <CheckBadge lecture={lecture} slide={slide} onSlide={onSlide} />}
 
+      {d.items && d.items.length > 0 ? <PageItems page={slide.page} items={d.items} full={full} /> : <>
       <section aria-labelledby={`ov-${slide.page}`} className="card">
         <h3 id={`ov-${slide.page}`}>Overview</h3>
         {d.overview.trim()
@@ -85,6 +86,8 @@ export function SlideView({ slide, settings, focusOnShow, lecture = '', onSlide 
         </section>
       )}
 
+      </>}
+
       {settings.slideText && slide.text && (
         <details className="card plain">
           <summary>Slide's own text</summary>
@@ -101,5 +104,36 @@ export function SlideView({ slide, settings, focusOnShow, lecture = '', onSlide 
         </details>
       )}
     </article>
+  )
+}
+
+// Week 12 structured pipeline: the page in reading order. Printed text is shown as it is; whatever Lectern wrote
+// (explanations of visuals) is grouped and starts with the words "Enhanced by Lectern", so the student always
+// knows which words came from the page and which came from us.
+function PageItems({ page, items, full }: { page: number; items: PageItem[]; full: boolean }) {
+  const groups: { source: 'slide' | 'lectern'; items: PageItem[] }[] = []
+  for (const it of items) {
+    if (!it.text.trim()) continue
+    const last = groups[groups.length - 1]
+    if (last && last.source === it.source && it.source === 'lectern') last.items.push(it)
+    else groups.push({ source: it.source, items: [it] })
+  }
+  return (
+    <section aria-labelledby={`pg-${page}`} className="card page-items">
+      <h3 id={`pg-${page}`}>The page, in reading order</h3>
+      {groups.map((g, k) => g.source === 'slide'
+        ? g.items.map((it) => it.kind === 'equation'
+          ? (it.mathml
+            ? <div key={it.id} className="mathml item-eq" dangerouslySetInnerHTML={{ __html: it.mathml }} />
+            : <p key={it.id} className="item-eq"><code>{it.latex || it.text}</code></p>)
+          : it.kind === 'title' ? <p key={it.id} className="item-title"><strong>{it.text}</strong></p>
+          : <p key={it.id}>{it.text}</p>)
+        : (
+          <div key={`g${k}`} className="lectern-block">
+            <p className="lectern-label">Enhanced by Lectern</p>
+            {(full ? g.items : g.items.slice(0, 1)).map((it) => <p key={it.id}>{it.text}</p>)}
+          </div>
+        ))}
+    </section>
   )
 }

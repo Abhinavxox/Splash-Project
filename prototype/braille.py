@@ -95,6 +95,20 @@ def paginate(lines, per_page):
 
 def slide_paragraphs(page, d):
     """The print text for one slide, in the same order as the HTML page."""
+    if d.get("items"):  # structured pipeline: the page in reading order, Lectern's words marked
+        paras, in_lectern = [("text", f"Slide {page}.")], False
+        for it in d["items"]:
+            if it["source"] == "lectern" and not in_lectern:
+                paras.append(("text", "Enhanced by Lectern:"))
+            in_lectern = it["source"] == "lectern"
+            if it.get("kind") == "equation":
+                paras.append(("math", it.get("latex") or it["text"]))
+            elif it.get("rows"):
+                for i, row in enumerate(it["rows"], 1):
+                    paras.append(("text", f"Row {i}: " + ", ".join(str(v) for v in row)))
+            else:
+                paras.append(("text", it["text"]))
+        return [(k, x.strip()) for k, x in paras if x and x.strip()]
     paras = [("text", f"Slide {page}."), ("text", d.get("overview", ""))]
     for p in d.get("parts", []):
         paras.append(("text", f"Part: {p}"))

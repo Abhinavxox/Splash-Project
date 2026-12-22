@@ -1,0 +1,55 @@
+{
+ "by_type": {
+  "ai2d": {
+   "items": 30,
+   "correct": 27
+  },
+  "chartqa": {
+   "items": 30,
+   "correct": 27
+  },
+  "math": {
+   "items": 20,
+   "correct": 19
+  },
+  "slide": {
+   "items": 20,
+   "correct": 19
+  }
+ },
+ "correct": 92,
+ "items": 100,
+ "correct_excluding_tuned": 87,
+ "items_excluding_tuned": 95,
+ "wrong": [
+  "ai2d-00550",
+  "ai2d-00151",
+  "ai2d-00269",
+  "chartqa-00907",
+  "chartqa-00829",
+  "chartqa-00728",
+  "math-00863",
+  "slide-cs231n-p080"
+ ],
+ "coverage": {
+  "slides": 20,
+  "facts": 180,
+  "covered": 165,
+  "coverage": 0.917,
+  "full_coverage_slides": 11
+ },
+ "pipeline": {
+  "pages": 100,
+  "seconds": 227.5,
+  "parallel_seconds": 128.4,
+  "mineru_seconds": 128.4,
+  "tokens_in": 377423,
+  "tokens_out": 171385,
+  "checker_fixed": 16,
+  "checker_added": 9,
+  "needs_person": [
+   81
+  ]
+ },
+ "seconds": 318.4
+}

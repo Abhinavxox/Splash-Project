@@ -176,6 +176,12 @@ def narrate_slide(llm, synth, out_dir, page, force=False):
     """Make (or reuse) the narration of one slide. Returns the manifest."""
     out = pathlib.Path(out_dir)
     desc = json.loads((out / "descriptions" / f"page-{page:03d}.json").read_text())
+    if desc.get("items"):  # structured pipeline: read the checked items as they are
+        old = load_manifest(out, page)
+        if old and old.get("description_sha") == description_sha(desc) and not force:
+            return old
+        import structured
+        return structured.narrate_items(synth, out, page, desc)
     sha = description_sha(desc)
     old = load_manifest(out, page)
     if old and old.get("description_sha") == sha and not force:

@@ -2,7 +2,9 @@
 
 export interface MathItem { latex: string; spoken_context: string; mathml?: string | null }
 export interface Table { caption: string; rows: string[][] }
+export interface PageItem { id: string; source: 'slide' | 'lectern'; kind: string; text: string; latex?: string; mathml?: string | null; rows?: string[][]; fixed_by_check?: boolean }
 export interface Description {
+  items?: PageItem[]
   has_visual: boolean
   overview: string
   parts: string[]

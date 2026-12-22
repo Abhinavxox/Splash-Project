@@ -1,0 +1,233 @@
+{
+ "slides": 20,
+ "facts": 180,
+ "covered": 165,
+ "full_coverage_slides": 11,
+ "per_slide": [
+  {
+   "id": "slide-cs231n-p022",
+   "facts": 6,
+   "covered": 6,
+   "missing": [],
+   "tokens": [
+    1665,
+    323
+   ]
+  },
+  {
+   "id": "slide-cs231n-p023",
+   "facts": 8,
+   "covered": 8,
+   "missing": [],
+   "tokens": [
+    2615,
+    840
+   ]
+  },
+  {
+   "id": "slide-cs231n-p030",
+   "facts": 7,
+   "covered": 6,
+   "missing": [
+    "Higher values of K eliminate small isolated island regions caused by individual data points."
+   ],
+   "tokens": [
+    1655,
+    354
+   ]
+  },
+  {
+   "id": "slide-cs231n-p031",
+   "facts": 7,
+   "covered": 7,
+   "missing": [],
+   "tokens": [
+    1925,
+    459
+   ]
+  },
+  {
+   "id": "slide-cs231n-p033",
+   "facts": 7,
+   "covered": 5,
+   "missing": [
+    "A 2D interactive demo of a K-Nearest Neighbors classifier is shown.",
+    "Slide metadata: Fei-Fei Li, Ehsan Adeli, Lecture 2, Slide 33, April 4, 2023."
+   ],
+   "tokens": [
+    1629,
+    445
+   ]
+  },
+  {
+   "id": "slide-cs231n-p040",
+   "facts": 12,
+   "covered": 12,
+   "missing": [],
+   "tokens": [
+    2153,
+    631
+   ]
+  },
+  {
+   "id": "slide-cs231n-p052",
+   "facts": 12,
+   "covered": 12,
+   "missing": [],
+   "tokens": [
+    1826,
+    574
+   ]
+  },
+  {
+   "id": "slide-cs231n-p060",
+   "facts": 9,
+   "covered": 8,
+   "missing": [
+    "Images are categorized based on which side of the linear decision boundaries they fall on"
+   ],
+   "tokens": [
+    1897,
+    427
+   ]
+  },
+  {
+   "id": "slide-cs231n-p070",
+   "facts": 12,
+   "covered": 11,
+   "missing": [
+    "The vertical axis represents the loss contributed by a class pair."
+   ],
+   "tokens": [
+    2360,
+    898
+   ]
+  },
+  {
+   "id": "slide-cs231n-p080",
+   "facts": 7,
+   "covered": 6,
+   "missing": [
+    "Question 6 poses the alternative loss formulation: L_i = sum over j != y_i of max(0, s_j - s_y_i + 1)^2 (squared hinge loss)."
+   ],
+   "tokens": [
+    2020,
+    608
+   ]
+  },
+  {
+   "id": "slide-gatech-p002",
+   "facts": 15,
+   "covered": 15,
+   "missing": [],
+   "tokens": [
+    2190,
+    715
+   ]
+  },
+  {
+   "id": "slide-gatech-p003",
+   "facts": 8,
+   "covered": 7,
+   "missing": [
+    "Slide credit is attributed to Fei Fei Li."
+   ],
+   "tokens": [
+    1639,
+    379
+   ]
+  },
+  {
+   "id": "slide-gatech-p005",
+   "facts": 10,
+   "covered": 4,
+   "missing": [
+    "Object A and object B are located at the same distance from center O along a ground line.",
+    "Object B is taller than object A in the 3D scene.",
+    "Object C is located closer to center O than object A by a distance d.",
+    "In 3D space, vertical length of object A equals vertical length of object C.",
+    "In the image plane, projected length A' is shorter than projected length C'.",
+    "Even though A and C have the same physical length, their projected lengths differ because C is closer to O."
+   ],
+   "tokens": [
+    1632,
+    451
+   ]
+  },
+  {
+   "id": "slide-gatech-p006",
+   "facts": 7,
+   "covered": 7,
+   "missing": [],
+   "tokens": [
+    1527,
+    344
+   ]
+  },
+  {
+   "id": "slide-gatech-p007",
+   "facts": 5,
+   "covered": 5,
+   "missing": [],
+   "tokens": [
+    1522,
+    195
+   ]
+  },
+  {
+   "id": "slide-gatech-p010",
+   "facts": 6,
+   "covered": 5,
+   "missing": [
+    "The vanishing line contains the vanishing points of parallel lines that belong to the same plane."
+   ],
+   "tokens": [
+    1502,
+    290
+   ]
+  },
+  {
+   "id": "slide-gatech-p011",
+   "facts": 6,
+   "covered": 6,
+   "missing": [],
+   "tokens": [
+    1538,
+    286
+   ]
+  },
+  {
+   "id": "slide-gatech-p012",
+   "facts": 12,
+   "covered": 12,
+   "missing": [],
+   "tokens": [
+    1971,
+    688
+   ]
+  },
+  {
+   "id": "slide-gatech-p014",
+   "facts": 15,
+   "covered": 15,
+   "missing": [],
+   "tokens": [
+    2134,
+    802
+   ]
+  },
+  {
+   "id": "slide-gatech-p015",
+   "facts": 9,
+   "covered": 8,
+   "missing": [
+    "Both configurations are geometrically equivalent representations of pinhole camera projection."
+   ],
+   "tokens": [
+    1777,
+    563
+   ]
+  }
+ ],
+ "coverage": 0.917
+}
