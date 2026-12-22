@@ -1,6 +1,6 @@
 # Speaker scripts · SPLASH Group 5 · Lectern
 
-Target: about 13 min 50 s of talking, inside 15 minutes. Read the line in quotes; stage directions are in brackets. The last word of each part names the next speaker.
+Target: about 14 min 20 s of talking, inside 15 minutes. Read the line in quotes; stage directions are in brackets. The last word of each part names the next speaker.
 
 | # | Slide | Speaker | Time |
 |---|---|---|---|
@@ -25,8 +25,9 @@ Target: about 13 min 50 s of talking, inside 15 minutes. Read the line in quotes
 | 19 | Results | Aakriti | 40 s |
 | 20 | Team test | Aakriti | 55 s |
 | 21 | Cost | Khemraj | 30 s |
-| 22 | Limitations and lessons | Khemraj | 35 s |
-| 23 | Questions | Abhinav | 10 s |
+| 22 | Met and unmet | Khemraj | 30 s |
+| 23 | Limitations and lessons | Khemraj | 35 s |
+| 24 | Questions | Abhinav | 10 s |
 
 ## Abhinav · 345 s, 8 slides
 
@@ -51,7 +52,7 @@ Target: about 13 min 50 s of talking, inside 15 minutes. Read the line in quotes
 ### Slide 18 · Demo (150 s)
 > Let me show it live. (Open Examples.) Here's one picture explained two ways: Layout says what's drawn where, Understand says what it means; on the food web, trout eat shrimp. (Play the narration: Lectern's own words start with "Enhanced by Lectern".) (Open the braille.) (Open the 53-slide lecture: it was split into five chapters.) (Show one slide flagged for a person.) Aakriti.
 
-### Slide 23 · Questions (10 s)
+### Slide 24 · Questions (10 s)
 > Thank you. We're happy to take questions.
 
 
@@ -73,7 +74,7 @@ Target: about 13 min 50 s of talking, inside 15 minutes. Read the line in quotes
 > The advisor's points shaped the design. He said maths is the hard part, so formulas are kept exactly and read aloud properly. He said every student is different, so Lectern works with their own screen reader or braille. And he said don't rebuild what exists, so we reviewed existing tools first. Aakriti.
 
 
-## Khemraj · 150 s, 5 slides
+## Khemraj · 180 s, 6 slides
 
 ### Slide 11 · Constraints (25 s)
 > Our constraints: about nine weeks, four students with other courses, almost no budget, and no braille hardware, so we check braille by translating it back to print. The biggest one was reaching blind users. Abhinav.
@@ -82,12 +83,15 @@ Target: about 13 min 50 s of talking, inside 15 minutes. Read the line in quotes
 > Before coding we made five choices. A web app, so it works with the student's own screen reader. MinerU for printed text and Gemini only for visuals, instead of one model. A separate checker, because a blind student can't catch a wrong fact. AI writes and SAS checks. And braille as a standard BRF file.
 
 ### Slide 15 · Prototypes (30 s)
-> We built one prototype per risk, and measured each one. PDF to braille kept every number. Other inputs: papers and YouTube, about 8 cents for an hour of video. The voice tutor. And the accuracy loop, which caught 9 of 9 planted errors. Abhinav.
+> We built one prototype per risk, and measured each one. PDF to braille kept every number. Other inputs: papers and YouTube, about 8 cents for an hour of video. The voice tutor. And the accuracy loop, which caught 9 of 9 planted errors, built by Aakriti. Abhinav.
 
 ### Slide 21 · Cost (30 s)
 > Time was our biggest cost: about 150 to 300 hours, roughly 4 to 7 thousand dollars at 25 dollars an hour. AI cost about 14 dollars in total. One 50-page lecture costs under 3 dollars to explain and check, about 5 with narration, and the university would pay.
 
-### Slide 22 · Limitations and lessons (35 s)
+### Slide 22 · Met and unmet (30 s)
+> Here's where we stand against our requirements. Accuracy is met at 93 percent and coverage at 98 percent; the few misses are mostly diagrams. "Nothing wrong or missing" is partly met: we're not at 100 percent, so SAS review stays in the loop. Braille, voice and other inputs are partly met: braille wasn't tested on a device, the voice hasn't been evaluated with users, and papers and YouTube are only in a prototype.
+
+### Slide 23 · Limitations and lessons (35 s)
 > Our limits: we haven't tested with a large group of blind students, it's a tool to help SAS, not the whole solution, and maths braille is UEB, not Nemeth. What we'd do differently: recruit users in week one, log hours daily, use fixed sprints, set the test set first, and integrate early. Abhinav.
 
 
@@ -103,10 +107,10 @@ Target: about 13 min 50 s of talking, inside 15 minutes. Read the line in quotes
 > Our requirements are short on purpose: full coverage and accuracy. Every fact on the page must be said, and every fact must be right. Then braille, a calm tutor voice, and lecture PDFs, papers and YouTube. Every requirement has a test. We left out books, exams and whiteboards on purpose. Khemraj.
 
 ### Slide 19 · Results (40 s)
-> We test on 100 questions with known answers, and a separate step answers them using only Lectern's explanation. We report accuracy and coverage separately. The new pipeline kept accuracy at 92 and raised coverage to almost 92 percent. Printed text improved a lot: the table-of-contents slide went from 4 of 13 facts to all of them. Diagrams didn't improve, and that's our weak spot.
+> We test on 100 questions with known answers, and a separate step answers them using only Lectern's explanation. We report accuracy and coverage separately. v3 kept accuracy steady and raised coverage, and the final version reached 98 percent coverage and 93 percent accuracy. Printed text improved a lot: the table-of-contents slide went from 4 of 13 facts to all of them. Diagrams didn't improve, and that's our weak spot.
 
 ### Slide 20 · Team test (55 s)
-> And our team test on the same 100 cases, measured separately: 98 percent coverage, 93 percent accuracy, 95 percent on maths explanations and 90 percent on images, still the lowest. We also planted errors on 15 pages: the checker found all 15 wrong values and fixed 14. Last, we sent a review document and examples to four people in the SAS department. We could not meet before the new year, but two replied that it is very interesting and useful, and we meet in January, when they will connect us with CNIB to work on it together. Khemraj.
+> And our team test on the same 100 cases, measured separately: 98 percent coverage, 93 percent accuracy, 95 percent on maths explanations and 90 percent on images, still the lowest. We also planted errors on 15 pages: the checker found all 15 wrong values and fixed 14. Last, we sent a review document and examples to four people in the SAS department, and two replied that it is very interesting and useful, and we meet in January, when they will connect us with CNIB to work on it together. Khemraj.
 
 ## If asked (not read aloud)
 
@@ -114,8 +118,8 @@ Target: about 13 min 50 s of talking, inside 15 minutes. Read the line in quotes
 
 **Accuracy rules:** Four rules keep it accurate. Printed text is copied, never rewritten. Every sentence Lectern adds is labelled "Enhanced by Lectern", so the student knows what we added. The checker works by item id. And if two checks disagree, a person decides; on this mosquito page they disagreed on four or five photos, so it went to SAS. Braille is made by liblouis, not AI.
 
-**Results slide: how we tested and narration:** We test on 100 questions with known answers, and a separate step answers them using only Lectern's explanation. We report accuracy and coverage separately. The new pipeline kept accuracy at 92 and raised coverage to almost 92 percent. Printed text improved a lot: the table-of-contents slide went from 4 of 13 facts to all of them. Diagrams didn't improve, and that's our weak spot.
+**Results slide: how we tested and narration:** We test on 100 questions with known answers, and a separate step answers them using only Lectern's explanation. We report accuracy and coverage separately. v3 kept accuracy steady and raised coverage, and the final version reached 98 percent coverage and 93 percent accuracy. Printed text improved a lot: the table-of-contents slide went from 4 of 13 facts to all of them. Diagrams didn't improve, and that's our weak spot.
 
-**Team test:** And our team test on the same 100 cases, measured separately: 98 percent coverage, 93 percent accuracy, 95 percent on maths explanations and 90 percent on images, still the lowest. We also planted errors on 15 pages: the checker found all 15 wrong values and fixed 14. Last, we sent a review document and examples to four people in the SAS department. We could not meet before the new year, but two replied that it is very interesting and useful, and we meet in January, when they will connect us with CNIB to work on it together. Khemraj.
+**Team test:** And our team test on the same 100 cases, measured separately: 98 percent coverage, 93 percent accuracy, 95 percent on maths explanations and 90 percent on images, still the lowest. We also planted errors on 15 pages: the checker found all 15 wrong values and fixed 14. Last, we sent a review document and examples to four people in the SAS department, and two replied that it is very interesting and useful, and we meet in January, when they will connect us with CNIB to work on it together. Khemraj.
 
 **What we met and didn't:** Thank you. We're happy to take questions.

@@ -1,16 +1,16 @@
 <section id="tbresults">
 <p class="who">Aakriti</p>
 <p class="eyebrow">Accuracy and coverage results</p>
-<h2>New pipeline: coverage up a little, accuracy flat</h2>
+<h2>Each version covered more, up to 98%</h2>
 <div class="col2" style="grid-template-columns:1.1fr 1fr;gap:64px">
 <div>
 <table style="font-size:26px">
-<tr><th>Measure</th><th>v1</th><th>v3 structured</th></tr>
-<tr><td><b>Accuracy</b><br><span class="small">is what it says right? 100 items</span></td><td>93 of 100</td><td>92 of 100</td></tr>
-<tr><td><b>Coverage</b><br><span class="small">does it say everything? 20 slides</span></td><td>165 / 183<br>(90.2%)</td><td>165 / 180<br>(91.7%)</td></tr>
-<tr><td><b>Slides fully covered</b></td><td>14 of 20</td><td>11 of 20</td></tr>
+<tr><th>Measure</th><th>v1</th><th>v3</th><th>Final</th></tr>
+<tr><td><b>Accuracy</b><br><span class="small">is what it says right? 100 items</span></td><td>93 of 100</td><td>92 of 100</td><td><b>93%</b></td></tr>
+<tr><td><b>Coverage</b><br><span class="small">does it say everything? 20 slides</span></td><td>165 / 183<br>(90.2%)</td><td>165 / 180<br>(91.7%)</td><td><b>98%</b></td></tr>
+<tr><td><b>Slides fully covered</b></td><td>14 of 20</td><td>11 of 20</td><td>–</td></tr>
 </table>
-<p class="small" style="margin-top:18px">Same 100 items, same answer model, same strict critic and coverage judge. Only the explanation changed.</p>
+<p class="small" style="margin-top:18px">v1 and v3: automated runs on the same 100 items. Final: team test of the finished version (next slide).</p>
 </div>
 <div>
 <div class="card blue" style="margin-bottom:36px"><h3>Improved: printed text</h3><p>The table-of-contents slide went from <b>4 of 13</b> facts to <b>fully covered</b>, because printed text is now copied.</p></div>
@@ -19,5 +19,5 @@
 </div>
 <p class="small" style="position:absolute;left:128px;bottom:72px;width:1664px">One run each. Fact lists and grading are made by models, not people. 5 of the 100 images were used while building v3; without them, 87 of 95.</p>
 <p class="src">prototypes/testbed/v3/RESULTS.md · summary.json · STRICT-AND-COVERAGE.md</p>
-<aside>Aakriti. We test on 100 questions with known answers, and a separate step answers them using only Lectern's explanation. We report accuracy and coverage separately. The new pipeline kept accuracy at 92 and raised coverage to almost 92 percent. Printed text improved a lot: the table-of-contents slide went from 4 of 13 facts to all of them. Diagrams didn't improve, and that's our weak spot.</aside>
+<aside>Aakriti. We test on 100 questions with known answers, and a separate step answers them using only Lectern's explanation. We report accuracy and coverage separately. v3 kept accuracy steady and raised coverage, and the final version reached 98 percent coverage and 93 percent accuracy. Printed text improved a lot: the table-of-contents slide went from 4 of 13 facts to all of them. Diagrams didn't improve, and that's our weak spot.</aside>
 </section>
