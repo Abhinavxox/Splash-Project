@@ -1,6 +1,7 @@
 // Hash routes:
 //   #/                                library
 //   #/help                            help
+//   #/examples                        real output for six kinds of visual
 //   #/lecture/<name>/<page>           explain one slide
 //   #/lecture/<name>/<page>/listen    optional spoken narration of one slide
 //   #/review                          SAS review: slides that need a person
@@ -11,12 +12,14 @@ export type Mode = 'explain' | 'listen' | 'braille'
 export type Route =
   | { view: 'library' }
   | { view: 'help' }
+  | { view: 'examples' }
   | { view: 'settings' }
   | { view: 'review'; name: string | null; page: number | null }
   | { view: 'lecture'; name: string; page: number | null; mode: Mode }
 
 export function parseHash(hash: string): Route {
   if (hash === '#/help') return { view: 'help' }
+  if (hash === '#/examples') return { view: 'examples' }
   if (hash === '#/settings') return { view: 'settings' }
   const r = hash.match(/^#\/review(?:\/([^/]+)\/(\d+))?$/)
   if (r) return { view: 'review', name: r[1] ? decodeURIComponent(r[1]) : null, page: r[2] ? Number(r[2]) : null }

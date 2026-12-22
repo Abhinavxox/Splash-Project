@@ -40,6 +40,7 @@ export function ListenPanel({ lecture, slide, onSlide }: Props) {
     a.play().then(() => setPlaying(true)).catch(() => setMsg('The audio could not be played.'))
   }
 
+  // The browser fires "pause" just before "ended"; that pause is ignored, so the next line plays on.
   function ended() {
     if (current < lines.length - 1) setCurrent(current + 1)
     else { setPlaying(false); setCurrent(0) }
@@ -99,7 +100,7 @@ export function ListenPanel({ lecture, slide, onSlide }: Props) {
           <section aria-labelledby={`player-${slide.page}`} className="player">
             <h3 id={`player-${slide.page}`}>Player</h3>
             {/* no autoplay, no controls attribute: our own buttons are keyboard and screen reader friendly */}
-            <audio ref={audio} preload="none" onEnded={ended} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />
+            <audio ref={audio} preload="none" onEnded={ended} onPause={(e) => { if (!e.currentTarget.ended) setPlaying(false) }} onPlay={() => setPlaying(true)} />
             <div className="row">
               <button type="button" onClick={toggle}>{playing ? 'Pause narration' : 'Play narration'}</button>
               <button type="button" className="secondary-btn" disabled={current === 0} onClick={() => setCurrent(current - 1)}>Previous line</button>

@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import axe from 'axe-core'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -133,6 +133,19 @@ describe('Listen (R4)', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: 'Pause narration' })).toBeInTheDocument())
     await userEvent.click(screen.getByRole('button', { name: 'Pause narration' }))
     expect(pause).toHaveBeenCalled()
+  })
+
+  it('goes on to the next line by itself when a line ends', async () => {
+    const { container } = render(<ListenPanel lecture="l" slide={{ ...base, narration }} onSlide={() => {}} />)
+    await userEvent.click(screen.getByRole('button', { name: 'Play narration' }))
+    const a = container.querySelector('audio')!
+    Object.defineProperty(a, 'ended', { value: true, configurable: true })
+    fireEvent.pause(a)
+    fireEvent.ended(a)
+    Object.defineProperty(a, 'ended', { value: false, configurable: true })
+    await waitFor(() => expect(play).toHaveBeenCalledTimes(2))
+    expect(screen.getByText(/Line 2 of/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Pause narration' })).toBeInTheDocument()
   })
 
   it('speed runs from 0.75x to 3x and is applied to the audio', async () => {
