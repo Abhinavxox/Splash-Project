@@ -466,6 +466,33 @@ def report_for_app(page_no, chk, cov, n_items):
 
 # ---------------------------------------------------------------- 6. Narration from the same items
 
+_GREEK = "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi pi rho sigma tau phi chi psi omega".split()
+
+
+def speak_inline_math(t):
+    """Printed paragraphs keep MinerU's inline LaTeX (h_{\\theta}(x)); narration says it in words instead."""
+    import re
+    if "\\" not in t and "_{" not in t and "^{" not in t:
+        return t
+    t = re.sub(r"\\(?:mathrm|mathbf|mathit|text|operatorname)\s*\{([^{}]*)\}", r"\1", t)
+    for g in _GREEK:
+        t = re.sub(rf"\\{g}\b", g, t)
+        t = re.sub(rf"\\{g.capitalize()}\b", "capital " + g, t)
+    words = {r"\\in": " in ", r"\\leq": " at most ", r"\\geq": " at least ", r"\\neq": " not equal to ", r"\\cdot": " times ",
+             r"\\times": " times ", r"\\sum": " the sum of ", r"\\log": " log ", r"\\exp": " exp ", r"\\infty": " infinity "}
+    for k, v in words.items():
+        t = re.sub(k + r"\b", v, t)
+    t = re.sub(r"\^\s*\{?\s*T\s*\}?(?![a-z])", " transpose ", t)
+    t = re.sub(r"_\s*\{([^{}]*)\}", r" sub \1 ", t)
+    t = re.sub(r"_\s*(\w)", r" sub \1 ", t)
+    t = re.sub(r"\^\s*\{([^{}]*)\}", r" to the \1 ", t)
+    t = re.sub(r"\^\s*(\w)", r" to the \1 ", t)
+    for _ in range(3):
+        t = re.sub(r"\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}", r" \1 over \2 ", t)
+    t = t.replace("\\", " ").replace("{", "").replace("}", "")
+    return re.sub(r"\s{2,}", " ", t).strip()
+
+
 def narration_lines(items):
     lines, in_lectern = [], False
     for it in visible(items):
@@ -478,7 +505,7 @@ def narration_lines(items):
             lines.append(("Enhanced by Lectern. " if not in_lectern else "") + t)
             in_lectern = True
         else:
-            lines.append(t)
+            lines.append(speak_inline_math(t))
             in_lectern = False
     return lines
 

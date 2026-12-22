@@ -8,12 +8,17 @@ import { ListenPanel } from './ListenPanel'
 interface Example { lecture: string; page: number; kind: string; typical: string }
 
 const EXAMPLES: Example[] = [
-  { lecture: 'lecture2', page: 23, kind: 'Lecture slide with numbers', typical: 'A slide showing two small image matrices and their difference.' },
-  { lecture: 'examples', page: 1, kind: 'Food web (science diagram)', typical: 'A food web diagram of pond plants and animals.' },
-  { lecture: 'examples', page: 2, kind: 'Life cycle with photos', typical: 'Four photos of a mosquito life cycle, labelled A to D.' },
-  { lecture: 'examples', page: 3, kind: 'Line chart', typical: 'A line chart of a poverty rate from 2000 to 2019.' },
-  { lecture: 'examples', page: 4, kind: 'Bar chart', typical: 'A bar chart comparing CO2 emissions of different kinds of transport.' },
-  { lecture: 'examples', page: 5, kind: 'Equation', typical: 'A physics equation.' },
+  { lecture: 'lecture2', page: 23, kind: 'Lecture slide with a worked example', typical: 'A slide showing two small image matrices and their difference.' },
+  { lecture: 'gallery', page: 1, kind: 'Food web (science diagram)', typical: 'A food web diagram of pond plants and animals.' },
+  { lecture: 'gallery', page: 2, kind: 'Life cycle with photos', typical: 'Four photos of a mosquito life cycle, labelled A to D.' },
+  { lecture: 'gallery', page: 3, kind: 'Line chart', typical: 'A line chart of a poverty rate from 2000 to 2019.' },
+  { lecture: 'gallery', page: 4, kind: 'Bar chart', typical: 'A bar chart comparing CO2 emissions of different kinds of transport.' },
+  { lecture: 'gallery', page: 6, kind: 'Pie chart', typical: 'A pie chart of household spending.' },
+  { lecture: 'gallery', page: 5, kind: 'Equation', typical: 'A physics equation.' },
+  { lecture: 'gallery', page: 7, kind: 'Data-flow diagram (machine learning)', typical: 'A diagram of a linear classifier.' },
+  { lecture: 'gallery', page: 8, kind: 'Geometry diagram (computer vision)', typical: 'A pinhole camera diagram with similar triangles.' },
+  { lecture: 'gallery', page: 9, kind: 'Algorithm step (sorting)', typical: 'A screenshot of a quicksort animation.' },
+  { lecture: 'gallery', page: 10, kind: 'Textbook page with formulas', typical: 'A page of text about logistic regression.' },
 ]
 
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length
@@ -29,10 +34,10 @@ export function Examples() {
   const [error, setError] = useState('')
   const [mode, setMode] = useState<'understand' | 'layout'>('understand')
   // The five picture examples were run twice through the structured pipeline, once in each explain mode.
-  const nameFor = (ex: Example) => (ex.lecture === 'examples' ? `examples-${mode}` : ex.lecture)
+  const nameFor = (ex: Example) => (ex.lecture === 'gallery' ? `gallery-${mode}` : ex.lecture)
 
   useEffect(() => {
-    const names = [...new Set(EXAMPLES.flatMap((e) => e.lecture === 'examples' ? ['examples-understand', 'examples-layout'] : [e.lecture]))]
+    const names = [...new Set(EXAMPLES.flatMap((e) => e.lecture === 'gallery' ? ['gallery-understand', 'gallery-layout'] : [e.lecture]))]
     Promise.all(names.map((n) => api.lecture(n)))
       .then((ls) => setLectures(Object.fromEntries(ls.map((l) => [l.name, l]))))
       .catch((e) => setError((e as Error).message))
@@ -41,7 +46,7 @@ export function Examples() {
   return (
     <article className="examples">
       <h1>Examples: what Lectern says about a picture</h1>
-      <p className="lead">Six real visuals, each run through Lectern. For each one you can compare a usual one-line
+      <p className="lead">Eleven real visuals of different kinds, each run through Lectern in both ways of explaining. For each one you can compare a usual one-line
         description with Lectern’s explanation, see the accuracy check, play the narration and read the braille.</p>
 
       <h2>A one-line description and Lectern, side by side</h2>

@@ -145,8 +145,18 @@ def lecture(out_root, name, mathml=build_html.latex_to_mathml):
         slides.append({"page": page, "title": info.get("title") or f"Slide {page}",
                        "text": info.get("text", ""), "description": desc,
                        "image": f"/files/{name}/images/page-{page:03d}.png", **slide_state(d, page, name)})
+    chapters = []
+    if (d / "plan.json").exists():  # the chapters the upload was split into, for the slide list
+        try:
+            done = {s["page"] for s in slides}
+            for sec in json.loads((d / "plan.json").read_text()).get("sections", []):
+                pages = [p for p in sec.get("pages", []) if p in done]
+                if pages:
+                    chapters.append({"title": sec.get("title", ""), "pages": pages})
+        except (json.JSONDecodeError, KeyError, TypeError):
+            chapters = []
     return {"name": name, "title": pretty(d), "slides": slides, "braille": braille_info(d, name),
-            "source": source_info(d)}
+            "source": source_info(d), "chapters": chapters}
 
 
 def review_items(out_root):

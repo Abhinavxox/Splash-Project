@@ -81,15 +81,19 @@ export function LectureView({ name, page, mode, settings, onNavigate, onBack }: 
           <nav className="slides-nav" aria-label="Slides">
             <h2 className="nav-h">Slides</h2>
             <ol>
-              {slides.map((s) => (
+              {slides.map((s) => {
+                const ch = (lecture.chapters?.length ?? 0) > 1 ? lecture.chapters!.find((c) => c.pages[0] === s.page) : undefined
+                return (
                 <li key={s.page}>
+                  {ch && <p className="chapter-h">{ch.title}</p>}
                   <a href={lectureHash(name, s.page, slideMode)} aria-current={current.page === s.page ? 'page' : undefined}
                     onClick={(e) => { e.preventDefault(); go(s.page, slideMode) }}>
                     <span className="num">{s.page}</span> {s.title}
                     {s.needs_review && <span className="badge"> · needs a person</span>}
                   </a>
                 </li>
-              ))}
+                )
+              })}
             </ol>
           </nav>
         )}

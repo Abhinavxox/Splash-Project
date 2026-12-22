@@ -42,7 +42,8 @@ export interface JobState { status: 'running' | 'done' | 'partly' | 'failed' | '
 export interface BrailleCheck { page: string; numbers: string; numbers_lost: string; words: string; words_lost: string }
 export interface BrailleInfo { brf: string; preview: string; graphics: string[]; check: BrailleCheck[] }
 export interface LectureSummary { name: string; title: string; slides: number; braille: boolean; kind?: string; checked?: number; narrated?: number; needs_review?: number }
-export interface Lecture { name: string; title: string; slides: Slide[]; braille: BrailleInfo | null; source?: { kind: string; url?: string } }
+export interface Chapter { title: string; pages: number[] }
+export interface Lecture { name: string; title: string; slides: Slide[]; braille: BrailleInfo | null; source?: { kind: string; url?: string }; chapters?: Chapter[] }
 
 // The hosted server asks for an access code before anything that spends AI money.
 const CODE_KEY = 'lectern-access-code'

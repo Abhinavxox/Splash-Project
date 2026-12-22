@@ -334,3 +334,5 @@ select { appearance: none; -webkit-appearance: none; line-height: 1.3; padding: 
 .mode-pick label { display: flex; gap: 0.4rem; align-items: center; }
 .example-lectern .lectern-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent, #2563eb); margin-right: 0.3rem; }
 .example-lectern .from-page { opacity: 0.85; }
+
+.slides-nav .chapter-h { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent, #2563eb); margin: 0.9rem 0 0.2rem; }
