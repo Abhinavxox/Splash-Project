@@ -218,6 +218,12 @@ def _iou(a, b):
     return inter / u if u else 0.0
 
 
+def _sentence(t):
+    """A spoken formula as a plain sentence: capital first letter, full stop. No labels such as "In words:"."""
+    t = t.strip()
+    return (t[0].upper() + t[1:] + ("" if t.endswith((".", "?", "!")) else ".")) if t else t
+
+
 def _visual_text(v):
     parts = [v.get("overview", "")] + list(v.get("details") or []) + [v.get("relationships", "")]
     return " ".join(p.strip() for p in parts if p and p.strip())
@@ -238,9 +244,9 @@ def merge(page_no, printed, visuals):
             if s > score:
                 best, score = it, s
         is_eq = best is not None and best["kind"] == "equation" and score > 0.1
-        texts = ([f"In words: {v['spoken']}"] if v.get("spoken") else []) if is_eq else \
+        texts = ([_sentence(v['spoken'])] if v.get("spoken") else []) if is_eq else \
             [v.get("overview", "")] + list(v.get("details") or []) + [v.get("relationships", "")] + \
-            ([f"In words: {v['spoken']}"] if v.get("spoken") else [])
+            ([_sentence(v['spoken'])] if v.get("spoken") else [])
         lec = [{"id": f"p{page_no}-g{k + 1}-{j + 1}", "source": "lectern", "kind": "explanation", "visual": v.get("kind", ""),
                 "text": t.strip(), "box": vb, "from": "gemini"} for j, t in enumerate(x for x in texts if x and x.strip())]
         if best is not None and score > 0.05:

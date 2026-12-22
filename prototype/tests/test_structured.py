@@ -47,7 +47,7 @@ class TestStructured(unittest.TestCase):
         self.assertEqual([i["text"] for i in merged if i["source"] == "lectern"][:3],
                          ["A bar chart of prices.", "NFL: 92.98", "NFL is highest."])
         eq = next(k for k, i in enumerate(merged) if i["kind"] == "equation")
-        self.assertEqual(merged[eq + 1]["text"], "In words: a squared plus b squared equals c squared")
+        self.assertEqual(merged[eq + 1]["text"], "A squared plus b squared equals c squared.")
         self.assertNotIn(("slide", "figure"), kinds)
 
     def test_checker_fixes_by_id_and_adds_missing(self):
