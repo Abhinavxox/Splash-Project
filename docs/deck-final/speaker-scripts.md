@@ -1,6 +1,6 @@
 # Speaker scripts · SPLASH Group 5 · Lectern
 
-Target: about 13 min 35 s of talking, inside 15 minutes. Read the line in quotes; stage directions are in brackets. The last word of each part names the next speaker.
+Target: about 13 min 50 s of talking, inside 15 minutes. Read the line in quotes; stage directions are in brackets. The last word of each part names the next speaker.
 
 | # | Slide | Speaker | Time |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Target: about 13 min 35 s of talking, inside 15 minutes. Read the line in quotes
 | 17 | How we keep it accurate | Abhinav | 35 s |
 | 18 | Demo | Abhinav | 150 s |
 | 19 | Results | Aakriti | 40 s |
-| 20 | Team test | Aakriti | 40 s |
+| 20 | Team test | Aakriti | 55 s |
 | 21 | Cost | Khemraj | 30 s |
 | 22 | Limitations and lessons | Khemraj | 35 s |
 | 23 | Questions | Abhinav | 10 s |
@@ -91,7 +91,7 @@ Target: about 13 min 35 s of talking, inside 15 minutes. Read the line in quotes
 > Our limits: we haven't tested with a large group of blind students, it's a tool to help SAS, not the whole solution, and maths braille is UEB, not Nemeth. What we'd do differently: recruit users in week one, log hours daily, use fixed sprints, set the test set first, and integrate early. Abhinav.
 
 
-## Aakriti · 165 s, 5 slides
+## Aakriti · 180 s, 5 slides
 
 ### Slide 8 · Stakeholders (25 s)
 > SAS staff are our main user, because they adopt it. Blind and low vision students are the reason it exists. The university would pay, since it already has to provide accessible material. Instructors supply the slides and should have no extra work.
