@@ -1,14 +1,22 @@
 <section id="existing">
 <p class="eyebrow">What already exists</p>
 <h2>Text to braille is solved. Explaining the visuals is not.</h2>
-<table style="font-size:24px">
+<style>#existing h2{font-size:58px;margin-bottom:32px}#existing td,#existing th{padding:7px 12px;line-height:1.25}#existing td:first-child{width:30%}#existing td:nth-child(2){width:36%}</style>
+<table style="font-size:21px">
 <tr><th>Tool</th><th>What it does</th><th>What it doesn’t do</th></tr>
+<tr><td colspan="3" style="color:var(--accent);font-weight:600;padding-top:10px;padding-bottom:4px">Braille and description</td></tr>
 <tr><td>Duxbury DBT, BrailleBlaster</td><td>Turns a book’s text into braille for embossers</td><td>Images are skipped or need a hand-written description</td></tr>
 <tr><td>liblouis, RoboBraille</td><td>Free text-to-braille translation (Lectern uses liblouis)</td><td>Only translates what is already written as text</td></tr>
 <tr><td>MathCAT, Equatio</td><td>Math to braille or speech</td><td>Needs the math as text, not as a picture</td></tr>
 <tr><td>Seeing AI, Be My AI, auto alt text</td><td>Short AI description of an image</td><td>One or two sentences; not checked; no meaning of the data</td></tr>
 <tr><td>Tactile graphics (swell paper, Tiger)</td><td>Raised-line diagrams</td><td>Made by hand by trained staff, one at a time</td></tr>
+<tr><td colspan="3" style="color:var(--accent);font-weight:600;padding-top:10px;padding-bottom:4px">Reading the document</td></tr>
+<tr><td>Datalab (Marker, Surya)</td><td>Commercial PDF-to-text and OCR service</td><td>Reads what is printed; does not explain the visuals</td></tr>
+<tr><td>MinerU</td><td>Open-source PDF parser: text, tables, equations (Lectern uses it)</td><td>Reads what is printed; does not explain the visuals</td></tr>
+<tr><td>Mathpix</td><td>PDF or image to LaTeX and MathML</td><td>Exports big tables as images; someone has to run it</td></tr>
+<tr><td>Adobe auto-tag, Equidox, CommonLook</td><td>Add tags to PDFs for screen readers</td><td>No meaningful alt text; a person reviews tables and order</td></tr>
 </table>
-<p class="body" style="margin-top:36px"><b>Lectern’s place:</b> explain each visual in words, check every claim against the page, then hand that text to braille, narration and SAS.</p>
-<aside>Lectern uses the same braille engine as these tools. The gap is the visuals: today SAS describes them by hand.</aside>
+<p class="body" style="margin-top:22px;font-size:26px"><b>Lectern’s place:</b> explain each visual in words, check every claim against the page, then hand that text to braille, narration and SAS.</p>
+<p class="src">docs/assistive-tech-and-scope.md · research/candidates/07-current-solutions.md · docs/defense-stress-test.md</p>
+<aside>Shrijana. Turning text into braille is solved: tools like Duxbury and liblouis do it, and we use liblouis. Document readers like Datalab and MinerU read what's printed, and we use MinerU. What none of them do is explain a visual and check it. That's Lectern's place: explain each visual, check it against the page, then hand it to braille, narration and support staff.</aside>
 </section>

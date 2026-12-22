@@ -1,0 +1,21 @@
+<section id="keep">
+<p class="who">Abhinav</p>
+<p class="eyebrow">System design</p>
+<h2>How we keep it accurate</h2>
+<div class="grid2x2" style="gap:36px 64px">
+<div class="step"><div class="dot">1</div><div class="mini"><h3>Printed text is copied, not rewritten</h3><p>Titles, lists, tables and equations come from MinerU as printed. A model never paraphrases them.</p></div></div>
+<div class="step"><div class="dot">2</div><div class="mini"><h3>Every Lectern sentence is labelled</h3><p>Each item says where it came from: the slide, or Lectern. Lectern’s are read after “Enhanced by Lectern”.</p></div></div>
+<div class="step"><div class="dot">3</div><div class="mini"><h3>The checker works by item id</h3><p>It lists every fact on the page, says which item covers it, and returns fixes by id. A second pass checks only what changed. No printed block may go missing.</p></div></div>
+<div class="step"><div class="dot blue">4</div><div class="mini"><h3>If the two passes disagree, a person decides</h3><p>The page is flagged for SAS instead of guessing.</p></div></div>
+</div>
+<div class="col2" style="margin-top:48px;gap:40px">
+<div class="box">
+<p><b>Real example: a mosquito life-cycle page.</b> First checker pass: “4 circular photos”. Second pass: “5 circular images, not 4.” The passes disagreed, so the page was flagged for a person.</p>
+</div>
+<div class="box">
+<p><b>Braille is made by liblouis, not Gemini.</b> liblouis, the open-source braille translator, turns the checked text into Unified English Braille grade 2; formulas are in UEB, not Nemeth. Each file is translated back to print to check every word and number survived: <b>832 of 832 words, 90 of 90 numbers</b> on the Understand examples.</p>
+</div>
+</div>
+<p class="src">prototype/structured.py · prototype/out/examples-v2/checks/page-002.json · prototype/braille.py on prototype/out/examples-understand</p>
+<aside>Abhinav. Four rules keep it accurate. Printed text is copied, never rewritten. Every sentence Lectern adds is labelled "Enhanced by Lectern", so the student knows what we added. The checker works by item id. And if two checks disagree, a person decides; on this mosquito page they disagreed on four or five photos, so it went to SAS. Braille is made by liblouis, not AI.</aside>
+</section>

@@ -1,20 +1,26 @@
 <section id="lifecycle">
 <p class="who">Abhinav</p>
 <p class="eyebrow">Engineering process</p>
-<h2 style="margin-bottom:32px">Iterative, paced by the expert reviews</h2>
-<table style="font-size:22px">
-<tr><th>Phase</th><th>Weeks</th><th>What we did</th><th>Artifact</th><th>Decision</th></tr>
-<tr><td>Problem discovery</td><td>3–5</td><td>116 papers, outreach, SAS interview, ER1</td><td>Reading notes, interview</td><td>Problem is real; SAS first</td></tr>
-<tr><td>Requirements</td><td>6</td><td>Scope with the SAS advisor, ER2</td><td>R1–R4, N1 with tests</td><td>Accuracy first; books out</td></tr>
-<tr><td>Design</td><td>7</td><td>Choices, architecture, cost model, ER3</td><td>Design decisions table</td><td>Web app, AI + SAS check</td></tr>
-<tr><td>Prototypes</td><td>8–9</td><td>P-A to P-D, each measured</td><td>DESIGN.md + output PDF each</td><td>Keep all four; fix narration</td></tr>
-<tr><td>Integrate, deploy, test</td><td>10</td><td>Full app, Vercel, test bed v1</td><td>Live site, RESULTS.md</td><td>Loop barely helps</td></tr>
-<tr><td>Fix root causes</td><td>11</td><td>Stricter checker; same frozen set</td><td>Test protocol, week 11 log</td><td>Still 93 of 100 under strict grading</td></tr>
-</table>
-<div class="col2" style="grid-template-columns:1fr 1fr;gap:28px;margin-top:22px">
-<div class="box" style="padding:16px 22px"><p style="font-size:22px"><b>What the timeline shows:</b> work came in bursts before each review (Oct 25–29, Nov 13–16), not weekly sprints. 57 of 100 commits are from Dec 16–20.</p></div>
-<div class="box" style="padding:16px 22px"><p style="font-size:22px"><b>What we learned:</b> we called it agile, but had no fixed sprint or daily log until week 10. The weekly log was rebuilt in December from git and emails.</p></div>
+<h2 style="margin-bottom:48px">Iterative, paced by the expert reviews</h2>
+<div class="flow" style="margin-bottom:40px">
+<div class="node">Research<p class="small">papers, SAS interview, students</p></div>
+<div class="arrow">→</div>
+<div class="node">Plan<p class="small">scope and first users</p></div>
+<div class="arrow">→</div>
+<div class="node blue">Finalize requirements<p class="small">full coverage, accuracy, braille, voice</p></div>
 </div>
-<p class="src">git log (commit dates) · docs/decisions-log.md · docs/weekly-log/ (rebuilt Dec 16–19)</p>
-<aside>Abhinav. Be honest here: the method was iterative, with the expert reviews as our checkpoints, not a disciplined agile cadence. Show the commit dates if asked. Daily stand-ups and logging were planned for the last week (docs/final-plan-to-defense.md); only claim them if they really happened.</aside>
+<div style="border:2px dashed var(--accent);border-radius:16px;padding:28px 32px 32px">
+<p style="font-weight:700;color:var(--accent);margin-bottom:20px">Then, for each requirement: try options, measure, keep the best, repeat</p>
+<div class="flow">
+<div class="node">Inputs<p class="small">lecture PDFs, papers, YouTube</p></div>
+<div class="arrow">→</div>
+<div class="node">Narration<p class="small">a calm tutor voice</p></div>
+<div class="arrow">→</div>
+<div class="node">Models<p class="small">MinerU for printed text, Gemini for visuals</p></div>
+<div class="arrow">→</div>
+<div class="node warn">Checker<p class="small">every fact present, every fact right</p></div>
+</div>
+</div>
+<p class="src">docs/decisions-log.md · prototypes/ · prototypes/testbed/</p>
+<aside>Abhinav. Our process was iterative, paced by the expert reviews. We researched, planned, and finalized the requirements. Then we took them one at a time: inputs, narration, the models, and last the checker. For each one we tried options, measured them and kept the best.</aside>
 </section>

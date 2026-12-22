@@ -1,135 +1,121 @@
-# Lectern final defense: speaker scripts
+# Speaker scripts · SPLASH Group 5 · Lectern
 
-One section per person. Each slide has **what to say** (read it or put it in your own words) and **if asked** (short answers for Q&A). Say numbers exactly as written: every number here has a file behind it.
+Target: about 13 min 35 s of talking, inside 15 minutes. Read the line in quotes; stage directions are in brackets. The last word of each part names the next speaker.
 
-Order: Abhinav (1–2) → Shrijana (3–9) → Aakriti (10) → Khemraj (11) → Abhinav (12) → Shrijana (13) → Abhinav (14–18) → Aakriti (19–22) → Khemraj (23–25) → Aakriti (26) → Shrijana (27) → Khemraj, then Abhinav (28).
+| # | Slide | Speaker | Time |
+|---|---|---|---|
+| 1 | Lectern | Abhinav | 15 s |
+| 2 | The problem | Abhinav | 35 s |
+| 3 | How we found the problem | Shrijana | 30 s |
+| 4 | What our reading showed | Shrijana | 30 s |
+| 5 | What already exists | Shrijana | 35 s |
+| 6 | What we heard | Shrijana | 30 s |
+| 7 | The SAS advisor interview | Shrijana | 30 s |
+| 8 | Stakeholders | Aakriti | 25 s |
+| 9 | Who uses it | Aakriti | 30 s |
+| 10 | Requirements and scope | Aakriti | 30 s |
+| 11 | Constraints | Khemraj | 25 s |
+| 12 | Engineering process | Abhinav | 35 s |
+| 13 | Team | Abhinav | 15 s |
+| 14 | Design choices | Khemraj | 30 s |
+| 15 | Prototypes | Khemraj | 30 s |
+| 16 | System design | Abhinav | 50 s |
+| 17 | How we keep it accurate | Abhinav | 35 s |
+| 18 | Demo | Abhinav | 150 s |
+| 19 | Results | Aakriti | 40 s |
+| 20 | Team test | Aakriti | 40 s |
+| 21 | Cost | Khemraj | 30 s |
+| 22 | Limitations and lessons | Khemraj | 35 s |
+| 23 | Questions | Abhinav | 10 s |
 
----
+## Abhinav · 345 s, 8 slides
 
-## Abhinav Pandey (lead)
+### Slide 1 · Lectern (15 s)
+> Hi, we're SPLASH Group 5, and this is Lectern. I'm Abhinav, with Shrijana, Aakriti and Khemraj.
 
-### Slide 1 · Cover
-> Good morning. We are Lectern: Abhinav, Shrijana, Aakriti and Khemraj. Our project is about accessibility of learning materials: the diagrams, charts and formulas in lectures, explained for blind and low vision students, and explained accurately. Today we'll show how we found the problem, how we engineered the solution, what evidence we have, and what we learned.
+### Slide 2 · The problem (35 s)
+> Blind and low vision students can't get the meaning of diagrams, charts and formulas on their own. A screen reader skips a picture, or just says "image". In technical courses, the key information is often only in that picture. Today support staff describe each one by hand, and AI can help but gets details wrong. Lectern explains every visual and checks it, so staff can work faster and students get accurate access. Shrijana.
 
-### Slide 2 · The problem
-> Here is the whole project in three sentences. *(Read the statement on the slide slowly.)*
-> Four things make this hard. First, a screen reader reads text only: a diagram with no description is skipped or read as "image". Second, in technical courses the key information, the values, steps and formulas, is often only in the visual. Third, today support staff write those descriptions by hand. Fourth, AI can describe images, but it can get details wrong, and a blind student can't see the slide to catch it. That last point is why Lectern is accuracy first.
-> Shrijana will now tell you how we found this problem.
+### Slide 12 · Engineering process (35 s)
+> Our process was iterative, paced by the expert reviews. We researched, planned, and finalized the requirements. Then we took them one at a time: inputs, narration, the models, and last the checker. For each one we tried options, measured them and kept the best.
 
-**If asked "the visuals are no use to someone who has never seen them":** Lectern doesn't describe what it looks like; it gives the information the visual carries: the values, relationships and steps. The exam still tests what that diagram taught.
-**If asked "AI can already describe images":** Yes, and Lectern uses AI. But a blind student can't tell when it's wrong. We built the part that checks it, and we measured it.
+### Slide 13 · Team (15 s)
+> Quickly, who did what: I led and built the main pipeline, Shrijana led research and outreach, Khemraj the other inputs, and Aakriti the testing. Khemraj.
 
-### Slide 12 · Engineering process
-> We worked iteratively, not as one big build, because accuracy was the unknown: we couldn't know if it worked until we measured it. So every loop ended with evidence and a decision. Weeks 3 to 5 we discovered the problem. Week 6 we set requirements with the SAS advisor. Week 7 design. Weeks 8 and 9, four prototypes. Week 10 the full app and our test bed. Week 11 we fixed the root causes the test bed showed us. The expert reviews were our gates between phases.
+### Slide 16 · System design (50 s)
+> Here's the final system. A lecture is split into chapters. Then two things run at the same time: MinerU reads everything printed, with its position, and Gemini explains each visual. We merge them by position into one ordered list per page, each item with an id. A checker then lists every fact on the page, finds the item that covers it, and fixes wrong items by id. Narration and braille are made from that same checked list. MinerU runs on our GPU server and handles five documents at once.
 
-**If asked about the weekly log:** It was reconstructed in the last week from git history, emails and review feedback. We say that openly.
+### Slide 17 · How we keep it accurate (35 s)
+> Four rules keep it accurate. Printed text is copied, never rewritten. Every sentence Lectern adds is labelled "Enhanced by Lectern", so the student knows what we added. The checker works by item id. And if two checks disagree, a person decides; on this mosquito page they disagreed on four or five photos, so it went to SAS. Braille is made by liblouis, not AI.
 
-### Slide 14 · Design decisions
-> Every design choice has a reason and a rejected alternative. A web app, because a link works on any device with the student's own screen reader; we rejected an installed app. AI writes and SAS checks, because that removes the manual step but keeps a person to catch errors; we rejected both fully manual and fully automatic. A separate checker, because blind users can't see a wrong description. Braille as BRF, because embossers and the Monarch read it directly. And for video, frames plus captions, about four times cheaper than sending the whole video.
+### Slide 18 · Demo (150 s)
+> Let me show it live. (Open Examples.) Here's one picture explained two ways: Layout says what's drawn where, Understand says what it means; on the food web, trout eat shrimp. (Play the narration: Lectern's own words start with "Enhanced by Lectern".) (Open the braille.) (Open the 53-slide lecture: it was split into five chapters.) (Show one slide flagged for a person.) Aakriti.
 
-### Slide 15 · System design
-> This is how Lectern works, left to right. A lecture comes in as a PDF, a paper or a YouTube link. We split it into pages. Gemini describes each visual as structured text. Then the important step: every claim is checked against the slide, fixed and rechecked, and anything still unsure is flagged. SAS staff only review the flagged slides. The student gets three things: Explain, Listen and Braille.
+### Slide 23 · Questions (10 s)
+> Thank you. We're happy to take questions.
 
-### Slide 16 · Prototypes
-> In weeks 8 and 9 we built one prototype per risk, and measured each one. P-A turns a PDF into all outputs: every number survived the braille round trip. P-B handles papers, YouTube and math. P-C is the calm voice. P-D is the accuracy loop: it caught 9 of 9 errors we planted on purpose, with no false alarms. The prototypes also showed problems, for example the narration added positions that weren't in the description, and we fixed that.
 
-### Slide 17 · The core algorithm
-> This is the core algorithm. One: split the description into single claims: numbers, labels, relations, math. Two: a separate call looks at the slide image and judges each claim: supported, wrong, or can't tell. Three: rewrite only the wrong claims and check again, at most two rounds. Four: anything still unsure goes to SAS before a student sees it. In week 11 we made the checker stricter and cheaper: it caught 25 of 27 planted errors, with no false alarms, at half the cost.
+## Shrijana · 155 s, 5 slides
 
-### Slide 18 · Demo
-> Let me show it live on the example lecture. *(Open the live site.)*
-> 1. **Explain:** slide 23. First the check badge, "27 claims, all supported". Then the overview, and the parts by heading.
-> 2. **Listen:** press play. It never starts by itself. Change the speed.
-> 3. **Braille:** download the BRF file.
-> 4. **Review:** this is the SAS view. Check a slide and approve it.
-> That's the student's side and the support staff's side. Aakriti will now show how we tested whether it's right.
+### Slide 3 · How we found the problem (30 s)
+> We started from people, not a product. We asked what problems blind students face in their courses, then went two ways at once: we read 116 papers, about 29 each, and we wrote to about 14 support offices, organisations and students, and ran a survey.
 
-**If the network fails:** play the backup video.
-**If asked about uploads:** Uploading a new lecture works on our laptop server, not the live site, because it needs braille and PDF tools that Vercel can't run.
+### Slide 4 · What our reading showed (30 s)
+> The reading told us one thing clearly: the tools read text, but the lesson is often a picture. Students depend on support staff. AI helps, but people trust it even when it's wrong, and maths is its weakest area. And we found no study that tested this with blind students, so nobody has proven it yet, including us.
 
-### Slide 28 · Close (after Khemraj)
-> Our takeaway: we did good for the community under pressure, with limited time and resources. A blind student shouldn't have to wait for someone else to tell them what the lecture shows. Thank you. We're happy to take questions.
+### Slide 5 · What already exists (35 s)
+> Turning text into braille is solved: tools like Duxbury and liblouis do it, and we use liblouis. Document readers like Datalab and MinerU read what's printed, and we use MinerU. What none of them do is explain a visual and check it. That's Lectern's place: explain each visual, check it against the page, then hand it to braille, narration and support staff.
 
----
+### Slide 6 · What we heard (30 s)
+> Three sources gave one pattern. The SAS advisor said visuals are described by hand, one at a time, and maths is the hardest part. The ACB Students president said graphs and spatial maths are hard. Our survey student said it works only when the material is well prepared. So the barrier is the picture, and SAS became our first user.
 
-## Shrijana Karki
+### Slide 7 · The SAS advisor interview (30 s)
+> The advisor's points shaped the design. He said maths is the hard part, so formulas are kept exactly and read aloud properly. He said every student is different, so Lectern works with their own screen reader or braille. And he said don't rebuild what exists, so we reviewed existing tools first. Aakriti.
 
-### Slide 3 · How we found the problem
-> We started from people, not from a product. In week 3, Abhinav asked: what problems do blind students face in their courses? We spent a week researching, and the team chose it. In week 4 we worked two ways at once: we split the research four ways, and we contacted the people involved. In week 5 we had our expert review, the SAS advisor interview, a reply from the ACB Students president, and our survey responses.
 
-### Slide 4 · What our reading showed
-> We read 116 papers, about 29 each. Four things stood out. Course visuals are often not made accessible, in several countries. Students rely on screen readers, braille displays and the support office. AI helps, but people trust it too much, it makes things up, and math is its weakest area. And one finding is against us: no paper has tested braille, narration or lecture slides with blind students. So nobody has proven this works yet, including us.
+## Khemraj · 150 s, 5 slides
 
-**If asked about a number:** Each finding has a paper number; the notes are in docs/research/reading-notes/.
+### Slide 11 · Constraints (25 s)
+> Our constraints: about nine weeks, four students with other courses, almost no budget, and no braille hardware, so we check braille by translating it back to print. The biggest one was reaching blind users. Abhinav.
 
-### Slide 5 · What we heard
-> We heard the same thing from three sources. The SAS advisor told us visuals are described by hand, one request at a time, and that math, science and formulas are the hardest part. The ACB Students president told us graphs and spatial math are hard. And a blind student told us that usually SAS gives the description, and if there's a description field under the image, the screen reader reads that. The pattern: the barrier is the picture, and students rely on support staff to get past it. That's why SAS became our first user.
+### Slide 14 · Design choices (30 s)
+> Before coding we made five choices. A web app, so it works with the student's own screen reader. MinerU for printed text and Gemini only for visuals, instead of one model. A separate checker, because a blind student can't catch a wrong fact. AI writes and SAS checks. And braille as a standard BRF file.
 
-### Slide 6 · The SAS advisor interview
-> The advisor's points shaped our design. He said math is the hard part, so our math is spoken properly and tested on 20 equations. He said every student is different, so Lectern works with the student's own screen reader or braille; nothing new to learn. He warned us: don't build without the people who will use it, and don't rebuild what already exists. We took both seriously: we reviewed existing tools first, and we tested with a blind student.
+### Slide 15 · Prototypes (30 s)
+> We built one prototype per risk, and measured each one. PDF to braille kept every number. Other inputs: papers and YouTube, about 8 cents for an hour of video. The voice tutor. And the accuracy loop, which caught 9 of 9 planted errors. Abhinav.
 
-### Slide 7 · Our survey
-> Our survey page was built to work with screen readers, and answers went to a Google Sheet, with consent for using and quoting answers. We got few responses, and that is itself a finding: reaching blind users and support staff was our hardest constraint.
+### Slide 21 · Cost (30 s)
+> Time was our biggest cost: about 150 to 300 hours, roughly 4 to 7 thousand dollars at 25 dollars an hour. AI cost about 14 dollars in total. One 50-page lecture costs under 3 dollars to explain and check, about 5 with narration, and the university would pay.
 
-### Slide 8 · Stakeholders
-> SAS staff are our primary user: they adopt it. Blind and low vision students are the reason it exists. Parents and helpers can use it at home. Instructors supply the material, and we deliberately don't ask them to change anything. The university would pay. We also count ourselves as stakeholders, because our time and budget shaped the scope.
+### Slide 22 · Limitations and lessons (35 s)
+> Our limits: we haven't tested with a large group of blind students, it's a tool to help SAS, not the whole solution, and maths braille is UEB, not Nemeth. What we'd do differently: recruit users in week one, log hours daily, use fixed sprints, set the test set first, and integrate early. Abhinav.
 
-### Slide 9 · Who uses it, and how
-> SAS staff upload a lecture, see only the slides flagged "needs a person", correct and approve them, and send the student the link or the braille file. The student opens the link with their own screen reader, reads the explanation, listens, or reads the braille on the Monarch. A parent or helper can open the same link and go through it together.
 
-### Slide 13 · Managing people, time and money
-> Roles: Abhinav led the idea and decisions and built the main prototype. I kept the team moving, ran outreach and the survey, and built the voice prototype. Aakriti reviewed existing tools and owned the test numbers. Khemraj reviewed existing tools and built the YouTube and other-inputs prototype. We decided direction together, and the lead decided who did what and when. We used soft deadlines with a meeting right after, and if someone was late, we covered for each other.
+## Aakriti · 165 s, 5 slides
 
-### Slide 27 · What changed in our thinking
-> Four assumptions changed. We thought this was about saving instructors' time; it's about student access. We thought students were the main user; it's SAS first. We thought an AI checker would fix accuracy; it barely did, so we fixed the cause instead. And we thought blind users would be easy to reach; that was the hardest part. Next time: pick a problem whose users we can reach, log decisions every week from day one, and test with real users earlier.
+### Slide 8 · Stakeholders (25 s)
+> SAS staff are our main user, because they adopt it. Blind and low vision students are the reason it exists. The university would pay, since it already has to provide accessible material. Instructors supply the slides and should have no extra work.
 
----
+### Slide 9 · Who uses it (30 s)
+> Three users, three paths. SAS staff upload a lecture, see only the slides flagged for a person, approve them, and send the student a link or a braille file. The student opens it with their own screen reader, listens to the narration, or reads the braille on a Monarch. A parent or helper can open the same link.
 
-## Aakriti Mainali
+### Slide 10 · Requirements and scope (30 s)
+> Our requirements are short on purpose: full coverage and accuracy. Every fact on the page must be said, and every fact must be right. Then braille, a calm tutor voice, and lecture PDFs, papers and YouTube. Every requirement has a test. We left out books, exams and whiteboards on purpose. Khemraj.
 
-### Slide 10 · Requirements and scope
-> Our requirements are short on purpose: accuracy first. R1, explain visuals accurately. R2, braille for embossers and the Monarch. R3, a calm voice that explains like a tutor. R4, lecture PDFs, papers and YouTube. And N1: no wrong information. Look at the Test column: every requirement has a way to prove it. We left out books, exams and whiteboards on purpose. And we changed our goal from saving instructors' time to student access.
+### Slide 19 · Results (40 s)
+> We test on 100 questions with known answers, and a separate step answers them using only Lectern's explanation. We report accuracy and coverage separately. The new pipeline kept accuracy at 92 and raised coverage to almost 92 percent. Printed text improved a lot: the table-of-contents slide went from 4 of 13 facts to all of them. Diagrams didn't improve, and that's our weak spot.
 
-### Slide 19 · How we tested accuracy
-> We never grade Lectern by eye. We used 100 questions with known answers: 30 science diagrams, 30 charts, 20 equations and 20 real lecture slides. Lectern explains each visual, and a separate step answers the question using only Lectern's explanation. So if the explanation is wrong or missing something, the answer is wrong.
-> Grading has two steps: exact rules first, then a strict critic, a different AI model that sees only the question, the key and the answer. Its rules are on the slide: anything missing is wrong, one wrong detail is wrong, hedging is wrong, and if in doubt, it's wrong.
+### Slide 20 · Team test (40 s)
+> And our team test on the same 100 cases, measured separately: 98 percent coverage, 93 percent accuracy, 95 percent on maths explanations and 90 percent on images, still the lowest. We also planted errors on 15 pages: the checker found all 15 wrong values and fixed 14. Khemraj.
 
-**If asked whether the rules were changed after seeing results:** Yes, once, and we say so. The first strict run failed formulas for a missing comma at the end, which our rule already called formatting. We made that explicit and re-ran all 100. Both runs are in the repo.
+## If asked (not read aloud)
 
-### Slide 20 · Results
-> Under strict grading, Lectern was right 93 times out of 100. Most misses were on charts. Accuracy is whether what it says is right. Coverage is whether it says everything. On 20 real lecture slides, one model listed the facts on each slide from the image alone, and a second checked each one against Lectern's explanation: 165 of 183 facts were covered, and 14 slides were fully covered. The misses were on dense slides like a table of contents.
+**System design:** Here's the final system. A lecture is split into chapters. Then two things run at the same time: MinerU reads everything printed, with its position, and Gemini explains each visual. We merge them by position into one ordered list per page, each item with an id. A checker then lists every fact on the page, finds the item that covers it, and fixes wrong items by id. Narration and braille are made from that same checked list. MinerU runs on our GPU server and handles five documents at once.
 
-**If asked who judged coverage:** A model, not a person, in one run. That's a limit, and we say it.
+**Accuracy rules:** Four rules keep it accurate. Printed text is copied, never rewritten. Every sentence Lectern adds is labelled "Enhanced by Lectern", so the student knows what we added. The checker works by item id. And if two checks disagree, a person decides; on this mosquito page they disagreed on four or five photos, so it went to SAS. Braille is made by liblouis, not AI.
 
-### Slide 21 · How we tested the narration
-> The narration explains the data, not the picture. On slide 23 it says each cell is subtracted from the matching cell, and all 16 values add up to 456. That's what the numbers mean, not where things sit on the slide. To keep it honest, the script is written only from the checked explanation, every line is checked again, and any line that can't be confirmed is dropped. All 25 lines on the example slides were confirmed.
+**Results slide: how we tested and narration:** We test on 100 questions with known answers, and a separate step answers them using only Lectern's explanation. We report accuracy and coverage separately. The new pipeline kept accuracy at 92 and raised coverage to almost 92 percent. Printed text improved a lot: the table-of-contents slide went from 4 of 13 facts to all of them. Diagrams didn't improve, and that's our weak spot.
 
-### Slide 22 · Validation
-> We tested with one blind student, P1, using VoiceOver. With Lectern, P1 answered the image question correctly. With the PDF alone, P1 couldn't get the pictures and guessed. P1 rated understanding 4 out of 5 with Lectern, and 1 out of 5 with the PDF. P1 also taught us that the check badge isn't understood, and that they'd rather get it from SAS after it's checked.
-> We also ran an AI reviewer that compared the explanations with the slides. It found no wrong statements, but it missed what P1 noticed: slide 23 didn't say which pixels. That's why an AI check isn't enough on its own, and a person still reviews before release.
+**Team test:** And our team test on the same 100 cases, measured separately: 98 percent coverage, 93 percent accuracy, 95 percent on maths explanations and 90 percent on images, still the lowest. We also planted errors on 15 pages: the checker found all 15 wrong values and fixed 14. Khemraj.
 
-**If asked "is one student enough?":** No. It's one session, so we report what happened, not percentages.
-
-### Slide 26 · Course concepts
-> Each course concept has an artifact. Problem and stakeholder analysis: the interview and reading notes. Requirements: R1 to R4, traced to tests. Iterative prototyping: four prototypes. Design: the decisions table. Verification and validation: the test bed and 97 automated tests. Cost estimation: cost per lecture. *(If time: explain the test bed in more depth.)*
-
----
-
-## Khemraj Adhikari
-
-### Slide 11 · Constraints
-> These are the constraints we worked under. About nine weeks after we changed our idea, so we used short loops. Four students with other courses, so soft deadlines and covering for each other. No budget, so free hosting and capped AI spend: about $14.40 in total. No Monarch or embosser, so we check braille by translating it back to print. And privacy: a real deployment needs a paid key, and we store no student identity. The biggest constraint was reaching blind users, and that's the one we'd change if we started again.
-
-### Slide 23 · Cost
-> A 50-page lecture costs about 34 to 43 cents to describe. With the accuracy check, about $2.80, and with narration about $4.90. A one-hour YouTube lecture is about 8 cents. The check is the biggest cost: that is the price of accuracy first. The university would pay, because it already has to provide accessible material.
-
-### Slide 24 · Deployment
-> Today the live site runs on Vercel, with the example lecture bundled, including its checks, narration and braille. It redeploys on every push. Uploads run on our laptop, because they need PDF and braille tools Vercel can't run. To scale, we designed an AWS setup: storage, a queue and workers. For 500 lectures a month that's about $4 of AWS compute: the AI model is over 99% of the cost.
-
-### Slide 25 · Trade-offs and challenges
-> These are real challenges, and we kept them in. Reaching blind people: hardest part, only partly solved. Braille was dropping backslashes in formulas; our round-trip check found it and now 136 of 136 numbers survive. The accuracy loop barely helped, so we fixed the root cause instead of patching it. The narration added positions; now it narrates only from the checked text. And Vercel can't run braille tools, so uploads stay on the laptop for now.
-
-### Slide 28 · Met and unmet
-> What we met: all four requirements built, accuracy measured on 100 items, braille checked by round trip, cost measured per lecture, and a blind student understood a slide with Lectern that the PDF alone didn't give.
-> What we didn't: only one blind student has tested it, it hasn't been tried on a real Monarch, math braille isn't proper math braille code yet, and uploads run on our laptop only.
-> *(Hand to Abhinav.)*
+**What we met and didn't:** Thank you. We're happy to take questions.
