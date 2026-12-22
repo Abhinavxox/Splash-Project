@@ -26,7 +26,8 @@ def fake_llm(replies):
 
     def llm(system, text, schema=None, image=None):
         calls.append(text)
-        return replies[len(calls) - 1], {"input_tokens": 1, "output_tokens": 1}
+        r = replies[0] if len(calls) <= 2 else replies[1]  # first pass is two calls (coverage, accuracy)
+        return r, {"input_tokens": 1, "output_tokens": 1}
     llm.calls = calls
     return llm
 
@@ -62,7 +63,7 @@ class TestStructured(unittest.TestCase):
         self.assertIn("NFL: 92.98 dollars", texts)
         self.assertEqual(texts[texts.index("NFL: 92.98 dollars") + 1], "MLB: 31")
         self.assertEqual(rep["still_wrong"], [])
-        self.assertEqual(len(llm.calls), 2)  # second pass checks only the two changed items
+        self.assertEqual(len(llm.calls), 3)  # coverage + accuracy, then a second pass on the two changed items
 
     def test_coverage_flags_a_lost_printed_line(self):
         printed = S.mineru_items(7, PAGE)
@@ -79,6 +80,15 @@ class TestStructured(unittest.TestCase):
         desc = S.description_for_app(merged, True)
         paras = [t for _, t in braille.slide_paragraphs(7, desc)]
         self.assertIn("Enhanced by Lectern:", paras)
+
+
+    def test_labels_inside_a_chart_are_not_read_on_their_own(self):
+        page = {"page_size": [1000, 1000], "para_blocks": PAGE["para_blocks"][:1] + [
+            {"type": "text", "index": 1, "bbox": [150, 300, 200, 320], "lines": [{"spans": [{"content": "80%"}]}]}]}
+        merged = S.merge(7, S.mineru_items(7, page), VISUALS[:1])
+        self.assertEqual([i["kind"] for i in merged if i["text"] == "80%"], ["figure_label"])
+        self.assertNotIn("80%", S.narration_lines(merged))
+        self.assertNotIn("80%", [t for _, t in braille.slide_paragraphs(7, S.description_for_app(merged, True))])
 
 
 if __name__ == "__main__":

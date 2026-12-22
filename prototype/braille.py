@@ -98,6 +98,8 @@ def slide_paragraphs(page, d):
     if d.get("items"):  # structured pipeline: the page in reading order, Lectern's words marked
         paras, in_lectern = [("text", f"Slide {page}.")], False
         for it in d["items"]:
+            if it.get("kind") == "figure_label":
+                continue
             if it["source"] == "lectern" and not in_lectern:
                 paras.append(("text", "Enhanced by Lectern:"))
             in_lectern = it["source"] == "lectern"

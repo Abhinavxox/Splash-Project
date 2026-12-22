@@ -1,0 +1,123 @@
+{
+ "pages": 10,
+ "wrong_number_flagged": 10,
+ "wrong_number_fixed_right": 10,
+ "deleted_line_put_back": 5,
+ "per_page": [
+  {
+   "page": 58,
+   "id": "chartqa-00728",
+   "planted": "2015->2022",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "The blue bar for NHL (2014/15) is 62.18.",
+   "deleted_put_back": true,
+   "added": [
+    "The blue bar for NHL (2014/15) is 62.18."
+   ]
+  },
+  {
+   "page": 45,
+   "id": "chartqa-00345",
+   "planted": "7.11->14.41",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "Norway has the second highest expenditure at 9.41%.",
+   "deleted_put_back": true,
+   "added": [
+    "Norway has an expenditure of 9.41%."
+   ]
+  },
+  {
+   "page": 42,
+   "id": "chartqa-00627",
+   "planted": "7->14",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "The chart illustrates that a clear majority (66%) fall under 'Only in Poland', while 'Only abroad' m",
+   "deleted_put_back": false,
+   "added": [
+    "A grey slice represents 'In Poland and abroad' at 7%."
+   ]
+  },
+  {
+   "page": 56,
+   "id": "chartqa-00829",
+   "planted": "32.4->39.7",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "Food slice is dark navy blue and equals 25.5%.",
+   "deleted_put_back": false,
+   "added": []
+  },
+  {
+   "page": 37,
+   "id": "chartqa-00907",
+   "planted": "40->47",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "The horizontal x-axis represents the years: 2017, 2018, 2019, and 2020.",
+   "deleted_put_back": true,
+   "added": [
+    "The horizontal x-axis shows years from 2017 to 2020."
+   ]
+  },
+  {
+   "page": 89,
+   "id": "slide-cs231n-p070",
+   "planted": "0->7",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "Loss remains 0 for all score differences greater than or equal to 1.",
+   "deleted_put_back": false,
+   "added": []
+  },
+  {
+   "page": 98,
+   "id": "slide-gatech-p012",
+   "planted": "0->7",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "Two blue right-angled similar triangles are highlighted: one formed between the object flame point a",
+   "deleted_put_back": false,
+   "added": []
+  },
+  {
+   "page": 91,
+   "id": "slide-gatech-p002",
+   "planted": "2.4->9.7",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "Subsection 2.1.5 is 'Lens distortions' on page 62.",
+   "deleted_put_back": false,
+   "added": [
+    "Chapter 2"
+   ]
+  },
+  {
+   "page": 82,
+   "id": "slide-cs231n-p023",
+   "planted": "56->63",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "Minus sign.",
+   "deleted_put_back": true,
+   "added": [
+    "Minus sign (-)"
+   ]
+  },
+  {
+   "page": 87,
+   "id": "slide-cs231n-p052",
+   "planted": "3072->3079",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "On the left, a photo of a cat labeled 'Image' with caption 'Array of 32x32x3 numbers (3072 numbers t",
+   "deleted_put_back": true,
+   "added": [
+    "Image",
+    "Array of 32x32x3 numbers (3072 numbers total)"
+   ]
+  }
+ ]
+}

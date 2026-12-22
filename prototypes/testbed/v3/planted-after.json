@@ -1,0 +1,194 @@
+{
+ "pages": 15,
+ "wrong_number_flagged": 15,
+ "wrong_number_fixed_right": 14,
+ "deleted_line_put_back": 9,
+ "per_page": [
+  {
+   "page": 7,
+   "id": "ai2d-00251",
+   "planted": "Red bellied black snake->Humans",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "Photo labeled 'Wedge tallied eagle' points via an arrow upward to 'Pollution'.",
+   "deleted_put_back": true,
+   "added": [
+    "Photo labeled 'Red bellied black snake' points via an arrow to a photo labeled 'King Brown snake'.",
+    "Photo labeled 'Wedge tallied eagle' points via an arrow to a photo labeled 'Pollution'."
+   ]
+  },
+  {
+   "page": 17,
+   "id": "ai2d-00341",
+   "planted": "Brown trout->Microscopic algae",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "An arrow points from Microscopic algae to Mayfly nymph.",
+   "deleted_put_back": true,
+   "added": [
+    "An arrow points from Microscopic algae to Mayfly nymph.",
+    "Brown trout is labeled at the top tier."
+   ]
+  },
+  {
+   "page": 22,
+   "id": "ai2d-00372",
+   "planted": "Head->Antenna",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "A top-down anatomical illustration of a yellow-and-black striped wasp/bee.",
+   "deleted_put_back": false,
+   "added": [
+    "A green bracket marks the head section, labeled 'Head'."
+   ]
+  },
+  {
+   "page": 28,
+   "id": "ai2d-00170",
+   "planted": "plant->leimadopis epinephlos",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "An arrow points from 'leimadopis epinephlos' down-left to a spider labeled 'the goliath bird eating ",
+   "deleted_put_back": true,
+   "added": [
+    "The top image of flowers in a vase is labeled 'plant'.",
+    "An arrow points from 'leimadopis epinephlos' down-right to a spider labeled 'the goliath bird eating"
+   ]
+  },
+  {
+   "page": 18,
+   "id": "ai2d-00378",
+   "planted": "Plants->Frog",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "An arrow points from 'Snake' to 'Hawk'.",
+   "deleted_put_back": true,
+   "added": [
+    "An arrow points from 'Snake' to 'Hawk'.",
+    "Arrows point from the box labeled 'Plants' to 'Soil', 'Water and air', and 'Sun'."
+   ]
+  },
+  {
+   "page": 58,
+   "id": "chartqa-00728",
+   "planted": "2015->2022",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "The horizontal x-axis lists four sports leagues with specific seasons in parentheses: NFL (2016), NH",
+   "deleted_put_back": false,
+   "added": [
+    "The category on the horizontal axis for NBA is labeled NBA (2015/16)."
+   ]
+  },
+  {
+   "page": 45,
+   "id": "chartqa-00345",
+   "planted": "9.41->16.71",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "Turkey has an expenditure of 7.54% (data from 2015).",
+   "deleted_put_back": true,
+   "added": [
+    "Norway has an expenditure of 9.41% of GDP.",
+    "Turkey has an expenditure of 7.54% of GDP (measured in 2015)."
+   ]
+  },
+  {
+   "page": 42,
+   "id": "chartqa-00627",
+   "planted": "66->73",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "The second largest slice, coloured dark navy blue, represents 'Only abroad' at 20%.",
+   "deleted_put_back": true,
+   "added": [
+    "The largest slice, coloured bright blue, represents 'Only in Poland' at 66%.",
+    "A dark blue slice represents 'Only abroad' at 20%."
+   ]
+  },
+  {
+   "page": 56,
+   "id": "chartqa-00829",
+   "planted": "32.4->39.7",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "Other slice is yellow/orange and equals 10.3%.",
+   "deleted_put_back": false,
+   "added": [
+    "At the bottom right of the image, it displays '© Statista 2021'."
+   ]
+  },
+  {
+   "page": 37,
+   "id": "chartqa-00907",
+   "planted": "40->47",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "Red line (60–74 years): Starts lowest at 44% in 2017, increases to 52% in 2018, 57% in 2019, and rea",
+   "deleted_put_back": true,
+   "added": [
+    "The y-axis tick values range from 40% to 100%.",
+    "Red line (60–74 years): Starts at 44% in 2017, increases to 52% in 2018, 57% in 2019, and reaches 63"
+   ]
+  },
+  {
+   "page": 89,
+   "id": "slide-cs231n-p070",
+   "planted": "3.2->10.5",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "In words: L sub i equals the sum over j not equal to y sub i of: open curly bracket 0 if s sub y sub",
+   "deleted_put_back": false,
+   "added": []
+  },
+  {
+   "page": 98,
+   "id": "slide-gatech-p012",
+   "planted": "0->7",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "A candle on the right represents a world object with point X defined by column vector [x; y; z].",
+   "deleted_put_back": true,
+   "added": [
+    "The 3D point at the tip of the flame is labeled with vector X = [x; y; z]."
+   ]
+  },
+  {
+   "page": 91,
+   "id": "slide-gatech-p002",
+   "planted": "2.1->9.4",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "Section 2.4 is 'Additional reading' on page 98.",
+   "deleted_put_back": true,
+   "added": [
+    "The top right of the page has the heading 'Chapter 2'."
+   ]
+  },
+  {
+   "page": 92,
+   "id": "slide-gatech-p003",
+   "planted": "Image->3D world",
+   "flagged": true,
+   "fixed_right": false,
+   "deleted": "The diagram illustrates how illumination from a light source hits 3D objects with spatial coordinate",
+   "deleted_put_back": false,
+   "added": [
+    "The 2D plane box is labeled 'Image' below it.",
+    "The slide notes 'Slide credit Fei Fei Li' at the bottom right."
+   ]
+  },
+  {
+   "page": 96,
+   "id": "slide-gatech-p010",
+   "planted": "Vanishing Point->Vanishing Line",
+   "flagged": true,
+   "fixed_right": true,
+   "deleted": "The diagram shows that parallel lines in 3D space intersect at a single 'Vanishing Point' in a 2D pe",
+   "deleted_put_back": false,
+   "added": [
+    "The point where the red lines converge is labeled 'Vanishing Point' in red text."
+   ]
+  }
+ ]
+}

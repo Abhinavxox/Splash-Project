@@ -27,9 +27,12 @@ function brailleFor(preview: string, index: number): string {
 export function Examples() {
   const [lectures, setLectures] = useState<Record<string, Lecture>>({})
   const [error, setError] = useState('')
+  const [mode, setMode] = useState<'understand' | 'layout'>('understand')
+  // The five picture examples were run twice through the structured pipeline, once in each explain mode.
+  const nameFor = (ex: Example) => (ex.lecture === 'examples' ? `examples-${mode}` : ex.lecture)
 
   useEffect(() => {
-    const names = [...new Set(EXAMPLES.map((e) => e.lecture))]
+    const names = [...new Set(EXAMPLES.flatMap((e) => e.lecture === 'examples' ? ['examples-understand', 'examples-layout'] : [e.lecture]))]
     Promise.all(names.map((n) => api.lecture(n)))
       .then((ls) => setLectures(Object.fromEntries(ls.map((l) => [l.name, l]))))
       .catch((e) => setError((e as Error).message))
@@ -55,16 +58,23 @@ export function Examples() {
       <p className="hint">The one-line descriptions below were written by our team to show the usual style of alt text.
         They are not quotes from a person or a tool.</p>
 
+      <fieldset className="mode-pick">
+        <legend>How Lectern explains a picture</legend>
+        <label><input type="radio" name="mode" checked={mode === 'understand'} onChange={() => setMode('understand')} /> Understand: what it means and teaches</label>
+        <label><input type="radio" name="mode" checked={mode === 'layout'} onChange={() => setMode('layout')} /> Layout: what is drawn and where</label>
+      </fieldset>
+
       {error && <p role="alert">{error}</p>}
       {!error && Object.keys(lectures).length === 0 && <p role="status">Loading the examples…</p>}
 
       {EXAMPLES.map((ex, k) => {
-        const lec = lectures[ex.lecture]
+        const lec = lectures[nameFor(ex)]
         const idx = lec?.slides.findIndex((s) => s.page === ex.page) ?? -1
         const s = lec && idx >= 0 ? lec.slides[idx] : null
         if (!s) return null
         const d = { ...s.description, parts: s.description.parts.filter((p) => !/^No printed slide title/i.test(p)) }
-        const lecternText = [d.overview, ...d.parts, d.relationships].join(' ')
+        const items = (d.items || []).filter((i) => i.kind !== 'figure_label' && i.text.trim())
+        const lecternText = items.length ? items.map((i) => i.text).join(' ') : [d.overview, ...d.parts, d.relationships].join(' ')
         const dots = lec.braille ? brailleFor(lec.braille.preview, idx) : ''
         const id = `ex-${k}`
         return (
@@ -79,9 +89,14 @@ export function Examples() {
               </div>
               <div className="example-lectern">
                 <h3>Lectern’s explanation</h3>
-                <p>{d.overview}</p>
-                {d.parts.length > 0 && <ul>{d.parts.map((p, i) => <li key={i}>{p}</li>)}</ul>}
-                {d.relationships && <p>{d.relationships}</p>}
+                {items.length ? items.map((i) => i.source === 'lectern'
+                  ? <p key={i.id}><span className="lectern-tag">Enhanced by Lectern</span> {i.text}</p>
+                  : <p key={i.id} className="from-page">{i.kind === 'equation' ? <code>{i.latex || i.text}</code> : i.text}</p>)
+                  : <>
+                    <p>{d.overview}</p>
+                    {d.parts.length > 0 && <ul>{d.parts.map((p, i) => <li key={i}>{p}</li>)}</ul>}
+                    {d.relationships && <p>{d.relationships}</p>}
+                  </>}
                 <p className="hint">{words(lecternText)} words
                   {s.check && ` · Checked: ${s.check.n_supported} of ${s.check.n_claims} facts confirmed against the image`}</p>
               </div>
@@ -90,7 +105,7 @@ export function Examples() {
             {s.narration && (
               <details className="example-more">
                 <summary>Narration: listen, or read the script</summary>
-                <ListenPanel lecture={ex.lecture} slide={s} onSlide={() => {}} />
+                <ListenPanel lecture={nameFor(ex)} slide={s} onSlide={() => {}} />
               </details>
             )}
             {dots && (
@@ -99,7 +114,7 @@ export function Examples() {
                 <pre className="braille-preview" aria-label={`Braille for example ${k + 1}, in Unicode braille cells`}>{dots}</pre>
               </details>
             )}
-            <p><a href={`#/lecture/${encodeURIComponent(ex.lecture)}/${ex.page}`}>Open this slide in Lectern</a></p>
+            <p><a href={`#/lecture/${encodeURIComponent(nameFor(ex))}/${ex.page}`}>Open this slide in Lectern</a></p>
           </section>
         )
       })}

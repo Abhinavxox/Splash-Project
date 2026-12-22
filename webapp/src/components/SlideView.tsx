@@ -113,7 +113,7 @@ export function SlideView({ slide, settings, focusOnShow, lecture = '', onSlide 
 function PageItems({ page, items, full }: { page: number; items: PageItem[]; full: boolean }) {
   const groups: { source: 'slide' | 'lectern'; items: PageItem[] }[] = []
   for (const it of items) {
-    if (!it.text.trim()) continue
+    if (!it.text.trim() || it.kind === 'figure_label') continue
     const last = groups[groups.length - 1]
     if (last && last.source === it.source && it.source === 'lectern') last.items.push(it)
     else groups.push({ source: it.source, items: [it] })

@@ -203,8 +203,40 @@ EXPLAIN_SCHEMA = {"type": "object", "properties": {"visuals": {"type": "array", 
     "required": ["box_2d", "kind", "overview", "details", "relationships", "latex", "spoken"]}}}, "required": ["visuals"]}
 
 
-def explain_page(llm, image):
-    out, usage = llm(EXPLAIN_SYS, "Explain every visual on this page.", schema=EXPLAIN_SCHEMA, image=image)
+# Two explain modes, same output fields. "layout" (above) says what is drawn and where. "understand" says what the
+# visual means and teaches, the way a tutor would; written and checked by hand on eight visuals in a prompt lab.
+UNDERSTAND_SYS = """You explain the visuals on one page of course material to a university student who is blind or has low vision. They hear your words through a screen reader or narration, or read them in braille. The printed text of the page (titles, paragraphs, bullet points) is read to them separately and exactly, so do NOT repeat it; explain only what is drawn. Do what a good tutor sitting next to them would do: tell them what each visual MEANS and what it teaches, not what it looks like. A sighted student glances at it and gets the idea; your words must give the blind student that same idea, plus every fact printed on the visual.
+
+For every visual on the page (figure, chart, graph, diagram, photo, drawing, a table that is an image, a formula), return one entry:
+- box_2d: [ymin, xmin, ymax, xmax] of the visual, scaled 0-1000 to the page image.
+- kind: chart, diagram, photo, table_image, equation_image or other.
+- overview: the idea the visual teaches, in one or two sentences, meaning first. For a formula, say in words what it states, not that a formula is shown.
+- details: the explanation in listening order, one point per entry, as plain sentences.
+- relationships: the big picture: how the parts work together, why it matters, what to remember. Walk through a worked example step by step with the printed numbers if one is shown. Do not repeat details.
+- latex: for a formula, the LaTeX exactly as typeset; else empty. Never write LaTeX, backslashes, underscores, carets or code in any other field.
+- spoken: for a formula, plain sentences in this order: what it states, said naturally the way a lecturer would ("the energy density is a momentum term squared, minus a quarter of the field's gradient squared"); then the exact reading ONCE, symbol by symbol, saying which symbol every subscript, superscript, bar, hat or prime attaches to; then what the whole equation says or computes. Else empty.
+
+What to say:
+- Explain through meaning: relationships, hierarchy, order, cause and effect, inputs and outputs, trends, what values mean. Use the subject's own language ("trout eat shrimp", "the error falls as k grows"), not drawing language.
+- No position or appearance words: never left, right, top, bottom, above, below, centre, beside, "sits"; never describe icons, pictures, shapes, colours, arrow styles or line styles. Only exception: when colour, position or style itself carries information (two lines on a chart, or the page refers to "the red box"); then say what it encodes ("the red line, which is the test error"). Levels in a hierarchy are named by role ("the top predator", "the producers at the base"), never by place.
+- Arrows and connectors: translate each into the relationship it stands for ("mayfly nymphs are eaten by brown trout"). State every connection that is drawn, and add none.
+- Networks and hierarchies: start from the most important node (top predator, root, final output) and work through the rest; for each node say what it takes from and gives to. Do not state a number of levels unless it is printed.
+- Processes and worked examples: walk through them as operations with the printed numbers ("56 minus 10 gives 46; adding all sixteen differences gives 456").
+- Unlabelled pictures: name what each one is by its meaning ("stage 'C' is the adult mosquito"), not how it looks. If unsure, say so.
+
+Charts: first the takeaway in one or two sentences: what is measured, the overall trend, the highest and lowest values, and every reversal ("steadily" only when every step moves the same way). Then every value, said ONCE, one detail per value or per series. Copy printed values exactly; a value read off an axis gets "about".
+
+Marking what is not on the page: anything you add that is not printed or drawn (a definition, a technical term, background knowledge such as "egg raft" or "Hamiltonian density", the meaning of a symbol not defined on the page) goes in its own sentence beginning "This means", "In general", "Usually" or "In this lecture". Never put an added term inside a sentence that reports the page. Facts about what is drawn need no marking.
+Never write labels the student would hear read aloud: no "Interpretation:", "In words:", "Overview:", "Part 1:" or any "Label:" at the start of a sentence.
+
+Coverage and accuracy (these never relax): every label, number, value, axis name and axis tick printed ON a visual must appear in your entry, copied exactly (put printed labels in single quotes the first time). Never invent values, labels or connections; if something is unreadable, say so. When you state how many items there are, count them one by one. Every number must match the page character for character. Before you finish, check once more: every printed label present, every drawn connection stated, no position or appearance words, nothing unmarked that is not on the page.
+If the page has no visual, return an empty list."""
+
+MODES = {"layout": EXPLAIN_SYS, "understand": UNDERSTAND_SYS}
+
+
+def explain_page(llm, image, mode="layout"):
+    out, usage = llm(MODES[mode], "Explain every visual on this page.", schema=EXPLAIN_SCHEMA, image=image)
     return out.get("visuals", []), usage
 
 
@@ -216,6 +248,20 @@ def _iou(a, b):
     area = lambda r: max(0, r[2] - r[0]) * max(0, r[3] - r[1])
     u = area(a) + area(b) - inter
     return inter / u if u else 0.0
+
+
+def _inside(a, b):
+    """How much of box a lies inside box b (0 to 1)."""
+    y0, x0, y1, x1 = max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3])
+    area = max(0, a[2] - a[0]) * max(0, a[3] - a[1])
+    return max(0, y1 - y0) * max(0, x1 - x0) / area if area else 0.0
+
+
+HIDDEN = ("figure_label",)
+
+
+def visible(items):
+    return [i for i in items if i["kind"] not in HIDDEN]
 
 
 def _sentence(t):
@@ -233,6 +279,16 @@ def merge(page_no, printed, visuals):
     """Put each Gemini explanation right after the MinerU block it overlaps most (a figure, else any block),
     or by its vertical position if it overlaps nothing. Equations MinerU already read keep MinerU's LaTeX."""
     items = [dict(i) for i in printed]
+    # Short printed labels that sit inside a picture (a chart's tick values, a diagram's labels) belong to that
+    # picture: Lectern's explanation says them in context. They are kept, for the record and the coverage check,
+    # as kind "figure_label", but not shown, read aloud or put in braille on their own.
+    for v in visuals:
+        vb = v.get("box_2d") or [0, 0, 0, 0]
+        if v.get("kind") in ("equation_image",) or not vb[2]:
+            continue
+        for it in items:
+            if it["kind"] in ("text", "list_item") and len(it["text"].split()) <= 4 and _inside(it["box"], vb) >= 0.8:
+                it["kind"] = "figure_label"
     used = set()
     out_after = {}   # MinerU id -> list of lectern items
     loose = []
@@ -283,8 +339,33 @@ CHECK_SCHEMA = {"type": "object", "properties": {
     "required": ["facts", "verdicts"]}
 
 
+# The first pass is split in two calls that run at the same time: one only looks for what is missing, one only
+# judges each item. One call doing both found wrong values reliably but put back only about half of deleted lines.
+COVER_SYS = """You are an independent checker for the accessible version of one page of course material. A blind student will rely on it and cannot see the page. You see the page image and the numbered items of the accessible version, in reading order.
+Your only job is to find what is MISSING. From the IMAGE alone, list every fact a sighted student learns from this page, one per entry: every printed line, every axis and its range or tick values, every label, every value (each bar, point, slice and table cell separately), every series, node, arrow and what it connects, every step, and the main point of each visual.
+Then, for each fact, give covered_by: the id of the item that states THIS fact. It counts only if that item states the same value, label or link; an item about the same topic that leaves out the value does not count, and neither does a different item that happens to sit nearby. If no item states it, covered_by is "none"; give after_id (the item it belongs after, or "start"), source ("slide" if printed text, "lectern" if it explains a visual) and add: the text to add, one sentence.
+Ignore page numbers, logos, decoration and website controls (buttons and links such as "Show source")."""
+
+ACCURACY_SYS = """You are an independent checker for the accessible version of one page of course material. A blind student will rely on it. You see the page image and the numbered items of the accessible version, in reading order. Items with source "slide" are the printed text as read by a text reader; items with source "lectern" explain the visuals.
+Your only job is accuracy. For every item, compare it with the page: verdict "ok" or "wrong". It is wrong if any word, number, label, symbol (including subscript versus superscript) or relationship differs from the page, or if it states as shown on the page something the page does not show. For "wrong", give fix: the full corrected text of that item (empty fix = delete the item). Do not report style or wording preferences."""
+
+COVER_SCHEMA = {"type": "object", "properties": {"facts": CHECK_SCHEMA["properties"]["facts"]}, "required": ["facts"]}
+ACCURACY_SCHEMA = {"type": "object", "properties": {"verdicts": CHECK_SCHEMA["properties"]["verdicts"]}, "required": ["verdicts"]}
+
+
+def _first_pass(llm, image, items):
+    from concurrent.futures import ThreadPoolExecutor
+    text = "Items:\n" + _numbered(items)
+    with ThreadPoolExecutor(2) as ex:
+        c = ex.submit(llm, COVER_SYS, text, schema=COVER_SCHEMA, image=image)
+        a = ex.submit(llm, ACCURACY_SYS, text, schema=ACCURACY_SCHEMA, image=image)
+        (co, cu), (ao, au) = c.result(), a.result()
+    usage = {k: cu.get(k, 0) + au.get(k, 0) for k in set(cu) | set(au) if isinstance(cu.get(k, au.get(k)), (int, float))}
+    return {"facts": co.get("facts", []), "verdicts": ao.get("verdicts", [])}, usage
+
+
 def _numbered(items):
-    return json.dumps([{"id": i["id"], "source": i["source"], "kind": i["kind"], "text": i["text"]} for i in items],
+    return json.dumps([{"id": i["id"], "source": i["source"], "kind": i["kind"], "text": i["text"]} for i in visible(items)],
                       ensure_ascii=False, indent=0)
 
 
@@ -294,7 +375,11 @@ def check_page(llm, image, page_no, items):
     passes, usage = [], []
     todo = items
     for rnd in range(2):
-        out, u = llm(CHECK_SYS, "Items:\n" + _numbered(items if rnd == 0 else todo), schema=CHECK_SCHEMA, image=image)
+        if rnd == 0 and os.environ.get("LECTERN_CHECK", "split") == "split":
+            out, u = _first_pass(llm, image, items)
+        else:
+            out, u = llm(ACCURACY_SYS if rnd else CHECK_SYS, "Items:\n" + _numbered(items if rnd == 0 else todo),
+                         schema=ACCURACY_SCHEMA if rnd else CHECK_SCHEMA, image=image)
         usage.append(u)
         wrong = [v for v in out["verdicts"] if v["verdict"] == "wrong"]
         ids = {i["id"] for i in items}
@@ -348,7 +433,7 @@ def description_for_app(items, has_visual):
     lec = [i for i in items if i["source"] == "lectern"]
     return {"has_visual": has_visual,
             "overview": lec[0]["text"] if lec else next((i["text"] for i in items if i["kind"] == "title"), ""),
-            "parts": [i["text"] for i in items if i["source"] == "slide"],
+            "parts": [i["text"] for i in visible(items) if i["source"] == "slide"],
             "relationships": " ".join(i["text"] for i in lec[1:]),
             "math": [{"latex": i.get("latex") or i["text"], "spoken_context": "From the page."} for i in items if i["kind"] == "equation"],
             "tables": [{"caption": "Table from the page", "rows": i["rows"]} for i in items if i.get("rows")],
@@ -383,7 +468,7 @@ def report_for_app(page_no, chk, cov, n_items):
 
 def narration_lines(items):
     lines, in_lectern = [], False
-    for it in items:
+    for it in visible(items):
         t = it["text"].strip()
         if not t:
             continue
@@ -431,7 +516,8 @@ def narrate_items(synth, out, page, desc):
 
 # ---------------------------------------------------------------- run
 
-def process(pdf, out, pages, workers=6, do_narrate=True, log=print):
+def process(pdf, out, pages, workers=6, do_narrate=True, log=print, mode=None):
+    mode = mode or os.environ.get("LECTERN_MODE", "layout")
     pdf, out = pathlib.Path(pdf), pathlib.Path(out)
     (out / "images").mkdir(parents=True, exist_ok=True)
     (out / "descriptions").mkdir(exist_ok=True)
@@ -445,7 +531,7 @@ def process(pdf, out, pages, workers=6, do_narrate=True, log=print):
         mfut = ex.submit(mineru_pages, pdf, pages)
         imgs = dict(zip(pages, ex.map(lambda p: runmod.render(pdf, p, out / "images"), pages)))
         # Gemini on every page in parallel while MinerU runs
-        gfut = {p: ex.submit(explain_page, llm, pathlib.Path(imgs[p]).read_bytes()) for p in pages}
+        gfut = {p: ex.submit(explain_page, llm, pathlib.Path(imgs[p]).read_bytes(), mode) for p in pages}
         mpages = mfut.result()
         t_mineru = round(time.time() - t0, 1)
         visuals = {p: f.result() for p, f in gfut.items()}
@@ -460,6 +546,7 @@ def process(pdf, out, pages, workers=6, do_narrate=True, log=print):
         final, chk = check_page(llm, image, p, merged)
         cov = coverage(printed, final)
         desc = description_for_app(final, bool(vis))
+        desc["mode"] = mode
         rep = report_for_app(p, chk, cov, len(final))
         rep["usage"] = [vu] + rep["usage"]
         (out / "descriptions" / f"page-{p:03d}.json").write_text(json.dumps(desc, indent=2, ensure_ascii=False))
@@ -484,7 +571,7 @@ def process(pdf, out, pages, workers=6, do_narrate=True, log=print):
 
     tok_in = sum(u.get("input_tokens", 0) for _, _, r in done for u in r["usage"])
     tok_out = sum(u.get("output_tokens", 0) for _, _, r in done for u in r["usage"])
-    summary = {"pages": len(pages), "seconds": round(time.time() - t0, 1), "parallel_seconds": t_parallel,
+    summary = {"mode": mode, "pages": len(pages), "seconds": round(time.time() - t0, 1), "parallel_seconds": t_parallel,
                "mineru_seconds": t_mineru, "tokens_in": tok_in, "tokens_out": tok_out,
                "fixed": sum(r["n_fixed"] for _, _, r in done), "added": sum(r["n_added"] for _, _, r in done),
                "needs_person": [p for p, _, r in done if r["needs_human_check"]]}
@@ -499,10 +586,11 @@ def main():
     ap.add_argument("--pages", default="")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--no-narrate", action="store_true")
+    ap.add_argument("--mode", choices=sorted(MODES), default=None, help="layout or understand (default: LECTERN_MODE or layout)")
     a = ap.parse_args()
     n = runmod.page_count(a.pdf)
     pages = runmod.parse_pages(a.pages, n) if a.pages else list(range(1, n + 1))
-    s = process(a.pdf, a.out, pages, a.workers, not a.no_narrate)
+    s = process(a.pdf, a.out, pages, a.workers, not a.no_narrate, mode=a.mode)
     print(json.dumps(s, indent=2))
 
 
